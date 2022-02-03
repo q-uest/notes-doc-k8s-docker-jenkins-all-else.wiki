@@ -21,7 +21,7 @@ spec:
   affinity:
     nodeAffinity:
       preferredDuringSchedulingIgnoredDuringExecution:
-      - weight: 1
+      - weight: 10
         preference:
           matchExpressions:
           - key: most-pref-node
@@ -39,6 +39,7 @@ spec:
   containers:
   - name: with-node-affinity
     image: k8s.gcr.io/pause:2.0
+
 ```
 
 
