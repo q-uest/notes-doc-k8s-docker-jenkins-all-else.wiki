@@ -54,5 +54,5 @@ k8smaster   Ready    control-plane,master   49d   v1.21.0   beta.kubernetes.io/a
 node1       Ready    <none>                 45d   v1.23.1   another-node-label-key=another-node-label-value,app=blue,beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/e2e-az-name=e2e-az1,kubernetes.io/hostname=node1,kubernetes.io/os=linux,least-pref-node=yes,most-pref-node=yes
 node2       Ready    <none>                 45d   v1.23.1   app=blue,beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=node2,kubernetes.io/os=linux,least-pref-node=yes```
 
-The pod has been scheduled on to node1. In case if node1 is unavailable during the scheduling, the pod will be scheduled onto node2 though it is weightage is lesser than the node1's.
+**The pod has been scheduled on to node1. In case if node1 is unavailable during the scheduling, the pod will be scheduled onto node2 though it is weightage is lesser than the node1's.**
 
