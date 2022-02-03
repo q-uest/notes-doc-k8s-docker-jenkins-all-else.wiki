@@ -43,7 +43,7 @@ spec:
 ```
 
 
-The weight field in **"preferredDuringSchedulingIgnoredDuringExecution"** has the value in the range 1-100. At the time of Node sorting, the scheduler gives higher weight to those nodes having the given labels  most-pref-node=yes & least-pref-node=yes respectively. 
+The weight field in **"preferredDuringSchedulingIgnoredDuringExecution"** can have a value in the range 1-100. At the time of Node sorting, the scheduler gives weights 10 and 1 to those nodes having the given labels above most-pref-node=yes & least-pref-node=yes respectively.
 
 
 
