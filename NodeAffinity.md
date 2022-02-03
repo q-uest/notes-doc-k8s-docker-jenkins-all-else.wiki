@@ -13,7 +13,7 @@ There are currently two types of node affinity, called
 
 Here's an example of a pod that uses node affinity:
 
-
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -40,3 +40,4 @@ spec:
   containers:
   - name: with-node-affinity
     image: k8s.gcr.io/pause:2.0
+```
