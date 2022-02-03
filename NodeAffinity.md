@@ -2,8 +2,8 @@ Node affinity is conceptually similar to nodeSelector -- it allows you to constr
 
 There are currently two types of node affinity, called
 
-1. requiredDuringSchedulingIgnoredDuringExecution ( Hard )
-
+1. requiredDuringSchedulingIgnoredDuringExecution ( Hard ) 
+1. preferredDuringSchedulingIgnoredDuringExecution ( Soft )
   specifies rules that must be met for a pod to be scheduled onto a node, similar to node selector
 
 1. preferredDuringSchedulingIgnoredDuringExecution ( Soft )
