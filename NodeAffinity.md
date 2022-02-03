@@ -1,13 +1,12 @@
-### Node affinity is conceptually similar to nodeSelector
--- it allows you to constrain which nodes your pod is eligible to be scheduled on, based on labels on the node.
+Node affinity is conceptually similar to nodeSelector -- it allows you to constrain which nodes your pod is eligible to be scheduled on, based on labels on the node.
 
 There are currently two types of node affinity, called
 
-* requiredDuringSchedulingIgnoredDuringExecution ( Hard )
+1. requiredDuringSchedulingIgnoredDuringExecution ( Hard )
 
   specifies rules that must be met for a pod to be scheduled onto a node, similar to node selector
 
-* preferredDuringSchedulingIgnoredDuringExecution ( Soft )
+1. preferredDuringSchedulingIgnoredDuringExecution ( Soft )
 
   scheduler will try to enforce but will not guarantee.
 
