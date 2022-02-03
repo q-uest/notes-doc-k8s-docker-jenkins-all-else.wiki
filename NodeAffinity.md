@@ -42,4 +42,4 @@ spec:
 ```
 
 
-** The weight field in "preferredDuringSchedulingIgnoredDuringExecution" has the value in the range 1-100. At the time of Node sorting, the scheduler gives higher weight to nodes having the labels another-node-label-key=another-node-label-value. **
+The weight field in **"preferredDuringSchedulingIgnoredDuringExecution"** has the value in the range 1-100. At the time of Node sorting, the scheduler gives higher weight to nodes having the labels another-node-label-key=another-node-label-value. 
