@@ -47,7 +47,7 @@ The weight field in **"preferredDuringSchedulingIgnoredDuringExecution"** has th
 
 
 
-<h3>output<h3>
+
 ```
 NAME        STATUS                     ROLES                  AGE   VERSION   LABELS
 k8smaster   Ready                      control-plane,master   49d   v1.21.0   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=k8smaster,kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=,node-role.kubernetes.io/master=,node.kubernetes.io/exclude-from-external-load-balancers=
