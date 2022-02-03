@@ -1,4 +1,5 @@
-# Node affinity is conceptually similar to nodeSelector -- it allows you to constrain which nodes your pod is eligible to be scheduled on, based on labels on the node.
+### Node affinity is conceptually similar to nodeSelector
+-- it allows you to constrain which nodes your pod is eligible to be scheduled on, based on labels on the node.
 
 There are currently two types of node affinity, called
 
