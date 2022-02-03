@@ -13,30 +13,29 @@ There are currently two types of node affinity, called
 
 Here's an example of a pod that uses node affinity:
 
-```
-apiVersion: v1
+```apiVersion: v1
 kind: Pod
 metadata:
   name: with-node-affinity
 spec:
   affinity:
     nodeAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        nodeSelectorTerms:
-        - matchExpressions:
-          - key: kubernetes.io/e2e-az-name
-            operator: In
-            values:
-            - e2e-az1
-            - e2e-az2
       preferredDuringSchedulingIgnoredDuringExecution:
       - weight: 1
         preference:
           matchExpressions:
-          - key: another-node-label-key
+          - key: most-pref-node
             operator: In
             values:
-            - another-node-label-value
+            - "yes"
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 1
+        preference:
+          matchExpressions:
+          - key: least-pref-node
+            operator: In
+            values:
+            - "yes"
   containers:
   - name: with-node-affinity
     image: k8s.gcr.io/pause:2.0
