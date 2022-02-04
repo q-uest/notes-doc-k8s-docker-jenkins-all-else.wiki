@@ -109,6 +109,15 @@ Now, if you run the same pod example above, the pod will be created on to Node1.
 
 The pod is not scheduled on to Node2, as the pod does not have the matching toleration to the taint on it,  but it goes to node1 as the node's un-matching taint with the pod's spec - "nodeflag2" has "PreferNoSchedule" only in its _effect_ part and hence it is scheduled there.
 
+
+### Example3 (adding a taint with "NoExecute" effect to the node while a pod is running on it):
+
+```
+kubectl taint node node1 nodeflag3=noexecution:NoExecute
+
+```
+
+
 The node controller automatically taints a Node when certain conditions are true. The following taints are built in:
 
 * ```node.kubernetes.io/not-ready:``` Node is not ready. This corresponds to the NodeCondition Ready being "False".
