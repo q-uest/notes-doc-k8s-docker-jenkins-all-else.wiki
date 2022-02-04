@@ -6,7 +6,7 @@ Kubernetes
   
   * [Node Affinity/Node Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/NodeAffinity)
 
-  * [Pod Affinity/Pod Anti-Affinity]()
+  * [Pod Affinity/Pod Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/PodAffinity)
 
 
 
