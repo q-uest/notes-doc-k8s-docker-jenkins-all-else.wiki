@@ -129,8 +129,10 @@ If we create the above two deployments, our three node cluster should look like 
 
 
 As you can see, all the 3 replicas of the web-server are automatically co-located with the cache as expected.
-
+```
 kubectl get pods -o wide
+```
+
 The output is similar to this:
 ```
 NAME                           READY     STATUS    RESTARTS   AGE       IP           NODE
