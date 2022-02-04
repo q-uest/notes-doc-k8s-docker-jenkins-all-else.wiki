@@ -10,7 +10,7 @@ Taints and tolerations work together to ensure that pods are not scheduled onto 
 kubectl taint nodes node1 nodeflag=donotuse:NoSchedule
 ```
 
-**The taint has key nodeflag, value donotuse, and taint effect NoSchedule. This means that no pod will be able to schedule onto node1 unless it has a matching toleration.**
+**The taint has key "nodeflag", and the value "donotuse", and taint effect "NoSchedule" above. This means that no pod will be able to schedule onto node1 unless it has a matching toleration.**
 
 
 * place a different taint on node node2:
@@ -40,7 +40,10 @@ To remove the taint added by the command above, you can run:
 
 ``` kubectl taint nodes node1 nodeflag=donotuse:NoSchedule- ```
 
-You specify a toleration for a pod in the PodSpec. The given tolerations "match" the taint created by the kubectl taint line for Node1 above, and thus a pod with the toleration would be able to schedule onto node1:
+
+**Example:**
+
+A pod is created with a toleration matching to the taint given to a node. 
 
 ```
 apiVersion: v1
@@ -61,7 +64,8 @@ spec:
 
 ```
 
-The pod is created on Node1, and will never be created on Node2 as the toleration provided in the pod's spec does not match with it.
+The given toleration matches with the taint given for node1 above, and thus a pod would be able to schedule onto node1.
+The pod would never be created on Node2 as the toleration in the pod's spec does not match with the node. 
 
 ```
 NAME    READY   STATUS    RESTARTS   AGE   IP            NODE    NOMINATED NODE   READINESS GATES
@@ -69,40 +73,19 @@ nginx   1/1     Running   0          3s    10.244.3.66   node1   <none>         
 
 ```
 
+Even in case if Node1 is unavailable and the only node left in the cluster is node2, still the pod won't be created there.
+
+Similar to the above example with a different toleration specification:
 
 ```
-tolerations:
-- key: "key1"
-  operator: "Equal"
-  value: "value1"
-  effect: "NoSchedule"
-```
-```
-tolerations:
-- key: "key1"
-  operator: "Exists"
-  effect: "NoSchedule"
-```
-Here's an example of a pod that uses tolerations:
-
-```
-apiVersion: v1
-kind: Pod
-metadata:
-  name: nginx
-  labels:
-    env: test
-spec:
-  containers:
-  - name: nginx
-    image: nginx
-    imagePullPolicy: IfNotPresent
   tolerations:
-  - key: "example-key"
-    operator: "Exists"
+  - key: "nodeflag"
+    operator: "Equal"
+    value: "donotuse"
     effect: "NoSchedule"
 
 ```
+
 The default value for operator is Equal.
 
 A toleration "matches" a taint if the keys are the same and the effects are the same, and:
@@ -117,6 +100,16 @@ You can put multiple taints on the same node and multiple tolerations on the sam
 * if there is at least one un-ignored taint with effect NoSchedule then Kubernetes will not schedule the pod onto that node
 * if there is no un-ignored taint with effect NoSchedule but there is at least one un-ignored taint with effect PreferNoSchedule then Kubernetes will try to not schedule the pod onto the node
 * if there is at least one un-ignored taint with effect NoExecute then the pod will be evicted from the node (if it is already running on the node), and will not be scheduled onto the node (if it is not yet running on the node).
+
+```
+kubectl taint node node1 nodeflag2=prefernoschedule:PreferNoSchedule     nodeflag=donotuse:NoSchedule
+```
+
+Now, if you run the same pod example above, the pod will be created on to Node1. Why because,
+
+The pod is not scheduled on to Node2, as the pod does not have the matching toleration to the taint on it,  but it goes to node1 as the node's un-matching taint with the pod's spec - "nodeflag2" has "PreferNoSchedule" only in its action part and hence it is scheduled on the 2 node cluster.  
+
+
 
 The node controller automatically taints a Node when certain conditions are true. The following taints are built in:
 
