@@ -44,7 +44,7 @@ The affinity on this pod defines one pod affinity rule and one pod anti-affinity
 
 In a three node cluster, a web application has in-memory cache such as redis. We want the web-servers to be co-located with the cache as much as possible.
 
-Here is the yaml snippet of a simple redis deployment with three replicas and selector label app=store. The deployment has PodAntiAffinity configured to ensure the scheduler does not co-locate replicas on a single node.
+Here is the yaml snippet of a simple redis deployment with three replicas and selector label app=store. The deployment has PodAntiAffinity configured to ensure the scheduler does not co-locate replicas on a single node. **The idea is to have only one redis (cache) pod on each node.**
 
 ```
 apiVersion: apps/v1
