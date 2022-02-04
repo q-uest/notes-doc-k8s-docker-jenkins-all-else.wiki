@@ -40,7 +40,7 @@ The affinity on this pod defines one pod affinity rule and one pod anti-affinity
 **Interpod Affinity and AntiAffinity can be even more useful when they are used with higher level collections such as ReplicaSets, StatefulSets, Deployments, etc. One can easily configure that a set of workloads should be co-located in the same defined topology, eg., the same node.**
 
 
-**A Practical scenario**
+###A Practical scenario
 
 In a three node cluster, a web application has in-memory cache such as redis. We want the web-servers to be co-located with the cache as much as possible.
 
