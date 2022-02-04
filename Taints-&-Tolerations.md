@@ -110,13 +110,13 @@ Now, if you run the same pod example above, the pod will be created on to Node1.
 The pod is not scheduled on to Node2, as the pod does not have the matching toleration to the taint on it,  but it goes to node1 as the node's un-matching taint with the pod's spec - "nodeflag2" has "PreferNoSchedule" only in its _effect_ part and hence it is scheduled there.
 
 
-### Example3 (adding a taint with "NoExecute" effect to the node while a pod is running on it):
+**Example3 (adding a taint with "NoExecute" effect to the node while a pod is running on it):**
 
 ```
 kubectl taint node node1 nodeflag3=noexecution:NoExecute
-
 ```
 
+**The running pod on the node1 gets evicted, rather got disappeared. The only way to get back the pod on the node is by re-running the manifest file only.**
 
 The node controller automatically taints a Node when certain conditions are true. The following taints are built in:
 
