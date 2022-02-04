@@ -1,11 +1,14 @@
 Kubernetes 
 
-* [Node Selectors](github.com)
-
 * Affinity
+
+  * [Node Selectors](github.com)
   
-  * [Node Affinity](https://github.com/q-uest/kubernetes-notes/wiki/NodeAffinity)
+  * [Node Affinity/Node AntiAffinity](https://github.com/q-uest/kubernetes-notes/wiki/NodeAffinity)
 
-  * [Pod Affinity](github.com)
+  * [Pod Affinity/AntiAffinity](github.com)
 
+
+
+  
 
