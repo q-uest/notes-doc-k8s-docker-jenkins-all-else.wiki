@@ -102,9 +102,11 @@ The above example used effect of NoSchedule. Alternatively, you can use effect o
 
 **Example2 (with Multiple Taints):**
 
+
 ```
 kubectl taint node node1 nodeflag2=prefernoschedule:PreferNoSchedule     nodeflag=donotuse:NoSchedule
 ```
+
 
 Now, if you run the same pod example above, the pod will be created on to Node1. Why because,
 
@@ -118,7 +120,16 @@ The pod is not scheduled on to Node2, as the pod does not have the matching tole
 kubectl taint node node1 nodeflag3=noexecution:NoExecute
 ```
 
-**The running pod on the node1 gets evicted, rather got disappeared. The only way to get back the pod on the node is by re-running the manifest file only.**
+Currently, the node has the below taints:
+
+```
+Node                                               Taint
+node1   nodeflag3=noexecution:NoExecute nodeflag2=prefernoschedule:PreferNoSchedule     nodeflag=donotuse:NoSchedule
+```
+
+**The running pod on the node1 gets evicted, rather it got disappeared. The only way to get it back on the node is by re-running the manifest file only.**
+
+======
 
 The node controller automatically taints a Node when certain conditions are true. The following taints are built in:
 
