@@ -1,7 +1,5 @@
 Kubernetes 
 
-* Node Selectors
-
 * [Node Selectors](github.com)
 
 * Affinity
