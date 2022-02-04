@@ -8,7 +8,6 @@ Taints and tolerations work together to ensure that pods are not scheduled onto 
 
 ```
 kubectl taint nodes node1 nodeflag=donotuse:NoSchedule
-
 ```
 
 **The taint has key nodeflag, value donotuse, and taint effect NoSchedule. This means that no pod will be able to schedule onto node1 unless it has a matching toleration.**
@@ -18,7 +17,6 @@ kubectl taint nodes node1 nodeflag=donotuse:NoSchedule
 
 ```
 kubectl taint node node2 someflag=somevalue:NoSchedule
-
 ```
 
 
@@ -30,9 +28,9 @@ kubectl get nodes -o go-template='{{printf "%-50s %-12s\n" "Node" "Taint"}}{{- r
 
 | Node | Taint |
 |------|--------|
-!k8smaster !      node-role.kubernetes.io/master=<no value>:NoSchedule !
-!node1   ! nodeflag=donotuse:NoSchedule    ! node.kubernetes.io/unschedulable=<no value>:NoSchedule !
-!node2   ! someflag=somevalue:NoSchedule !
+|k8smaster |      node-role.kubernetes.io/master=<no value>:NoSchedule |
+|node1    | nodeflag=donotuse:NoSchedule    | node.kubernetes.io/unschedulable=<no value>:NoSchedule |
+|node2   | someflag=somevalue:NoSchedule |
 
 
 
