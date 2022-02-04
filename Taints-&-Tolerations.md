@@ -98,6 +98,7 @@ The above example used effect of NoSchedule. Alternatively, you can use effect o
 * if there is no un-ignored taint with effect NoSchedule but there is at least one un-ignored taint with effect PreferNoSchedule then Kubernetes will try to not schedule the pod onto the node
 * if there is at least one un-ignored taint with effect NoExecute then the pod will be evicted from the node (if it is already running on the node), and will not be scheduled onto the node (if it is not yet running on the node).
 
+=======
 
 **Example2 (with Multiple Taints):**
 
@@ -109,6 +110,7 @@ Now, if you run the same pod example above, the pod will be created on to Node1.
 
 The pod is not scheduled on to Node2, as the pod does not have the matching toleration to the taint on it,  but it goes to node1 as the node's un-matching taint with the pod's spec - "nodeflag2" has "PreferNoSchedule" only in its _effect_ part and hence it is scheduled there.
 
+=======
 
 **Example3 (adding a taint with "NoExecute" effect to the node while a pod is running on it):**
 
