@@ -110,7 +110,7 @@ kubectl taint node node1 nodeflag2=prefernoschedule:PreferNoSchedule     nodefla
 
 Now, if you run the same pod example above, the pod will be created on to Node1. Why because,
 
-The pod is not scheduled on to Node2, as the pod does not have the matching toleration to the taint on it,  but it goes to node1 as the node's un-matching taint with the pod's spec - "nodeflag2" has "PreferNoSchedule" only in its _effect_ part and hence it is scheduled there on this 2 node cluster.  
+The pod is not scheduled on to Node2, as the pod does not have the matching toleration to the taint on it,  but it goes to node1 as the node's un-matching taint with the pod's spec - "nodeflag2" has "PreferNoSchedule" only in its _effect_ part and hence it is scheduled there.
 
 
 
