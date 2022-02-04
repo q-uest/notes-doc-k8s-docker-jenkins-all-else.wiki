@@ -95,11 +95,14 @@ A toleration "matches" a taint if the keys are the same and the effects are the 
 
 The above example used effect of NoSchedule. Alternatively, you can use effect of PreferNoSchedule. This is a "preference" or "soft" version of NoSchedule -- the system will try to avoid placing a pod that does not tolerate the taint on the node, but it is not required. The third kind of effect is NoExecute, described later.
 
-You can put multiple taints on the same node and multiple tolerations on the same pod. The way Kubernetes processes multiple taints and tolerations is like a filter: start with all of a node's taints, then ignore the ones for which the pod has a matching toleration; the remaining un-ignored taints have the indicated effects on the pod. In particular,
+**You can put multiple taints on the same node and multiple tolerations on the same pod**. The way Kubernetes processes multiple taints and tolerations is like a filter: start with all of a node's taints, then ignore the ones for which the pod has a matching toleration; the remaining un-ignored taints have the indicated effects on the pod. In particular,
 
 * if there is at least one un-ignored taint with effect NoSchedule then Kubernetes will not schedule the pod onto that node
 * if there is no un-ignored taint with effect NoSchedule but there is at least one un-ignored taint with effect PreferNoSchedule then Kubernetes will try to not schedule the pod onto the node
 * if there is at least one un-ignored taint with effect NoExecute then the pod will be evicted from the node (if it is already running on the node), and will not be scheduled onto the node (if it is not yet running on the node).
+
+
+**Example2 (with Multiple Taints):**
 
 ```
 kubectl taint node node1 nodeflag2=prefernoschedule:PreferNoSchedule     nodeflag=donotuse:NoSchedule
