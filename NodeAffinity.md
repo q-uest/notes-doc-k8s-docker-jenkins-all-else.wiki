@@ -56,7 +56,7 @@ node2       Ready    <none>                 45d   v1.23.1   app=blue,beta.kubern
 
 ```
 
-**The pod has been scheduled on to node1. In case if node1 is unavailable during the scheduling, the pod will be scheduled onto node2 though it is weightage is lesser than the node1's.**
+**The pod has been scheduled on to node1. In case if node1 is unavailable during the scheduling, the pod will be scheduled onto node2 though its weight is lesser than the node1's.**
 
 
 ```
