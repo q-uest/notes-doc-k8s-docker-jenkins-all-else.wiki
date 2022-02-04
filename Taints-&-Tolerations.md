@@ -26,6 +26,8 @@ To get list of taints use below command
 kubectl get nodes -o go-template='{{printf "%-50s %-12s\n" "Node" "Taint"}}{{- range .items}}{{- if $taint := (index .spec "taints") }}{{- .metadata.name }}{{ "\t" }}{{- range $taint }}{{- .key }}={{ .value }}:{{ .effect }}{{ "\t" }}{{- end }}{{- "\n" }}{{- end}}{{- end}}'
 ```
 
+The output of the above command:
+
 | Node | Taint |
 |------|--------|
 |k8smaster |      node-role.kubernetes.io/master=<no value>:NoSchedule |
@@ -38,7 +40,35 @@ To remove the taint added by the command above, you can run:
 
 ``` kubectl taint nodes node1 nodeflag=donotuse:NoSchedule- ```
 
-You specify a toleration for a pod in the PodSpec. Both of the following tolerations "match" the taint created by the kubectl taint line above, and thus a pod with either toleration would be able to schedule onto node1:
+You specify a toleration for a pod in the PodSpec. The given tolerations "match" the taint created by the kubectl taint line for Node1 above, and thus a pod with the toleration would be able to schedule onto node1:
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    env: test
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    imagePullPolicy: IfNotPresent
+  tolerations:
+  - key: "nodeflag"
+    operator: "Exists"
+    effect: "NoSchedule"
+
+```
+
+The pod is created on Node1, and will never be created on Node2 as the toleration provided in the pod's spec does not match with it.
+
+```
+NAME    READY   STATUS    RESTARTS   AGE   IP            NODE    NOMINATED NODE   READINESS GATES
+nginx   1/1     Running   0          3s    10.244.3.66   node1   <none>           <none>
+
+```
+
 
 ```
 tolerations:
