@@ -2,11 +2,11 @@ Kubernetes
 
 * Affinity
 
-  * [Node Selectors](github.com)
+  * [Node Selectors](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
   
-  * [Node Affinity/Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/NodeAffinity)
+  * [Node Affinity/Node Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/NodeAffinity)
 
-  * [Pod Affinity/Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
+  * [Pod Affinity/Pod Anti-Affinity]()
 
 
 
