@@ -28,6 +28,8 @@ kubectl get nodes -o go-template='{{printf "%-50s %-12s\n" "Node" "Taint"}}{{- r
 
 ```
 
+
+
 The output of the above command:
 
 | Node | Taint |
