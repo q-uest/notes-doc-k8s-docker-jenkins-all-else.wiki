@@ -58,7 +58,7 @@ Pods in the same namespace with the label app=hello.
 
 Cluster Pods or external endpoints on port 53 (UDP and TCP).
 
-````
+```
 kind: NetworkPolicy
 apiVersion: networking.k8s.io/v1
 metadata:
