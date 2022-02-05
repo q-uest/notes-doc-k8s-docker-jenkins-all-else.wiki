@@ -12,6 +12,8 @@ Kubernetes
 
 * [NameSpaces & Resource Quota](https://github.com/q-uest/kubernetes-notes/wiki/Namespaces-&-Resource-Quota)
 
+* [HPA & VPA - yet to be added](github)
+
 
   
 
