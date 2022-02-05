@@ -8,7 +8,7 @@ Kubernetes
 
   * [Pod Affinity/Pod Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/PodAffinity)
 
-* Taints & Tolerations
+* [Taints & Tolerations](https://github.com/q-uest/kubernetes-notes/wiki/Taints-&-Tolerations)
 
 
   
