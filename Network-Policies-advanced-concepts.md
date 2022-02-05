@@ -233,7 +233,7 @@ spec:
             type: monitoring
 ```
 
-Now the pod(s) labelled "web" above are accessible to those pods labelled as "monitoring" or  running in the namespace labelled "operations" ( basically its an "or" operation )
+Now the above pod(s) labelled "web"  is/are accessible to those pods labelled as "monitoring" or  running in the namespace labelled "operations" ( basically its an "or" operation )
 
 ```
 apiVersion: networking.k8s.io/v1
