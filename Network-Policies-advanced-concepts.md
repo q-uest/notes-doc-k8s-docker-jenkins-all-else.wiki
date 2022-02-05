@@ -116,13 +116,17 @@ Since Kubernetes v1.11, it is possible to combine podSelector and namespaceSelec
 
 Start a web application:
 
-```kubectl run --generator=run-pod/v1 web --image=nginx \
-    --labels=app=web --expose --port 80```
+```
+kubectl run --generator=run-pod/v1 web --image=nginx \
+    --labels=app=web --expose --port 80
+```
 
 **Create a other namespace and label it:**
 
-```kubectl create namespace other
-kubectl label namespace/other team=operations```
+```
+kubectl create namespace other
+kubectl label namespace/other team=operations
+```
 
 The following manifest restricts traffic to only pods with label type=monitoring in namespaces labelled team=operations. Save it to web-allow-all-ns-monitoring.yaml and apply to the cluster:
 
