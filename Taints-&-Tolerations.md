@@ -41,9 +41,9 @@ To remove the taint added by the command above, you can run:
 ``` kubectl taint nodes node1 nodeflag=donotuse:NoSchedule- ```
 
 
-**Example:**
+**Example1:**
 
-A pod is created with a toleration matching to the taint given to a node. 
+A pod is created with a toleration matching to the taint given to the node (node1). 
 
 ```
 apiVersion: v1
@@ -63,7 +63,7 @@ spec:
     effect: "NoSchedule"
 ```
 
-The given toleration matches with the taint given for node1 above, and thus a pod would be able to schedule onto node1.
+The given toleration matches with the taint given for node1 above, and thus a pod would be able to schedule there.
 The pod would never be created on Node2 as the toleration in the pod's spec does not match with the node. 
 
 ```
@@ -108,13 +108,13 @@ kubectl taint node node1 nodeflag2=prefernoschedule:PreferNoSchedule     nodefla
 ```
 
 
-Now, if you run the same pod example above, the pod will be created on to Node1. Why because,
+Now, if you create the same example pod above, the pod will be created on to Node1. Why because,
 
-The pod is not scheduled on to Node2, as the pod does not have the matching toleration to the taint on it,  but it goes to node1 as the node's un-matching taint with the pod's spec - "nodeflag2" has "PreferNoSchedule" only in its _effect_ part and hence it is scheduled there.
+The pod is not scheduled on to Node2, as the pod does not have the matching toleration to the taint on it,  but it goes to node1 as the node's un-matching taint with the pod's spec - "nodeflag2" has "PreferNoSchedule" only in its _effect_ part and hence it could schedule it there.
 
 =======
 
-**Example3 (adding a taint with "NoExecute" effect to the node while a pod is running on it):**
+**Example3 (adding a taint with "NoExecute" effect on the node which has a running pod):**
 
 ```
 kubectl taint node node1 nodeflag3=noexecution:NoExecute
@@ -127,7 +127,7 @@ Node                                               Taint
 node1   nodeflag3=noexecution:NoExecute nodeflag2=prefernoschedule:PreferNoSchedule     nodeflag=donotuse:NoSchedule
 ```
 
-**The running pod on the node1 gets evicted, rather it got disappeared. The only way to get it back on the node is by re-running the manifest file only.**
+**The running pod on the node1 gets evicted, rather it got disappeared. The only way to get it back on the node was by executing the manifest file only.**
 
 ======
 
