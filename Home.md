@@ -14,6 +14,9 @@ Kubernetes
 
 * [HPA & VPA - yet to be added](github)
 
-* [Network policies in kubernetes]()
+* Network policies in kubernetes
+  
+     * [Introduction]()
+     * [Advanced with more examples]()
   
 
