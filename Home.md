@@ -10,6 +10,8 @@ Kubernetes
 
 * [Taints & Tolerations](https://github.com/q-uest/kubernetes-notes/wiki/Taints-&-Tolerations)
 
+* [NameSpaces & Resource Quota](https://github.com/q-uest/kubernetes-notes/wiki/Namespaces-&-Resource-Quota)
+
 
   
 
