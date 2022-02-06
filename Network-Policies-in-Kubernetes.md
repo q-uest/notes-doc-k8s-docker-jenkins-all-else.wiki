@@ -1,5 +1,4 @@
-
-[Click Here....for Network Basics simplified !](https://github.com/ahmetb/kubernetes-network-policy-recipes#readme)
+![Network Policy](https://github.com/ahmetb/kubernetes-network-policy-recipes/blob/master/img/1.gif)
 
 
 * A network policy is a specification of how groups of pods are allowed to communicate with each other and other network endpoints.
