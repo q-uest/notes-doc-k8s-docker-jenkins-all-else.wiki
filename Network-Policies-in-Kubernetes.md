@@ -48,3 +48,4 @@ There are four kinds of selectors that can be specified in an ingress from secti
 
 
 [https://github.com/ahmetb/kubernetes-network-policy-recipes](https://github.com/ahmetb/kubernetes-network-policy-recipes)
+
