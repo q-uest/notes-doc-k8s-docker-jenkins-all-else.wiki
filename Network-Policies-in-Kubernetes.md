@@ -5,7 +5,9 @@
 
 The entities that a Pod can communicate with are identified through a combination of the following 3 identifiers:
 
-Other pods that are allowed (exception: a pod cannot block access to itself) Namespaces that are allowed IP blocks (exception: traffic to and from the node where a Pod is running is always allowed, regardless of the IP address of the Pod or the node)
+1) Other pods that are allowed (exception: a pod cannot block access to itself) 
+2) Namespaces that are allowed 
+3) IP blocks (exception: traffic to and from the node where a Pod is running is always allowed, regardless of the IP address of the Pod or the node)
 
 **Pre-requisite to work with this object**
 
