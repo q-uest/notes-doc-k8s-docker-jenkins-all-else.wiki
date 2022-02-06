@@ -1,5 +1,6 @@
 Kubernetes 
 
+
 * Affinity
 
   * [Node Selectors](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
