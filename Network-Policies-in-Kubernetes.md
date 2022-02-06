@@ -1,3 +1,7 @@
+
+[Basics simplified !](https://github.com/ahmetb/kubernetes-network-policy-recipes)
+
+
 * A network policy is a specification of how groups of pods are allowed to communicate with each other and other network endpoints.
 
 * If you want to control traffic flow at the IP address or port level (OSI layer 3 or 4), then you might consider using Kubernetes NetworkPolicies for 
