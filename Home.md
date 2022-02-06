@@ -16,7 +16,7 @@ Kubernetes
 
 * Network policies in kubernetes
   
-     * [Introduction]()
+     * [Introduction](https://github.com/q-uest/kubernetes-notes/wiki/Network-policies-in-kubernetes)
      * [Advanced Concepts with more examples]()
   
 
