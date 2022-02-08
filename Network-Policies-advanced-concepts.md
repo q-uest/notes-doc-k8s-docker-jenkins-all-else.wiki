@@ -303,8 +303,64 @@ connecting to the pod test-ram and executing the below. It works.
 ```wget http://web.default```
 
 
+
+Example checking egress with podSelector:
+
+```
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: test-network-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      role: db
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 172.17.0.0/16
+        except:
+        - 172.17.1.0/24
+    - namespaceSelector:
+        matchLabels:
+          project: myproject
+    - podSelector:
+        matchLabels:
+          role: frontend
+    ports:
+    - protocol: TCP
+      port: 6379
+    - protocol: TCP
+      port: 80
+
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          role: frontend
+```
+
+
+Start 2 pods to validate the egress podselector is working:
+
+```
+kubectl run  web --image=nginx --labels=role=db --expose --port=80
+kubectl run  dest-nginx --image=nginx --labels=role=frontend --expose --port 80
+```
+
+Connecting to the pod and executing curl command works fine:
+
+```
+kubectl exec -it web -- /bin/bash
+curl http://web
+```
+
 Note:
 
-The egress part was not working for the given IPBlock for some reasons. it needs to be checked later.
+The egress part with IPBlock was not working for some reasons. It needs to be checked later.
 
 
