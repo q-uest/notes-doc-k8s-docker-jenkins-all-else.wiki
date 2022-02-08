@@ -1,3 +1,8 @@
+**Note:**
+
+**The ingress network policy was not working until having cilium deployed.**
+
+
 ### Restricting incoming traffic to Pods
 
 First, run a web server application with label app=hello and expose it internally in the cluster:
@@ -90,8 +95,12 @@ Validate the egress policy
 First, deploy a new web application called hello-web-2 and expose it internally in the cluster:
 
 ```
-kubectl run hello-web-2 --labels app=hello-2 \
+kubectl run hello-web --labels app=hello \
   --image=gcr.io/google-samples/hello-app:1.0 --port 8080 --expose 
+
+kubectl run hello-web2 --labels app=hello-web2 \
+  --image=gcr.io/google-samples/hello-app:1.0 --port 8080 --expose 
+
 ```
 
 Next, run a temporary Pod with the label app=foo and open a shell inside the container:
@@ -117,8 +126,7 @@ Since Kubernetes v1.11, it is possible to combine podSelector and namespaceSelec
 Start a web application:
 
 ```
-kubectl run --generator=run-pod/v1 web --image=nginx \
-    --labels=app=web --expose --port 80
+kubectl run  web --image=nginx --labels=app=web --expose --port 80
 ```
 
 **Create a other namespace and label it:**
@@ -160,7 +168,7 @@ networkpolicy.networking.k8s.io/web-allow-all-ns-monitoring created
 
 Query this web server from default namespace, without labelling the application type=monitoring, observe it is blocked:
 
-```$ kubectl run --generator=run-pod/v1 test-$RANDOM --rm -i -t --image=alpine -- sh```
+```$ kubectl run test-$RANDOM --rm -i -t --image=alpine -- sh```
 
 If you don't see a command prompt, try pressing enter.
 
@@ -180,7 +188,7 @@ wget: download timed out
 
 (traffic blocked)
 
-Query this web server from other namespace, without labelling the application type=monitoring, observe it is blocked:
+Query this web server from other namespace, without labelling the pod with "type=monitoring", observe it is blocked:
 
 ```$ kubectl run --generator=run-pod/v1 test-$RANDOM --namespace=other --rm -i -t --image=alpine -- sh```
 
@@ -189,9 +197,9 @@ If you don't see a command prompt, try pressing enter.
 wget: download timed out
 
 (traffic blocked)
-Query this web server from other namespace, labelling the application type=monitoring, observe it is allowed:
+Query this web server from other namespace, labelling the pod "type=monitoring", observe it is allowed:
 
-```kubectl run --generator=run-pod/v1 test-$RANDOM --namespace=other --labels type=monitoring --rm -i -t --image=alpine -- sh```
+```kubectl run test-$RANDOM --namespace=other --labels type=monitoring --rm -i -t --image=alpine -- sh```
 
 If you don't see a command prompt, try pressing enter.
 / # wget -qO- --timeout=2 http://web.default
@@ -235,6 +243,9 @@ spec:
 
 Now the above pod(s) labelled "web"  is/are accessible to those pods labelled as "monitoring" or  running in the namespace labelled "operations" ( basically its an "or" operation )
 
+
+### Example ingress/egress restricted by nameseletors/podselectors/ports/IP blocks
+
 ```
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -263,11 +274,21 @@ spec:
     ports:
     - protocol: TCP
       port: 6379
+    - protocol: TCP
+      port: 80
+
   egress:
   - to:
     - ipBlock:
-        cidr: 10.0.0.0/24
+        cidr: 10.0.1.0/24
     ports:
     - protocol: TCP
       port: 5978
 ```
+
+Start test pod:
+
+```kubectl run  test-$RANDOM    --rm -i -t --image=alpine -- sh```
+
+
+
