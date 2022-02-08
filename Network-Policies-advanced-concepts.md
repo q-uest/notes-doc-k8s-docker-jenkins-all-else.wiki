@@ -283,12 +283,19 @@ spec:
         cidr: 10.0.1.0/24
     ports:
     - protocol: TCP
-      port: 5978
+      port: 80
 ```
 
-Start test pod:
+Checking egress configuration:
 
-```kubectl run  test-$RANDOM    --rm -i -t --image=alpine -- sh```
+Start 2 pods named web & dest-nginx with a service @port#80:
+
+
+```
+kubectl run  web --image=nginx --labels=role=db --expose --port 80
+kubectl run  dest-nginx --image=nginx --labels=role=frontend --expose --port 80
+
+```
 
 
 
