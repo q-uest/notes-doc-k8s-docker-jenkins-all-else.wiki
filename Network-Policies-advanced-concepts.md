@@ -292,10 +292,19 @@ Start 2 pods named web & dest-nginx with a service @port#80:
 
 
 ```
-kubectl run  web --image=nginx --labels=role=db --expose --port 80
-kubectl run  dest-nginx --image=nginx --labels=role=frontend --expose --port 80
+kubectl run  web --image=nginx --labels=role=db --expose --port=80
+kubectl run  test-ram  --labels=role=frontend --rm -i -t --image=alpine -- sh
 
 ```
 
+
+connecting to the pod test-ram and executing the below. It works. 
+
+```wget http://web.default```
+
+
+Note:
+
+The egress part was not working for the given IPBlock for some reasons. it needs to be checked later.
 
 
