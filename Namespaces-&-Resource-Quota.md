@@ -87,6 +87,7 @@ object-counts-3   5s    configmaps: 1/10, persistentvolumeclaims: 0/4, pods: 1/4
 
 Let's check the resource quota by creating 5 replicas for the below deployment:
 
+# dep.yaml
 ```
 apiVersion: apps/v1
 kind: Deployment
@@ -114,6 +115,9 @@ spec:
       app: demo-voting-app
   replicas: 5
 ```
+
+
+```kubectl apply -f dep.yaml```
 
 **Check whether all the 5 pod's are created:**
 
@@ -148,8 +152,35 @@ The above one sets the pod quota to 10. But, there is another resource quota obj
 
 Checking which one it will take into consideration:
 
-Creating the same above deployment with "replicas: 10" failed, as it takes only the least value set between those 2 quota objects for the resource. 
+**Creating the same above deployment with "replicas: 10" failed, as it takes only the least value set between those 2 quota objects for the resource. **
 
+
+
+**Example: Resource Quota with resources**
+
+```
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: compute-resources
+spec:
+  hard:
+    requests.cpu: "1"
+    requests.memory: 1Gi
+    limits.cpu: "2"
+    limits.memory: 2Gi
+    requests.nvidia.com/gpu: 4
+```
+
+Now, check the above deployment could be rolled out. 
+
+``` kubectl apply -f dep.yaml```
+
+It did not create the deployment and failed with the below error in the replicaSet of the deployment:
+
+** Error creating: pods "voting-app-deploy-547678ccc7-9nqzs" is forbidden: failed quota: compute-resources: must specify limits.cpu,limits.memory,requests.cpu,requests.memory**
+
+It is clear from the message above that the deployment/pod would fail if it does not have resource requests/limits set in its specification.
 
 
 
