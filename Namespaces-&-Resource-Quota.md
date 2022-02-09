@@ -54,3 +54,34 @@ A resource quota, defined by a ResourceQuota object, provides constraints that l
 Resource Quota support is enabled by default for many Kubernetes distributions. It is enabled when the API server --enable-admission-plugins= flag has ```ResourceQuota``` as one of its arguments.
 
 A resource quota is enforced in a particular namespace when there is a ResourceQuota in that namespace.
+
+**Example1: Basic Resource Quota**
+
+```
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: object-counts-3
+spec:
+  hard:
+    configmaps: "10"
+    persistentvolumeclaims: "4"
+    pods: "4"
+    replicationcontrollers: "20"
+    secrets: "10"
+    services: "10"
+    services.loadbalancers: "2"
+```
+
+While checking the quota after applying the above resource quota object in the required namespace:
+
+
+```
+ kubectl get quota
+
+NAME              AGE   REQUEST                                                                                                                                              LIMIT
+object-counts-3   5s    configmaps: 1/10, persistentvolumeclaims: 0/4, pods: 1/4, replicationcontrollers: 0/20, secrets: 1/10, services: 0/10, services.loadbalancers: 0/2
+
+```
+
+
