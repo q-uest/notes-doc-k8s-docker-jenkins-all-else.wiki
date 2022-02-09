@@ -85,3 +85,72 @@ object-counts-3   5s    configmaps: 1/10, persistentvolumeclaims: 0/4, pods: 1/4
 ```
 
 
+Let's check the resource quota by creating 5 replicas for the below deployment:
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voting-app-deploy
+  labels:
+    name: voting-app-deploy
+    app: demo-voting-app
+spec:
+  template:
+    metadata:
+      name: voting-app-pod
+      labels:
+        name: voting-app-pod
+        app: demo-voting-app
+    spec:
+      containers:
+        - name: voting-app
+          image: kodekloud/examplevotingapp_vote:v1
+          ports:
+            - containerPort: 80
+  selector:
+    matchLabels:
+      name: voting-app-pod
+      app: demo-voting-app
+  replicas: 5
+```
+
+**Check whether all the 5 pod's are created:**
+
+
+```
+NAME                                           DESIRED   CURRENT   READY   AGE
+replicaset.apps/voting-app-deploy-547678ccc7   5         3         3       19s
+```
+
+It had created only 3 pods due to the limit set by the resource quota. 
+
+upon describing the replicaset, we'll get to see the warning why it could not create all the 5 pods as requested.
+
+**Error creating: pods "voting-app-deploy-547678ccc7-978zs" is forbidden: exceeded quota: object-counts-3, requested: pods=1, used: pods=4, limited: pods=4**
+
+After bumping up the pod numbers, it created the deployment with the 5 pods.
+
+
+Example: Create multiple resoruce quota objects with same resources:
+
+```
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: object-counts-10
+spec:
+  hard:
+    pods: "10"
+```
+
+The above one sets the pod quota to 10. But, there is another resource quota object with the same resource set to 4 already. 
+
+Checking which one it will take into consideration:
+
+Creating the same above deployment with "replicas: 10" failed, as it takes only the least value set between those 2 quota objects for the resource. 
+
+
+
+
+
