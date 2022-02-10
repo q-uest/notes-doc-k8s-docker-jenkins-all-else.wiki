@@ -329,11 +329,62 @@ spec:
   limits:
   - max:
       cpu: "500m"
+      memory: "500Mi"
     min:
       cpu: "200m"
+      memory: "250Mi"
+
     type: Container
 ```
 
+```
+ kubectl describe limitrange/cpu-min-max-demo-lr
+Name:       cpu-min-max-demo-lr
+Namespace:  qa
+Type        Resource  Min    Max    Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---    ---    ---------------  -------------  -----------------------
+Container   cpu       200m   500m   500m             500m           -
+Container   memory    250Mi  500Mi  500Mi            500Mi          -
+
+```
+
+Create a pod to check whether it enforces the min values given for cpu/memory 200m & 259Mi respectively. 
+
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    env: test
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    imagePullPolicy: IfNotPresent
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "100Mi"
+```
+
+This pod actually tries to request cpu/memory values lesser than the values set in the enforced limiterange above. In this case, the purpose of limitRange is to make sure that every pod requests atleast 200m CPU & 250Mi of memory. Here we got the below error:
+
+**Error from server (Forbidden): error when creating "new1.yaml": pods "nginx" is forbidden: [minimum memory usage per Container is 250Mi, but request is 100Mi, minimum cpu usage per Container is 200m, but request is 100m]**
+
+
+
+Update the pod spec with a revised memory/CPU requests:
+
+```
+    resources:
+      requests:
+        cpu: "300m"
+        memory: "400Mi"
+```
+
+The above succeeds as it complies the min rules set by the limitRange.
 
 
 
