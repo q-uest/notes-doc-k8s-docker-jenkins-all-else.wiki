@@ -307,11 +307,34 @@ LimitRange
 ==========
 
 
-Usage:
+With resource quotas, cluster administrators can restrict resource consumption and creation on a **namespace basis**. Within a namespace, a Pod or Container can consume as much CPU and memory as defined by the namespace's resource quota. There is a concern that one Pod or Container could monopolize all available resources. **A LimitRange is a policy to constrain resource allocations (to Pods or Containers) in a namespace.**
 
-To limit the usage of resources in a shared system between multiple applications and/or users. 
-It sets minimum and maximum resource usage for all the pods/containers in a namespace.
-It sets limits to pods/containers even for the ones whose specification do not have resources set.
+
+A LimitRange provides constraints that can:
+
+- Enforce minimum and maximum compute resources usage per Pod or Container in a namespace.
+- Enforce minimum and maximum storage request per PersistentVolumeClaim in a namespace.
+- Enforce a ratio between request and limit for a resource in a namespace.
+- Set default request/limit for compute resources in a namespace and automatically inject them to Containers at runtime.
+
+
+
+**limitrange.yaml:**
+```
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cpu-min-max-demo-lr
+spec:
+  limits:
+  - max:
+      cpu: "500m"
+    min:
+      cpu: "200m"
+    type: Container
+```
+
+
 
 
 
