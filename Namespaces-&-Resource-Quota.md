@@ -238,4 +238,13 @@ spec:
 
 
 
+The current status of resourcequota:
+
+```
+kubectl get resourcequota
+NAME                AGE   REQUEST                                                                                                                                              LIMIT
+compute-resources   19h   requests.cpu: 500m/1, requests.memory: 500Mi/1Gi, requests.nvidia.com/gpu: 0/4                                                                       limits.cpu: 500m/2, limits.memory: 500Mi/2Gi
+object-counts-10    19h   pods: 2/10                                                                                
+object-counts-3     19h   configmaps: 1/10, persistentvolumeclaims: 0/4, pods: 2/4, replicationcontrollers: 0/20, secrets: 1/10, services: 0/10, services.loadbalancers: 0/2
+```
 
