@@ -178,7 +178,7 @@ Now, check the above deployment could be rolled out.
 
 It did not create the deployment and failed with the below error in the replicaSet of the deployment:
 
-** Error creating: pods "voting-app-deploy-547678ccc7-9nqzs" is forbidden: failed quota: compute-resources: must specify limits.cpu,limits.memory,requests.cpu,requests.memory**
+**Error creating: pods "voting-app-deploy-547678ccc7-9nqzs" is forbidden: failed quota: compute-resources: must specify limits.cpu,limits.memory,requests.cpu,requests.memory**
 
 It is clear from the message above that the deployment/pod would fail if it does not have resource requests/limits set in its specification.
 
