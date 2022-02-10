@@ -298,5 +298,10 @@ kubectl delete -f dep.yaml
 kubectl apply -f dep.yaml
 ```
 
-It created all the 5 replicas as requested.
+It created all the 5 replicas as requested now.
 
+
+========
+
+LimitRange
+==========
