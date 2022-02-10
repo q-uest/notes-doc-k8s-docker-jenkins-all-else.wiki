@@ -305,3 +305,15 @@ It created all the 5 replicas as requested now.
 
 LimitRange
 ==========
+
+
+Usage:
+
+To limit the usage of resources in a shared system between multiple applications and/or users. 
+It sets minimum and maximum resource usage for all the pods/containers in a namespace.
+It sets limits to pods/containers even for the ones whose specification do not have resources set.
+
+
+
+
+
