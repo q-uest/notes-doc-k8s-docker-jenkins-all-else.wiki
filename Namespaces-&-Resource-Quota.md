@@ -180,8 +180,30 @@ It did not create the deployment and failed with the below error in the replicaS
 
 **Error creating: pods "voting-app-deploy-547678ccc7-9nqzs" is forbidden: failed quota: compute-resources: must specify limits.cpu,limits.memory,requests.cpu,requests.memory**
 
-It is clear from the message above that the deployment/pod would fail if it does not have resource requests/limits set in its specification.
+It is clear from the message above that the deployment/pod will fail if it does not have resource requests/limits set in its specification.
 
+**Update dep.yaml with Resource specification:**
 
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: high-priority
+spec:
+  containers:
+  - name: high-priority
+    image: ubuntu
+    command: ["/bin/sh"]
+    args: ["-c", "while true; do echo hello; sleep 10;done"]
+    resources:
+      requests:
+        memory: "1Gi"
+        cpu: "500m"
+      limits:
+        memory: "1Gi"
+        cpu: "500m"
+```
+
+Now the pod is created without issues.
 
 
