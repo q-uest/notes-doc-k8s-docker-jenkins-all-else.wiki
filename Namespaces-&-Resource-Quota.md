@@ -182,28 +182,60 @@ It did not create the deployment and failed with the below error in the replicaS
 
 It is clear from the message above that the deployment/pod will fail if it does not have resource requests/limits set in its specification.
 
-**Update dep.yaml with Resource specification:**
+**Checking the resourcequota & current usage:**
 
 ```
-apiVersion: v1
-kind: Pod
+kubectl get resourcequota
+NAME                AGE   REQUEST                                                                                                                                              LIMIT
+compute-resources   19h   requests.cpu: 0/1, requests.memory: 0/1Gi, requests.nvidia.com/gpu: 0/4                                                                              limits.cpu: 0/2, limits.memory: 0/2Gi
+object-counts-10    19h   pods: 0/10                                                                                
+object-counts-3     19h   configmaps: 1/10, persistentvolumeclaims: 0/4, pods: 0/4, replicationcontrollers: 0/20, secrets: 1/10, services: 0/10, services.loadbalancers: 0/2
+```
+
+
+
+**Update dep.yaml with the Resourcequota specification as below:**
+
+```
+kind: Deployment
 metadata:
-  name: high-priority
+  name: voting-app-deploy
+  labels:
+    name: voting-app-deploy
+    app: demo-voting-app
 spec:
-  containers:
-  - name: high-priority
-    image: ubuntu
-    command: ["/bin/sh"]
-    args: ["-c", "while true; do echo hello; sleep 10;done"]
-    resources:
-      requests:
-        memory: "1Gi"
-        cpu: "500m"
-      limits:
-        memory: "1Gi"
-        cpu: "500m"
+  template:
+    metadata:
+      name: voting-app-pod
+      labels:
+        name: voting-app-pod
+        app: demo-voting-app
+    spec:
+      containers:
+        - name: voting-app
+          image: kodekloud/examplevotingapp_vote:v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "250Mi"
+              cpu: "250m"
+            limits:
+              memory: "250Mi"
+              cpu: "250m"
+  selector:
+    matchLabels:
+      name: voting-app-pod
+      app: demo-voting-app
+  replicas: 2
+
 ```
 
-Now the pod is created without issues.
+```kubectl apply -f dep.yaml```
+
+**The above deployment is created without any issues now.**
+
+
+
 
 
