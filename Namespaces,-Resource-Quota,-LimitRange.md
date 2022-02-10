@@ -431,7 +431,7 @@ spec:
     imagePullPolicy: IfNotPresent
 ```
 
-Describing the pod shows the resource requests/limits set:
+Describing the pod shows the resource requests/limits set per the limitRange above:
 
 ```
    Limits:
