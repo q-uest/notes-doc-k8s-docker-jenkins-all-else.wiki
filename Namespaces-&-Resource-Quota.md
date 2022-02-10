@@ -247,4 +247,56 @@ compute-resources   19h   requests.cpu: 500m/1, requests.memory: 500Mi/1Gi, requ
 object-counts-10    19h   pods: 2/10                                                                                
 object-counts-3     19h   configmaps: 1/10, persistentvolumeclaims: 0/4, pods: 2/4, replicationcontrollers: 0/20, secrets: 1/10, services: 0/10, services.loadbalancers: 0/2
 ```
+======
+
+**Example: Bump up # of Replicas of the deployment (in dep.yaml) to 5:**
+
+
+It created only 4 pods out of the 5 requested.
+
+```
+kubectl get deployment
+NAME                READY   UP-TO-DATE   AVAILABLE   AGE
+voting-app-deploy   4/5     4            4           2m32s
+```
+
+**Error with the deployment's replicaset:**
+
+exceeded quota: compute-resources, requested: requests.cpu=250m,requests.memory=250Mi, used: requests.cpu=1,requests.memory=1000Mi, limited: requests.cpu=1,requests.memory=1Gi
+
+**Bump up & apply the reesoure quota:**
+
+```
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: compute-resources
+spec:
+  hard:
+    requests.cpu: "1.5"
+    requests.memory: 1.5Gi
+    limits.cpu: "2"
+    limits.memory: 2Gi
+    requests.nvidia.com/gpu: 4
+
+```
+The requests.cpu & requests.memory have been updated as above & applied the same. Here is the current status of it:
+
+
+``` 
+kubectl get resourcequota
+NAME                AGE   REQUEST                                                                                                                                              LIMIT
+compute-resources   19h   **requests.cpu: 1/1500m, requests.memory: 1000Mi/1536Mi**, requests.nvidia.com/gpu: 0/4                                                                  limits.cpu: 1/2, limits.memory: 1000Mi/2Gi
+object-counts-10    19h   pods: 4/10                                                                                
+object-counts-3     19h   configmaps: 1/10, persistentvolumeclaims: 0/4, pods: 4/5, replicationcontrollers: 0/20, secrets: 1/10, services: 0/10, services.loadbalancers: 0/2
+```
+
+Apply the dep.yaml and check whether it creates all the replicas:
+
+```
+kubectl delete -f dep.yaml
+kubectl apply -f dep.yaml
+```
+
+It created all the 5 replicas as requested.
 
