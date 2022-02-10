@@ -387,7 +387,57 @@ Update the pod spec with a revised memory/CPU requests:
 The above succeeds as it complies the min rules set by the limitRange.
 
 
+=====
+
+**Example: Setting the default resource limits/requests to pods (that do not have any resource values in its spec):**
 
 
+```
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: mem-limit-range
+spec:
+  limits:
+  - default:
+      memory: 512Mi
+    defaultRequest:
+      memory: 256Mi
+    type: Container
+```
+
+Describing the limitRange:
+
+```
+Type        Resource  Min  Max  Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---  ---------------  -------------  -----------------------
+Container   memory    -    -    256Mi            512Mi          -
+
+```
+
+Create a pod wihout any resource specfication:
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    env: test
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    imagePullPolicy: IfNotPresent
+```
+
+Describing the pod shows the resource requests/limits set:
+
+```
+   Limits:
+      memory:  512Mi
+    Requests:
+      memory:     256Mi
+```
 
 
