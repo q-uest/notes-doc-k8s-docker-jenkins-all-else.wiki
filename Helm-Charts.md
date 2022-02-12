@@ -6,7 +6,7 @@
 helm create nginx
 ```
 
-# This generates templates in the current working directory under a directory name, "nginx"
+**This generates templates in the current working directory under a directory name, "nginx"**
 
 
 ```
