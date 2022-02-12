@@ -13,10 +13,12 @@ helm create nginx
  helm install first_rel ./nginx
 ```
 
-* Create a Release or Rollout changes to K8s cluster:
+* Create a Release/Rollout changes to K8s cluster:
 
 
-``` helm install frstrel ./nginx```
+``` 
+helm install <RELEASE_NAME> <HELM-CHART-PATH>
+helm install frstrel ./nginx```
 
 # This renders the values, generates manifest files and execute it.
 
