@@ -60,7 +60,7 @@ helm template newrel ./nginx
 
 ```
 
-# This renders the templates & shows them
+**This renders the templates & shows them**
 
 * Rollback
 
