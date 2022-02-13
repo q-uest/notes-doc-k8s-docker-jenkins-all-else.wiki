@@ -18,7 +18,7 @@ helm install frstrel ./nginx
 
 ```
 
-# This renders the values, generates manifest files and executes the same on the cluster.
+**This renders the values, generates manifest files and executes the same on the cluster.**
 
 
 * List the Release details of Helm:
