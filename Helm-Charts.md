@@ -9,25 +9,19 @@ helm create nginx
 **This generates templates in the current working directory under a directory name, "nginx"**
 
 
-```
- Syntax:
- helm install [NAME] [CHART] [flags]
-
- helm install first_rel ./nginx
-
-```
-
 * Create a Release/Rollout changes to K8s cluster:
 
 
 ``` 
 helm install <RELEASE_NAME> <HELM-CHART-PATH>
-helm install frstrel ./nginx```
+helm install frstrel ./nginx
 
-# This renders the values, generates manifest files and execute it.
+```
+
+# This renders the values, generates manifest files and executes the same on the cluster.
 
 
-* List the Release details of Helm
+* List the Release details of Helm:
 
 ```
 helm list
@@ -39,7 +33,8 @@ frstrel qa              1               2022-02-12 22:17:08.2694875 +0530 IST   
 
 *Check the changes rolleout on the cluster
 
-```kubectl get all
+```
+kubectl get all
 NAME                                 READY   STATUS    RESTARTS   AGE
 pod/frstrel-nginx-78d694b884-2cfbf   1/1     Running   0          85s
 
@@ -52,6 +47,9 @@ deployment.apps/frstrel-nginx   1/1     1            1           85s
 NAME                                       DESIRED   CURRENT   READY   AGE
 replicaset.apps/frstrel-nginx-78d694b884   1         1         1       85s
 ```
+
+**Note:**
+The Release_Name is prefixed with the objects created by the Helm Chart.
 
 * Generating templates
 
@@ -91,6 +89,7 @@ replicaset.apps/frstrel-nginx-78d694b884     1         1         1       8h
 replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1         1       28s
 
 ```
+
 **Changed the container's port# now from 8080 to 90**
 
 **helm upgrade secondrel ./nginx**
@@ -116,10 +115,10 @@ replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1
 
 ```
 
-This command rollsback not only deployments, but also the application level changes. For example, if there is any change to the container's port# done, that will also be rolled back. 
+This command rolls-back not only the deployments, but also the application level changes done (like changing the port#)
 
 
-**# Made another revision/change to the service's port, from 80 to 9090**
+**# Made another revision/change to the service's port, this time from 90 to 9090**
 
 ```
 helm list
@@ -129,9 +128,12 @@ secondrel       qa              3               2022-02-13 07:14:34.0461201 +053
 ```
 
 
-```helm rollback <RELEASE_NAME> <REVISION#>
+**Rollback to the first Revision**
 
- helm rollback secondrel 1
+```
+helm rollback <RELEASE_NAME> <REVISION#>
+
+helm rollback secondrel 1
 
 ```
 
@@ -139,19 +141,21 @@ secondrel       qa              3               2022-02-13 07:14:34.0461201 +053
 
 ```
 helm list
+
 NAME            NAMESPACE       REVISION        UPDATED                                 STATUS          CHART      APP VERSION
 frstrel         qa              1               2022-02-12 22:17:08.2694875 +0530 IST   deployed        nginx-0.1.01.16.0
 secondrel       qa              4               2022-02-13 07:18:01.5227246 +0530 IST   deployed        nginx-0.2.01.17.0
+
 ```
 
 
-**Check to see whether the service port# is changed to how it was @revision 1, when the release is rolled out:**
+**Check to see whether the service port# is changed to how it was with revision#1, when the release was rolled out:**
 
 ```
 kubectl get svc
 NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
 frstrel-nginx     ClusterIP   10.111.40.33   <none>        8080/TCP   9h
-secondrel-nginx   ClusterIP   10.96.0.164    <none>        8080/TCP   17m
+**secondrel-nginx   ClusterIP   10.96.0.164    <none>        8080/TCP   17m**
 ```
 
 * Checking revision history or the current status of a particular Release
