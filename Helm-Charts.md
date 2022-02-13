@@ -149,7 +149,7 @@ secondrel       qa              4               2022-02-13 07:18:01.5227246 +053
 ```
 
 
-**Check to see whether the service port# is changed to how it was with revision#1, when the release was rolled out:**
+**Check to see whether the service port# is changed to how it was with revision#1, when it was rolled out:**
 
 ```
 kubectl get svc
