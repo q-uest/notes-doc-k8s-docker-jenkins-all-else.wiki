@@ -142,7 +142,7 @@ secondrel       qa              4               2022-02-13 07:18:01.5227246 +053
 kubectl get svc
 NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
 frstrel-nginx     ClusterIP   10.111.40.33   <none>        8080/TCP   9h
-**secondrel-nginx   ClusterIP   10.96.0.164    <none>        8080/TCP   17m**
+secondrel-nginx   ClusterIP   10.96.0.164    <none>        8080/TCP   17m
 ```
 
 * Checking revision history or the current status of a particular Release
