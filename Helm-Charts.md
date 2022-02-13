@@ -1,15 +1,27 @@
 ### Helm Charts
 
-* Create a Helm Chart:
+* Create Helm Chart for the application:
+
+**Command Syntax:**
 
 ``` 
+helm create <Name>
+
+_This command creates a chart directory along with the common files and_
+_directories used in a chart._
+
+```
+
+**Example:**
+
+```
 helm create nginx
 ```
 
 **This generates templates in the current working directory under a directory name, "nginx"**
 
 
-* Create a Release/Rollout changes to K8s cluster:
+* Install/Rollout Release to K8s cluster:
 
 
 ``` 
@@ -18,7 +30,7 @@ helm install frstrel ./nginx
 
 ```
 
-**This renders the values, generates manifest files and executes the same on the cluster.**
+**This renders the values, generates manifest files (if none is there in the given path) and executes the same onto the cluster.**
 
 
 * List the Release details of Helm:
@@ -31,7 +43,7 @@ frstrel qa              1               2022-02-12 22:17:08.2694875 +0530 IST   
 ```
 
 
-* Check the changes rolledout on to the cluster
+* Check the changes rolled-out on to the cluster
 
 ```
 kubectl get all
@@ -60,7 +72,7 @@ helm template newrel ./nginx
 
 ```
 
-**This renders the templates & shows them**
+**This renders the templates **
 
 * Rollback
 
@@ -90,7 +102,7 @@ replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1         1       28s
 
 ```
 
-**Edit "values.yaml" in the chart directory to change the container's port# now from 8080 to 90**
+**For this test, edit "values.yaml" in the chart directory to change the container's port# now from 8080 to 90**. 
 
 **helm upgrade secondrel ./nginx**
 
@@ -103,7 +115,7 @@ pod/secondrel-nginx-5ffc7cddc8-nmvn4   1/1     Running   0          9m11s
 
 NAME                      TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
 service/frstrel-nginx     ClusterIP   10.111.40.33   <none>        8080/TCP   8h
-**service/secondrel-nginx   ClusterIP   10.96.0.164    <none>        90/TCP     9m11s**
+service/secondrel-nginx   ClusterIP   10.96.0.164    <none>        90/TCP     9m11s
 
 NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
 deployment.apps/frstrel-nginx     1/1     1            1           8h
@@ -118,7 +130,7 @@ replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1
 This command rolls-back not only the deployments, but also the application level changes done (like changing the port#)
 
 
-** Made another revision/change to the service's port, this time from 90 to 9090**
+** Made another revision/change to the service's port, this time, changing the port# from 90 to 9090  in "values.yaml"**
 
 ```
 helm list
@@ -137,7 +149,7 @@ helm rollback secondrel 1
 
 ```
 
-# Check the helm list
+**Check the helm list**
 
 ```
 helm list
@@ -171,6 +183,16 @@ REVISION        UPDATED                         STATUS          CHART           
 
 
 
+* Uninstall/Delete Releases
+
+
+
+```
+ helm uninstall/del <RELEASE_NAME>:
+    It removes all of the resources associated with the last release of the chart as well as the release history, freeing it up for future use.
+
+ helm del frstrel
+```
 
 
 
