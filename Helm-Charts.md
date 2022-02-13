@@ -145,15 +145,15 @@ frstrel-nginx     ClusterIP   10.111.40.33   <none>        8080/TCP   9h
 **secondrel-nginx   ClusterIP   10.96.0.164    <none>        8080/TCP   17m**
 ```
 
-* Checking revision history of a particular Release
+* Checking revision history or the current status of a particular Release
 
 ```
-helm history secondrel
+**helm history secondrel**
 REVISION        UPDATED                         STATUS          CHART           APP VERSION     DESCRIPTION
 1               Sun Feb 13 07:00:28 2022        superseded      nginx-0.2.0     1.17.0          Install complete
 2               Sun Feb 13 07:04:12 2022        superseded      nginx-0.2.0     1.17.0          Upgrade complete
 3               Sun Feb 13 07:14:34 2022        superseded      nginx-0.2.0     1.17.1          Upgrade complete
-4               Sun Feb 13 07:18:01 2022        deployed        nginx-0.2.0     1.17.0          Rollback to 1
+**4               Sun Feb 13 07:18:01 2022        deployed        nginx-0.2.0     1.17.0          Rollback to 1**
 ```
 
 
