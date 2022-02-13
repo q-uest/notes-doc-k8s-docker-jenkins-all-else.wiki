@@ -10,7 +10,11 @@ helm create nginx
 
 
 ```
+ Syntax:
+ helm install [NAME] [CHART] [flags]
+
  helm install first_rel ./nginx
+
 ```
 
 * Create a Release/Rollout changes to K8s cluster:
@@ -51,10 +55,12 @@ replicaset.apps/frstrel-nginx-78d694b884   1         1         1       85s
 
 * Generating templates
 
+```
 helm template <release_name> <helm-chart-path>
 
 helm template newrel ./nginx
 
+```
 
 # This renders the templates & shows them
 
@@ -84,10 +90,12 @@ NAME                                         DESIRED   CURRENT   READY   AGE
 replicaset.apps/frstrel-nginx-78d694b884     1         1         1       8h
 replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1         1       28s
 
-**# Made a change to the container's port now from 8080 to 90**
+```
+**Changed the container's port# now from 8080 to 90**
 
 **helm upgrade secondrel ./nginx**
 
+```
 kubectl get all
 NAME                                   READY   STATUS    RESTARTS   AGE
 pod/dest-nginx                         1/1     Running   1          9h
@@ -106,6 +114,7 @@ NAME                                         DESIRED   CURRENT   READY   AGE
 replicaset.apps/frstrel-nginx-78d694b884     1         1         1       8h
 replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1  
 
+```
 
 This command rollsback not only deployments, but also the application level changes. For example, if there is any change to the container's port# done, that will also be rolled back. 
 
