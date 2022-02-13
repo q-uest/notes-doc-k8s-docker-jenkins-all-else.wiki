@@ -31,7 +31,7 @@ frstrel qa              1               2022-02-12 22:17:08.2694875 +0530 IST   
 ```
 
 
-*Check the changes rolleout on the cluster
+* Check the changes rolledout on the cluster
 
 ```
 kubectl get all
