@@ -31,7 +31,7 @@ frstrel qa              1               2022-02-12 22:17:08.2694875 +0530 IST   
 ```
 
 
-* Check the changes rolledout on the cluster
+* Check the changes rolledout on to the cluster
 
 ```
 kubectl get all
@@ -90,7 +90,7 @@ replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1         1       28s
 
 ```
 
-**Changed the container's port# now from 8080 to 90**
+**Edit "values.yaml" in the chart directory to change the container's port# now from 8080 to 90**
 
 **helm upgrade secondrel ./nginx**
 
@@ -118,7 +118,7 @@ replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1
 This command rolls-back not only the deployments, but also the application level changes done (like changing the port#)
 
 
-**# Made another revision/change to the service's port, this time from 90 to 9090**
+** Made another revision/change to the service's port, this time from 90 to 9090**
 
 ```
 helm list
