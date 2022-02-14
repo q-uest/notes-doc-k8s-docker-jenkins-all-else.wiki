@@ -195,7 +195,11 @@ REVISION        UPDATED                         STATUS          CHART           
 ```
 
 
+* Command to Upgrade a Release, only if it is there already, else Install it:
 
+helm upgrade --install firsthelm ./nginx
+
+This command is very helpful to use from your ci/cd pipelines....
 
 
 
