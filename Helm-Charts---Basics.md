@@ -7,8 +7,7 @@
 ``` 
 helm create <Name>
 
-_This command creates a chart directory along with the common files and_
-_directories used in a chart._
+This command creates a chart directory along with the common files and directories used in a chart.
 
 ```
 
