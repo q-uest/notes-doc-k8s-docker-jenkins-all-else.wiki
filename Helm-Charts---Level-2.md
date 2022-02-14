@@ -98,11 +98,11 @@ Containers:
 
 * Change/Upgrade the Helm Release:
 
-Update port# in _values.yaml_, from 80 to 90 and upgrade the Release.
+Update port in _values.yaml_, from 80 to 90 and upgrade the Release.
 
 ```
 helm upgrade rel1 ./rel1
-
+```
 * Check the pod to see whether the added 2nd container remains there and overall status:
 
 
