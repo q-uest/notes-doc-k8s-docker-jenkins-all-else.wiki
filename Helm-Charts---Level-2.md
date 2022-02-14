@@ -124,7 +124,7 @@ replicaset.apps/rel1-66b75ffcb4   1         1         1       20m
 ```
 
 Note:
-The replicaset of the first revision could be seen there with 0 pods.
+The replicaset of the first (Previous) revision could be seen there with 0 pods.
 
 The updated port number is changed to 90 now.
 
