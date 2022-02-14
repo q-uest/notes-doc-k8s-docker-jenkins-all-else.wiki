@@ -103,7 +103,7 @@ Update port in _values.yaml_, from 80 to 90 and upgrade the Release.
 ```
 helm upgrade rel1 ./rel1
 ```
-* Check the pod to see whether the added 2nd container remains there and overall status:
+* Check the pod to see whether the added 2nd container (testhelm) remains there and overall status:
 
 
 ```
@@ -128,7 +128,7 @@ The replicaset of the first revision could be seen there with 0 pods.
 
 The updated port number is changed to 90 now.
 
-* Describe the pod to see whether the direct change of adding the 2nd container is still there:
+* Describe the pod to see whether the direct change of adding the 2nd container (testhelm) is still there:
 
 ```
 Containers:
