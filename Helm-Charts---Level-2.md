@@ -128,7 +128,7 @@ The replicaset of the first revision could be seen there with 0 pods.
 
 The updated port# is changed to 90 now.
 
-### Describe the pod to see whether the direct change of adding the 2nd container is still there:
+* Describe the pod to see whether the direct change of adding the 2nd container is still there:
 
 ```
 Containers:
