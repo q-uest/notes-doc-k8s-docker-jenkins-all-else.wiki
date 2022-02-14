@@ -1,5 +1,9 @@
 ### Testing how changes done to a deployment/pod directly (not through Helm) affects the next Helm Release
 
+Background:
+
+In a k8's environment where Helm was used to rollout a release, a user (by mistake) added one more container to the pod directly through kubectl. This test shows how this change will be dealt by Helm while rolling out a new change/release.
+
 * Create/Install Helm Chart
 
 helm create rel1
