@@ -59,7 +59,9 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this 
 
 Note:
 
-Generally the template helper file does not have to be always "_helpers.tpl" only, it could be named differently also. (in that case, the file name should be specified through some Helm flags/options)
+Generally the template helper file does not have to be always "_helpers.tpl" only, it could be named differently also. In that case, it should be specified explicitly like below:
+
+helm template _test_ _./multiple-env/_ -f _./multiple-env/values-qa.yaml_
  
 ==========
 
