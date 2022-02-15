@@ -1,19 +1,19 @@
 **Define/Include:**
 
-To copy a block of text/code which needs to be duplicated at multiple place
+To copy a literal or a value ( which is produced by executing a block of code) at multiple places in templates.
 
 **Define:**
 
-To assign a block of text to a variable/identity. Should be defined in **_helpers.tpl**
+To assign a value or a block of code to a variable/identity. Should be defined in **_helpers.tpl**
 
 **Include:**
 
-To be used in templates wherever  you need to include the block of text defined.
+To specify a variable in templates where its value needs to be substitued.
 
 
 Example:
 
-Define a variable with template file (_helpers.tpl):
+**Define a variable with template file (_helpers.tpl):**
 
 * A simple example:
 
@@ -22,6 +22,7 @@ Define a variable with template file (_helpers.tpl):
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 ```
+
 * Example-2: Define & Refer variables -
 
 ```
@@ -50,7 +51,7 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this 
 ```
 
 
-* Referred the variable in deployment.yaml template as below:
+* **Referred the variable in deployment.yaml template as below:**
 
 **name: {{ include "helmtest.fullname" . }}**
 
