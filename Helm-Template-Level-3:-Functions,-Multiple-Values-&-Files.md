@@ -184,4 +184,9 @@ For example, this template snippet includes a template called mytpl, then lowerc
 
     value: {{ include "mytpl" . | lower | quote }}
 
+## Network Functions
+
+* getHostByName
+  receives a domain name and returns the ip address.
+
 ===
