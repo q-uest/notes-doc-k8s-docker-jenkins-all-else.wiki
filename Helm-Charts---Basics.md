@@ -13,7 +13,7 @@
 **Command Syntax:**
 
 ``` 
-helm create <Name>
+**helm create <Name>**
 
 This command creates a chart directory along with the common files and directories used in a chart.
 
