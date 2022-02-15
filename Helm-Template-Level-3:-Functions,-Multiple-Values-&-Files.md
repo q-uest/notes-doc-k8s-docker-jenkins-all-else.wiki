@@ -61,7 +61,7 @@ Note:
 
 Generally the template helper file does not have to be always "_helpers.tpl" only, it could be named differently also. In that case, it should be specified explicitly like below:
 
-helm template _test_ _./multiple-env/_ -f _./multiple-env/values-qa.yaml_
+**helm template _test_ _./multiple-env/_ -f _./multiple-env/values-qa.yaml_**
  
 ==========
 
