@@ -55,4 +55,10 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this 
 
 **name: {{ include "helmtest.fullname" . }}**
 
+
+
+Note:
+
+Generally the template helper file does not have to be always "_helpers.tpl" only, it could be named differently also. (in that case, the file name should be specified through some Helm flags/options)
+ 
 ====
