@@ -2,9 +2,9 @@
 
 **The 3 important concepts of Helm:**
 
-The _chart_ is a bundle of information necessary to create an instance of a Kubernetes application.
-The _config _contains configuration information that can be merged into a packaged chart to create a releasable object.
-A _release _is a running instance of a chart, combined with a specific config.
+1. The _chart_ is a bundle of information necessary to create an instance of a Kubernetes application.
+1. The _config _contains configuration information that can be merged into a packaged chart to create a releasable object.
+1. A _release _is a running instance of a chart, combined with a specific config.
 
 
 
