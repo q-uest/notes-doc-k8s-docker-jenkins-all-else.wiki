@@ -63,6 +63,12 @@ Generally the template helper file does not have to be always "_helpers.tpl" onl
 
 **helm template _test_ _./multiple-env/_ -f _./multiple-env/values-qa.yaml_**
  
+Multiple value files can also be passed in the above. In case, if a same value defined in both the files, the value in the second file will be used.
+For example,
+
+**helm template _test_ _./multiple-env/_ -f _./multiple-env/values-qa.yaml_** -f _./multiple-env/values-common.yaml_
+
+
 ==========
 
 ## Helm functions and examples
