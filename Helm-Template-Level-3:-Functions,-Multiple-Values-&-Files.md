@@ -65,6 +65,9 @@ Generally the template helper file does not have to be always "_helpers.tpl" onl
 
 ## Helm functions and examples
 
+Refer official Helm Documentation:
+https://helm.sh/docs/chart_template_guide/function_list/
+
 
 Note: the vaules.yaml for this is at https://github.com/DeekshithSN/Helm_charts/blob/master/Tem_functions/values.yaml 
 
