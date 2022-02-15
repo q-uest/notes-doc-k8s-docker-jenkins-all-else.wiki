@@ -28,8 +28,8 @@ Define a variable with template file (_helpers.tpl):
 
 {{/*
 Create a default fully qualified app name.
-If there is a value defined for "fullnameOverride", the first 63 characters only are printed & added with a suffix "-",
-else it concatenates & prints ".Chart.name" & ".Values.nameOverride" 
+If there is a value defined for "fullnameOverride", the first 63 characters only are printed & 
+added with a suffix "-", else it concatenates & prints ".Chart.name" & ".Values.nameOverride" 
 If release name contains chart name it will be used as a full name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 
