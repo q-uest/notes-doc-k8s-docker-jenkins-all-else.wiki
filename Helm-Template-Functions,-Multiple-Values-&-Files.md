@@ -53,7 +53,7 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this 
 
 * Referred the variable in deployment.yaml template as below:
 
-**name: {{ include "helmtest.fullname" . }}**
+**_name: {{ include "helmtest.fullname" . }}_**
 
 
 
