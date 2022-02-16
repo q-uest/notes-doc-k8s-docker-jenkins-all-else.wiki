@@ -120,6 +120,60 @@ drink: "Coffee"
 food: "PIZZA"
 
 ```
+
+* Looping through range of value with "Range" function:
+
+**Values.yaml**
+```
+
+pizzaToppings:
+  - mushrooms
+  - cheese
+  - peppers
+  - onions
+
+```
+
+**Template file:**
+
+```
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-configmap
+data:
+  myvalue: "Hello World"
+  {{- with .Values.favorite }}
+  drink: {{ .drink | default "tea" | quote }}
+  food: {{ .food | upper | quote }}
+  {{- end }}
+  toppings: |-
+    {{- range .Values.pizzaToppings }}
+    - {{ . | title | quote }}
+    {{- end }}
+```
+
+```
+ helm template mytest .
+
+```
+
+
+```
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mytest-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "PIZZA"
+  toppings: |-
+    - "Mushrooms"
+    - "Cheese"
+    - "Peppers"
+    - "Onions"
+```
 ======
 * Variables
 
