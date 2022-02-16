@@ -16,11 +16,11 @@ helm template test ./test-func/ --set image.repository="k8s/nginx"
 
 Scenario:
 
-We've 3 environments such as Dev,QA & Prod, and each environment has unique settings. Each environments has 2 files - values.yaml & config.yaml to store those settings. The application settings are stored in config.yaml which is used to create a configmap object. Each environment has its own directory under the path - ~/config/ to store the "config.yaml".  For example, prod environment has its @ ~/config/prod/config.yaml.
+We've 3 environments such as Dev,QA & Prod to support. Each environment has unique settings which are stored in 2 files - values.yaml & config.yaml. The application settings are stored in config.yaml which is used to generate the configmap template. Each environment has its own directory under the path - ~/config/ to store the "config.yaml" for it.  For example, prod environment has its @ ~/config/prod/config.yaml.
 
 
  
-**The contents of "~/config/prod/config.yaml":**
+**The key/values of "~/config/prod/config.yaml":**
 
 ```
 timeout: 2s
@@ -31,7 +31,7 @@ xms: 16G
 xmx: 64G
 ```
 
-**The contents of "values-prod.yaml":**
+**The key/values of "values-prod.yaml":**
 
 ```
 configfilename: application.proprties
@@ -44,6 +44,7 @@ hpa:
   min: 2
   utilization: 60
 ```
+
 The configmap template looks like below:
 
 ```
@@ -58,6 +59,8 @@ data:
 {{ $path := (printf "config/%v/config.yaml" .Values.env )}}
 {{ .Files.Get $path | indent 4 }}
 ```
+
+A variable "$path" is used here to capture the path of config.yaml, and ".Files.Get" is used to fetch the contents of the same.
 
 * Execute Helm for creating templates:
 
