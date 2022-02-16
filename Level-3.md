@@ -87,3 +87,36 @@ data:
      xms: 16G
      xmx: 64G
 ```
+
+======
+
+**"with" Control**
+
+It sets a scope to reduce repetition with template files.
+
+Example:
+
+**Values.yaml**
+
+```
+favourite:
+  drink: Coffee
+  food: Pizza
+```
+
+Using "with" in a template file:
+
+```
+{{- with .Values.favourite. }}
+drink: {{ .drink | default "Tea" | quote }}
+food: {{ .food | upper | quote }}
+{{- end }}
+```
+
+When executed, this will result in :
+
+```
+drink: "Coffee"
+food: "PIZZA"
+
+```
