@@ -158,7 +158,7 @@ data:
 
 ```
 
-**Output**
+**Output:**
 ```
 apiVersion: v1
 kind: ConfigMap
