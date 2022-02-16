@@ -69,12 +69,13 @@ helm template test -f values-prod.yaml ./test
 
 Eventually, after triggering Helm, the manifest file for "configmap.yaml" will be like this:
 
-_data:_
-  _application.properties: |_
-    _timeout: 2s_
-    _logs: /var/log/app.log_
-    _dbip: 34.12.133.64_
-    _activeconnections: 600_
-    _xms: 16G_
-    _xmx: 64G_
-
+_
+data:
+  application.properties: |
+     timeout: 2s
+     logs: /var/log/app.log
+     dbip: 34.12.133.64
+     activeconnections: 600
+     xms: 16G
+     xmx: 64G
+_
