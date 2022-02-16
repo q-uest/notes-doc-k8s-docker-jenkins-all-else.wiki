@@ -120,3 +120,14 @@ drink: "Coffee"
 food: "PIZZA"
 
 ```
+======
+* Variables
+
+Example to declare,assign & print a variable:
+
+{{- with $relname := .Release.Name -}}
+
+release: {{ $relname }} 
+
+
+=====
