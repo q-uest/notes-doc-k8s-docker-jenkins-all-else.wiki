@@ -125,9 +125,10 @@ food: "PIZZA"
 
 Example to declare,assign & print a variable:
 
+```
 {{- with $relname := .Release.Name -}}
 
 release: {{ $relname }} 
-
+```
 
 =====
