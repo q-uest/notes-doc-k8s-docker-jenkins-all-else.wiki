@@ -66,10 +66,15 @@ helm template test -f values-prod.yaml ./test
 
 ```
 
+The rendered configmap.yaml :
 
-Eventually, after triggering Helm, the manifest file for "configmap.yaml" will be like this:
-
-_
+```
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-configmap
+  labels:
+    app: mysql
 data:
   application.properties: |
      timeout: 2s
@@ -78,4 +83,4 @@ data:
      activeconnections: 600
      xms: 16G
      xmx: 64G
-_
+```
