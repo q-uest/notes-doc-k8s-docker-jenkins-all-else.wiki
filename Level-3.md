@@ -90,7 +90,7 @@ data:
 
 ======
 
-**"with" Control**
+**"with" Control:**
 
 It sets a scope to reduce repetition with template files.
 
