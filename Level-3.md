@@ -153,6 +153,10 @@ data:
     {{- end }}
 ```
 
+Note:
+
+The title function coverts the given into camel text. See the output below.
+
 ```
  helm template mytest .
 
