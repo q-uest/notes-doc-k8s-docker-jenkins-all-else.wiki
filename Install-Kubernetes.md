@@ -1,10 +1,11 @@
-1) Install Docker on ALL machines
+**1) Install Docker on both Master & Nodes**
 
 
 Reference:
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
 
-```sudo apt update;sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
+```
+sudo apt update;sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
 
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
@@ -38,7 +39,7 @@ groups
 
 **Make sure docker installed in master and nodes, make sure master has 2 cpu's**
 
-* Execute below commands in both master and node
+* Execute the below commands on both master and node(s)
 
 ```
 sudo apt-get update && sudo apt-get install -y apt-transport-https curl
@@ -92,16 +93,21 @@ Environment="KUBELET_KUBECONFIG_ARGS=--bootstrap-kubeconfig=/etc/kubernetes/boot
 
 Finally, run kubeadm reset and then kubeadm init (as above)
 
+
 ```
 
+kubectl apply -f  https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml 
+ 
+```
 
-
+* Execute the below as a non-root user (ubuntu):
+```
 export KUBECONFIG=/etc/kubernetes/admin.conf
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config;mkdir -p $HOME/.kube
+```
 
-kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/2140ac876ef134e0ed5af15c65e414cf26827915/Documentation/kube-flannel.yml
 
 ```
 
