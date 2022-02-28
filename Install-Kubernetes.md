@@ -15,7 +15,7 @@ sudo apt install docker-ce -y
 
 sudo systemctl status docker
 
-**Execute docker without sudo for the user you will be connected to & run Docker**
+*Execute docker without sudo for the user you will be connected to & run Docker
 
 -- Login to the <user>
 
