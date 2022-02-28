@@ -98,6 +98,7 @@ Finally, run kubeadm reset and then kubeadm init (as above)
 
 
 ```
+Only on Master:
 
 kubectl apply -f  https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml 
  
