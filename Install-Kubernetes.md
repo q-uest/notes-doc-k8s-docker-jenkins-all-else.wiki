@@ -21,13 +21,16 @@ sudo systemctl status docker
 
 
 
-* Execute docker without sudo for the user you will be connected to & run Docker
+* Execute docker without prefixing sudo for a non-root user
 
--- Login to the <user>
+-- Login to the _USERNAME_
 
-```sudo usermod -aG docker ${USER}```
+```
+sudo usermod -aG docker ${USER}
+```
 
-**<Logout & Login back>**
+* Verify the user is part of Docker group
+(Logout & Login back)
 
 groups
 
