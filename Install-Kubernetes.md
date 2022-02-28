@@ -59,12 +59,16 @@ sudo apt-mark hold kubelet kubeadm kubectl
 
 for more details https://kubernetes.io/docs/setup/independent/install-kubeadm/
 
-* Execute below commands in master
+* Execute below commands only on MASTER node:
 
 after executing this command you will get node's joining command, copy and paste it somewhere
 
 ```
 kubeadm init --pod-network-cidr=10.244.0.0/16 
+
+( if you have forgot to do then use kubeadm token create --print-join-command )
+
+
 ```
 
 THE ABOVE STEP FAILED....The below one fixed it:
@@ -75,7 +79,7 @@ THE ABOVE STEP FAILED....The below one fixed it:
 
 docker info | grep Cgroup
 
-* The result of the above command would be something like this:
+-- The result of the above command would be something like this:
 
 Cgroup Driver: cgroupfs
 Cgroup Version: 1
@@ -83,29 +87,36 @@ Then, update kubelet args (KUBELET_KUBECONFIG_ARGS) in /etc/systemd/system/kubel
 
 My config file looks like this after the modification:
 
-...
 
 Environment="KUBELET_KUBECONFIG_ARGS=--bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfig=/e`tc/kubernetes/kubelet.conf --cgroup-driver=cgroupfs"
-...
-Finally, run kubeadm reset and then kubeadm init.
+
+Finally, run kubeadm reset and then kubeadm init (as above)
 
 ```
 
 
-( if you have forgot to do then use kubeadm token create --print-join-command )
+
 export KUBECONFIG=/etc/kubernetes/admin.conf
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config;mkdir -p $HOME/.kube
-sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+
 kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/2140ac876ef134e0ed5af15c65e414cf26827915/Documentation/kube-flannel.yml
-Execute join command in node, which may look like as mentioned below
+
+```
+
+
+* Execute join command on NODE(s), which may look like as mentioned below:
 
    kubeadm join 10.128.0.8:6443 --token q915fe.do2ty6a8ow6qjixt \
    --discovery-token-ca-cert-hash sha256:acd137106e6b763d1ca6b5a4f7c1b1538c2ee8af81e47f9ea3f385c66cd710b3 
-Then to verify use below commands
 
+
+
+* Then to verify use below commands
+
+```
 kubectl get nodes
 kubectl get pods
 Kubectl get service
-
+```
