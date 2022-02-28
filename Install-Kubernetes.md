@@ -63,7 +63,36 @@ for more details https://kubernetes.io/docs/setup/independent/install-kubeadm/
 
 after executing this command you will get node's joining command, copy and paste it somewhere
 
-kubeadm init --pod-network-cidr=10.244.0.0/16 ( if you have forget to do then use kubeadm token create --print-join-command )
+```
+kubeadm init --pod-network-cidr=10.244.0.0/16 
+```
+
+THE ABOVE STEP FAILED....The below one fixed it:
+
+
+```
+* first find Docker cgroup:
+
+docker info | grep Cgroup
+
+* The result of the above command would be something like this:
+
+Cgroup Driver: cgroupfs
+Cgroup Version: 1
+Then, update kubelet args (KUBELET_KUBECONFIG_ARGS) in /etc/systemd/system/kubelet.service.d/10-kubeadm.conf and add a --cgroup-driver flag corresponsing to docker cgroup (in this case cgroupfs).
+
+My config file looks like this after the modification:
+
+...
+
+Environment="KUBELET_KUBECONFIG_ARGS=--bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfig=/e`tc/kubernetes/kubelet.conf --cgroup-driver=cgroupfs"
+...
+Finally, run kubeadm reset and then kubeadm init.
+
+```
+
+
+( if you have forgot to do then use kubeadm token create --print-join-command )
 export KUBECONFIG=/etc/kubernetes/admin.conf
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
@@ -79,7 +108,4 @@ Then to verify use below commands
 kubectl get nodes
 kubectl get pods
 Kubectl get service
-© 2022 GitHub, Inc.
-Terms
-Privacy
 
