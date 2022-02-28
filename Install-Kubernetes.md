@@ -98,12 +98,16 @@ Finally, run kubeadm reset and then kubeadm init (as above)
 
 
 ```
-Only on Master:
 
+
+Only on Master:
+```
 kubectl apply -f  https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml 
- 
 ```
 
+```
+
+Only on Master:
 * Execute the below as a non-root user (ubuntu):
 ```
 export KUBECONFIG=/etc/kubernetes/admin.conf
@@ -115,13 +119,14 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config;mkdir -p $HOME/.kube
 
 ```
 
-
+Only on Node(s)
 * Execute join command on NODE(s), which may look like as mentioned below:
 
    kubeadm join 10.128.0.8:6443 --token q915fe.do2ty6a8ow6qjixt \
    --discovery-token-ca-cert-hash sha256:acd137106e6b763d1ca6b5a4f7c1b1538c2ee8af81e47f9ea3f385c66cd710b3 
 
 
+```
 
 * Then to verify use below commands
 
