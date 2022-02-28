@@ -15,7 +15,7 @@ sudo apt install docker-ce -y
 
 sudo systemctl status docker
 
-*Execute docker without sudo for the user you will be connected to & run Docker
+* Execute docker without sudo for the user you will be connected to & run Docker
 
 -- Login to the <user>
 
@@ -25,7 +25,7 @@ sudo usermod -aG docker ${USER}
 
 groups
 
-Add other users if any from which you would access Docker
+* Add other users if any from which you would access Docker
 
 ```sudo usermod -aG docker <username>```
 
