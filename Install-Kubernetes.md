@@ -15,7 +15,9 @@ apt-cache policy docker-ce
 
 sudo apt install docker-ce -y
 
-sudo systemctl status docker```
+sudo systemctl status docker ```
+
+
 
 * Execute docker without sudo for the user you will be connected to & run Docker
 
