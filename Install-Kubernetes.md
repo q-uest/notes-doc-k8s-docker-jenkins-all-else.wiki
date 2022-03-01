@@ -49,6 +49,8 @@ If you do not want to upgrade certain components, use the below command to do so
 kubeadm join 172.31.85.86:6443 --token ztr3j4.usf6tyo9h7q9ien2 --discovery-token-ca-cert-hash  sha256:593a00d0100e5687d103c626af730a7709f8d54f28286dfeb18a982438be834f 
 ```
 
+
+
 **Note:**
 
 The token provided expires in 24 hours. If you want to add a new node 24 hours after creating the  master, you would need to generate a new token on the Master and use that instead. The command for  generating a new token -  “kubeadm token create” 
