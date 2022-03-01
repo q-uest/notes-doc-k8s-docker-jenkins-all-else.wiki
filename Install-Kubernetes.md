@@ -1,4 +1,4 @@
-### Install Kubernetes
+### Install Kubernetes (on Ubuntu 20.04 LTS)
 
  Master (As root user) 
 ```
