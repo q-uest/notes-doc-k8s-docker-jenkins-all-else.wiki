@@ -1,6 +1,7 @@
 Kubernetes 
 
-
+* [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
+ 
 * Affinity
 
   * [Node Selectors](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
