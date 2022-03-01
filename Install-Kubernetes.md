@@ -50,5 +50,6 @@ kubeadm join 172.31.85.86:6443 --token ztr3j4.usf6tyo9h7q9ien2 --discovery-token
 ```
 
 **Note:**
+
 The token provided expires in 24 hours. If you want to add a new node 24 hours after creating the  master, you would need to generate a new token on the Master and use that instead. The command for  generating a new token -  “kubeadm token create” 
 
