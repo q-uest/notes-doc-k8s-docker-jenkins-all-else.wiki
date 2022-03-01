@@ -17,6 +17,11 @@
  kubeadm init --pod-network-cidr=10.244.0.0/16 
  kubectl apply -f  https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml 
 ```
+
+Note:
+If you do not want to upgrade certain components, use the below command to do so,
+**sudo apt-mark hold kubelet kubeadm kubectl**
+
 *Make a non-root user to access kubernetes: 
 
  Note:  it is a mandatory task, it won’t work from ROOT user 
