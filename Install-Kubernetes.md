@@ -28,8 +28,11 @@ If you do not want to upgrade certain components, use the below command to do so
 
  Note:  it is a mandatory task, it won’t work from ROOT user 
  (Login as the user with the sudo privs) 
+
 ```
- mkdir -p $HOME/.kube  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config  sudo chown $(id -u):$(id -g) $HOME/.kube/config 
+ mkdir -p $HOME/.kube;
+ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config;
+ sudo chown $(id -u):$(id -g) $HOME/.kube/config 
 ```
  * Setting up Nodes 
 ```
