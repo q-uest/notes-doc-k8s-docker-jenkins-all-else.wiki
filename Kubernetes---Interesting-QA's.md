@@ -1,4 +1,4 @@
-Can you restart a failed POD in kubernetes?
+* Can you restart a failed POD in kubernetes?
 
 Can not be done directly. 
 
