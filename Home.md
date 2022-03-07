@@ -2,7 +2,7 @@ Kubernetes
 
 * [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
 
-* [Install Jenkins/SonarQube on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-&-SonarQube-on-Kubernetes-with-Helm-Advanced)
+* [Install Jenkins/SonarQube on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-&-SonarQube-on-Kubernetes-with-Helm---Advanced)
  
 * Affinity
 
