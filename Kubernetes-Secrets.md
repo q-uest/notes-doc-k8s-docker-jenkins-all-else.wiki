@@ -1,19 +1,21 @@
 
 Kubernetes accepts only the encoded data. Hence, encode the required secret values and provide them in the yaml file. The values to be provided in the data section of the below example,jenkins-admin-password &  jenkins-admin-user are decoded using the utility, “base64” 
 
+```
 
 >> echo "admin" |base64
 YWRtaW4K
 >>echo "jenkins" |base64
 amVua2lucwo=
 
-
+```
 
 
 To get plain text of the data in any secret config:
-
+```
 >> echo YWRtaW4K |base64 -d
 
+```
 
 
 * Create secret object:
