@@ -4,7 +4,7 @@ Kubernetes
 
 * [Create Network File System NFS mounts](https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
 
-* [Install Jenkins/SonarQube on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-&-SonarQube-on-Kubernetes-with-Helm---Advanced)
+* [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
  
 * Affinity
 
