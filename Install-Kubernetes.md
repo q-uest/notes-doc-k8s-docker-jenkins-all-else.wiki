@@ -42,13 +42,13 @@ Execute the below:
 
 
 
- * Setting up Nodes 
+ * Setting up Nodes (Run as ROOT user)
 ```
- apt update; apt install -y docker.io 
+ apt update; apt install -y docker.io ;
  #sudo hostnamectl set-hostname <NODE_NAME> [do not change node name, when AWS EBS/LB’s are  used) 
  curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add;
- sudo apt-add-repository  "deb http://apt.kubernetes.io/ kubernetes-xenial main" 
- apt update;
+ sudo apt-add-repository  "deb http://apt.kubernetes.io/ kubernetes-xenial main" ;
+ apt update -y;
  apt install -y kubeadm=1.21.0-00 
 ```
 
