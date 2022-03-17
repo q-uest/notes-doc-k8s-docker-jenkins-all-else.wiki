@@ -12,10 +12,10 @@
  The latest version available by default had issues in Ubuntu, hence the below version is  #used.  
 
 ```
- apt install -y kubeadm=1.21.0-00 kubelet=1.21.0-00 kubectl=1.21.0-00 
+ apt install -y kubeadm=1.21.0-00 kubelet=1.21.0-00 kubectl=1.21.0-00 ;
  #hostnamectl set-hostname master 
- kubeadm init --pod-network-cidr=10.244.0.0/16 
- kubectl apply -f  https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml 
+ kubeadm init --pod-network-cidr=10.244.0.0/16 ;
+ kubectl apply -f  https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml ;
 ```
 
 Note:
