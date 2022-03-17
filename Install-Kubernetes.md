@@ -15,7 +15,6 @@
  apt install -y kubeadm=1.21.0-00 kubelet=1.21.0-00 kubectl=1.21.0-00 ;
  #hostnamectl set-hostname master 
  kubeadm init --pod-network-cidr=10.244.0.0/16 ;
- kubectl apply -f  https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml ;
 ```
 
 Note:
@@ -34,6 +33,15 @@ If you do not want to upgrade certain components, use the below command to do so
  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config;
  sudo chown $(id -u):$(id -g) $HOME/.kube/config 
 ```
+
+Execute the below:
+
+```
+ kubectl apply -f  https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml ;
+```
+
+
+
  * Setting up Nodes 
 ```
  apt update; apt install -y docker.io 
