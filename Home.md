@@ -9,11 +9,10 @@ Kubernetes
 
 Secrets
 
-* [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
+   * [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
 
 
-
-* Affinity
+Affinity
 
   * [Node Selectors](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
   
