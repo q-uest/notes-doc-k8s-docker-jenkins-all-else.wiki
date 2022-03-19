@@ -6,6 +6,10 @@ Kubernetes
 
 * [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
  
+
+* [Secrets](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
+   
+
 * Affinity
 
   * [Node Selectors](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
