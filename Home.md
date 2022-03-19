@@ -9,7 +9,7 @@ Kubernetes
 
 Secrets
 
-     *[how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
+* [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
    
 
 * Affinity
