@@ -13,3 +13,16 @@ docker exec --user 0 -it postgresql  /bin/bash
 The above one starts the container as "root" user, instead of the default user, "postgres".
 
 ======
+
+++override entrypoint command++change entrypoint command given with a different one in a container/image++
+
+
+
+**use "--entrypoint" with the run command and provide the command that you wanted to override the default one with the image.**
+
+
+```
+docker run --name postgresql -it --entrypoint /bin/bash -e POSTGRESQL_USERNAME=my_user -e POSTGRESQL_PASSWORD=password123 -e POSTGRESQL_DATABASE=my_database  postgres-chk
+```
+
+======
