@@ -60,7 +60,7 @@ In the configuration file, the runAsUser field specifies that for any Containers
 
 ====
 
-how do you setup a Pod's owner/group to be a specific entiry (for e.g. both owner/group to be ubuntu)  and secondary group as root?
+how do you setup a Pod's owner/group to be a specific entity (for e.g. both owner/group to be ubuntu)  and secondary group as root?
 
 Set it at the Pod level as below:
 
