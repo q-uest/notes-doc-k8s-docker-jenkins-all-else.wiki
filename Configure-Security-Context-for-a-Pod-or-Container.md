@@ -78,6 +78,34 @@ If this field is omitted, the primary group ID of the containers will be root(0)
 If "fsGroup" is set, any NEW files/directories generated in the Pod will have their groupID set as the value provided with the "fsGroup" and userID as in "runAsUser". Otherwise, those will have their groupID set as what is provided for the "runAsGroup".
 
 
+8) List out security context for all the pod's.....
 
+```
+kubectl get pods --all-namespaces -o go-template --template='{{range .items}}{{"pod: "}}{{.metadata.name}}
+    {{if .spec.securityContext}}
+      PodSecurityContext:
+        {{"runAsGroup: "}}{{.spec.securityContext.runAsGroup}}                               
+        {{"runAsNonRoot: "}}{{.spec.securityContext.runAsNonRoot}}                           
+        {{"runAsUser: "}}{{.spec.securityContext.runAsUser}}                                 {{if .spec.securityContext.seLinuxOptions}}
+        {{"seLinuxOptions: "}}{{.spec.securityContext.seLinuxOptions}}                       {{end}}
+    {{else}}PodSecurity Context is not set
+    {{end}}{{range .spec.containers}}
+    {{"container name: "}}{{.name}}
+    {{"image: "}}{{.image}}{{if .securityContext}}                                      
+        {{"allowPrivilegeEscalation: "}}{{.securityContext.allowPrivilegeEscalation}}   {{if .securityContext.capabilities}}
+        {{"capabilities: "}}{{.securityContext.capabilities}}                           {{end}}
+        {{"privileged: "}}{{.securityContext.privileged}}                               {{if .securityContext.procMount}}
+        {{"procMount: "}}{{.securityContext.procMount}}                                 {{end}}
+        {{"readOnlyRootFilesystem: "}}{{.securityContext.readOnlyRootFilesystem}}       
+        {{"runAsGroup: "}}{{.securityContext.runAsGroup}}                               
+        {{"runAsNonRoot: "}}{{.securityContext.runAsNonRoot}}                           
+        {{"runAsUser: "}}{{.securityContext.runAsUser}}                                 {{if .securityContext.seLinuxOptions}}
+        {{"seLinuxOptions: "}}{{.securityContext.seLinuxOptions}}                       {{end}}{{if .securityContext.windowsOptions}}
+        {{"windowsOptions: "}}{{.securityContext.windowsOptions}}                       {{end}}
+    {{else}}
+        SecurityContext is not set
+    {{end}}
+{{end}}{{end}}'
+```
 
 
