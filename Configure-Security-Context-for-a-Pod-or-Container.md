@@ -16,7 +16,7 @@ A security context defines privilege and access control settings for a Pod or Co
 
 * allowPrivilegeEscalation: Controls whether a process can gain more privileges than its parent process. This bool directly controls whether the no_new_privs flag gets set on the container process. 
 
-**allowPrivilegeEscalation** is always true when the container:
+** allowPrivilegeEscalation ** is always true when the container:
 
       * is run as privileged, or
       * has CAP_SYS_ADMIN
@@ -30,7 +30,7 @@ A security context defines privilege and access control settings for a Pod or Co
 
 Basically, it determines  privileges/permissions to run a pod or containers with and also the owner of the file systems mounted in the pod etc.
 
-**A pod with its default security context will be running its containers  as the "USER" directive given in those containers’ images. In a  Dockerfile, this is done using the USER directive. If omitted, it will run the container as root user. **
+** A pod with its default security context will be running its containers  as the "USER" directive given in those containers’ images. In a  Dockerfile, this is done using the USER directive. If omitted, it will run the container as root user. **
 
 2) How do you configure a pod to run its processes as a particular user/group?
 
