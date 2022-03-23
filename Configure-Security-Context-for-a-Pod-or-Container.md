@@ -30,19 +30,28 @@ A security context defines privilege and access control settings for a Pod or Co
 
 Basically, it determines  privileges/permissions to run a pod or containers with and also the owner of the file systems mounted in the pod etc.
 
-** A pod with its default security context will be running its containers  as the "USER" directive given in those containers’ images. In a  Dockerfile, this is done using the USER directive. If omitted, it will run the container as root user. **
+A pod with its default security context will be running its containers  as per the "USER" directive given in those containers’ images. In a  Dockerfile, this is done using the USER directive. If it was omitted, it will run the container as "root" user, by default.
+
+2) Why do you see some numbers instead of usernames and Group names while listing out files or with the output of ID?
+
+It happens when the given values with runAsUser/runAsGroup/fsGroup in a Pod's SecurityContext do not exist with the container's image in its OS user/group.
 
 2) How do you configure a pod to run its processes as a particular user/group?
 
-  Use, runAsUser & runASGroup. runASGroup determines the primary group.
+  Use, runAsUser & runASGroup. runASGroup determines the primary group. if no runAsGroup provided, the primary group will be "root" only.
+
+3) How do you check what is the primary/secondary set?
+
+  Connect to the container and execute "id" command.
+
 
 3) How filesystems' ownership/permissions will be provided/controlled?
 
-  Use, "fsGroup". 
+  By providing GroupID to "fsGroup" for the Pod/Container. This does not affect owner/Group of the existing filesystems/files that came with the image of a container and they will remain the same. But, the filesystems getting mounted onto the container only will have the GroupID provided with "fsGroup".
 
-4) How supplementary groups could be assigned to those processes of a Pod/container?
+4) How secondary/supplementary groups could be assigned to those processes of a Pod/container?
 
-   Use, "fsGroup".
+   Apart from changing group owner of those new filesystems being mounted on to containers, "fsGroup" is used to assign secondary/supplementary groups to the user/owner of the container(s).
 
 5) Give an example of Security context configured at a pod level?
 
