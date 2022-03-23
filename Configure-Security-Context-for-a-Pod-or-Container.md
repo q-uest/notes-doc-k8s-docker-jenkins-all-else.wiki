@@ -50,9 +50,9 @@ A security context defines privilege and access control settings for a Pod or Co
 
 1. How filesystems' ownership/permissions will be provided/controlled?
 
-  By providing GroupID to "fsGroup" for the Pod/Container. This does not affect owner/Group of the existing filesystems/files that came with the 
-  image of a container and they will remain the same. But, the filesystems getting mounted onto the container only will have the GroupID provided 
-  with "fsGroup".
+   By providing GroupID to "fsGroup" for the Pod/Container. This does not affect owner/Group of the existing filesystems/files that came with the 
+   image of a container and they will remain the same. But, the filesystems getting mounted onto the container only will have the GroupID 
+   provided with "fsGroup".
 
 1. How secondary/supplementary groups could be assigned to those processes of a Pod/container?
 
