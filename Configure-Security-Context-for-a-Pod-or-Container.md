@@ -50,7 +50,9 @@ A security context defines privilege and access control settings for a Pod or Co
 
 1. How filesystems' ownership/permissions will be provided/controlled?
 
-  By providing GroupID to "fsGroup" for the Pod/Container. This does not affect owner/Group of the existing filesystems/files that came with the image of a container and they will remain the same. But, the filesystems getting mounted onto the container only will have the GroupID provided with "fsGroup".
+  By providing GroupID to "fsGroup" for the Pod/Container. This does not affect owner/Group of the existing filesystems/files that came with the 
+  image of a container and they will remain the same. But, the filesystems getting mounted onto the container only will have the GroupID provided 
+  with "fsGroup".
 
 1. How secondary/supplementary groups could be assigned to those processes of a Pod/container?
 
@@ -85,11 +87,12 @@ spec:
 
 1. What will be set as a primary group ID when/if "runAsGroup" is omitted for a securityContext?
 
-If this field is omitted, the primary group ID of the containers will be root(0).
+   If this field is omitted, the primary group ID of the containers will be root(0).
 
 1. What is the difference between setting "fsGroup" along with "runAsUser" & "runAsGroup" and not setting it at all?
 
-If "fsGroup" is set, any NEW files/directories generated on the filesystem(s) mounted with a Pod will have the groupID set as the one provided with the "fsGroup" and userID as in "runAsUser". Otherwise, they will have their groupID set as what is provided with the "runAsGroup".
+   If "fsGroup" is set, any NEW files/directories generated on the filesystem(s) mounted with a Pod will have the groupID set as the one provided 
+   with the "fsGroup" and userID as in "runAsUser". Otherwise, they will have their groupID set as what is provided with the "runAsGroup".
 
 
 1. List out security context for all the pod's.....
