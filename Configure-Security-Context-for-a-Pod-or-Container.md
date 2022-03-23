@@ -28,8 +28,9 @@ A security context defines privilege and access control settings for a Pod or Co
 
 1) What is the use of security context?
 
-Basically, it determines the privileges/permissions of a pod or containers of a pod to run with and the owner of the file systems in the pod/container etc.
+Basically, it determines  privileges/permissions to run a pod or containers with and also the owner of the file systems mounted in the pod etc.
 
+**A pod with its default security context will be running its containers  as the "USER" directive given in those containers’ images. In a  Dockerfile, this is done using the USER directive. If omitted, it will run the container as root user. **
 
 2) How do you configure a pod to run its processes as a particular user/group?
 
