@@ -34,6 +34,11 @@ A security context defines privilege and access control settings for a Pod or Co
    A pod with its default security context (unchanged by the pod's spec) will be running its containers as per the "USER" directive given in the 
    Dockerfile(s) used to build those containers’ images.  If it was omitted, it will run the containers as "root" user, by default.
 
+1. So, when will you have to use "runAsUser"?
+  
+   In scenarios, where you want to run a container as a different user than the one provided while building the image.
+
+
 1. Why do you see some numbers instead of usernames and Group names while listing out files or with the output of ID?
 
     It happens when the given values for runAsUser/runAsGroup/fsGroup in a Pod's SecurityContext do not exist with the container's image in 
@@ -124,5 +129,6 @@ kubectl get pods --all-namespaces -o go-template --template='{{range .items}}{{"
     {{end}}
 {{end}}{{end}}'
 ```
+
 
 
