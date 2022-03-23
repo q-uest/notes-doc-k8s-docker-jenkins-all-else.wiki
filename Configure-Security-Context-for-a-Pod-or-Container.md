@@ -85,7 +85,7 @@ If this field is omitted, the primary group ID of the containers will be root(0)
 
 7) What is the difference between setting "fsGroup" along with "runAsUser" & "runAsGroup" and not setting "fsGroup" at all?
 
-If "fsGroup" is set, any NEW files/directories generated in the Pod will have their groupID set as the value provided with the "fsGroup" and userID as in "runAsUser". Otherwise, those will have their groupID set as what is provided for the "runAsGroup".
+If "fsGroup" is set, any NEW files/directories generated on the filesystem(s) mounted with a Pod will have groupID set as the one provided with the "fsGroup" and userID as in "runAsUser". Otherwise, they will have their groupID set as what is provided with the "runAsGroup".
 
 
 8) List out security context for all the pod's.....
