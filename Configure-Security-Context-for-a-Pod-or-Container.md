@@ -61,29 +61,29 @@ A security context defines privilege and access control settings for a Pod or Co
 
 1. Give an example of Security context configured at a pod level?
 
-```
-apiVersion: v1
-kind: Pod
-metadata:
-  name: security-context-demo
-spec:
-  securityContext:
-    runAsUser: 1000
-    runAsGroup: 3000
-    fsGroup: 2000
-  volumes:
-  - name: sec-ctx-vol
-    emptyDir: {}
-  containers:
-  - name: sec-ctx-demo
-    image: busybox
-    command: [ "sh", "-c", "sleep 1h" ]
-    volumeMounts:
-    - name: sec-ctx-vol
-      mountPath: /data/demo
-    securityContext:
-      allowPrivilegeEscalation: false
-```
+   ```
+   apiVersion: v1
+   kind: Pod
+   metadata:
+     name: security-context-demo
+   spec:
+     securityContext:
+       runAsUser: 1000
+       runAsGroup: 3000
+       fsGroup: 2000
+    volumes:
+      - name: sec-ctx-vol
+        emptyDir: {}
+    containers:
+      - name: sec-ctx-demo
+        image: busybox
+        command: [ "sh", "-c", "sleep 1h" ]
+        volumeMounts:
+          - name: sec-ctx-vol
+            mountPath: /data/demo
+        securityContext:
+          allowPrivilegeEscalation: false
+      ```
 
 1. What will be set as a primary group ID when/if "runAsGroup" is omitted for a securityContext?
 
