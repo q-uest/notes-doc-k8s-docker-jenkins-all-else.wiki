@@ -16,7 +16,7 @@ Secrets
 
 Security Context
 
-    * [SecurityContext](https://github.com/q-uest/Notes-Kubernetes/wiki/Configure-Security-Context-for-a-Pod-or-Container)
+  * [SecurityContext](https://github.com/q-uest/Notes-Kubernetes/wiki/Configure-Security-Context-for-a-Pod-or-Container)
 
 
 Affinity
