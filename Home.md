@@ -14,7 +14,7 @@ Secrets
    * [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
 
 
-SecurityContext
+Security Context
 
     * [SecurityContext](https://github.com/q-uest/Notes-Kubernetes/wiki/Configure-Security-Context-for-a-Pod-or-Container)
 
