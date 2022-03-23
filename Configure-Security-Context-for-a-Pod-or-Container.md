@@ -26,34 +26,38 @@ A security context defines privilege and access control settings for a Pod or Co
 ====================
 
 
-1) What is the use of security context?
+1. What is the use of security context?
 
-Basically, it determines  privileges/permissions to run a pod or containers with and also the owner of the file systems mounted in the pod etc.
+   Basically, it determines privileges/permissions to run a pod or containers with and also the group owner of the file systems mounted in the 
+   pod/container etc.
 
-A pod with its default security context will be running its containers  as per the "USER" directive given in those containers’ images. In a  Dockerfile, this is done using the USER directive. If it was omitted, it will run the container as "root" user, by default.
+   A pod with its default security context (unchanged by the pod's spec) will be running its containers as per the "USER" directive given in the 
+   Dockerfile(s) used to build those containers’ images.  If it was omitted, it will run the containers as "root" user, by default.
 
-2) Why do you see some numbers instead of usernames and Group names while listing out files or with the output of ID?
+1. Why do you see some numbers instead of usernames and Group names while listing out files or with the output of ID?
 
-It happens when the given values with runAsUser/runAsGroup/fsGroup in a Pod's SecurityContext do not exist with the container's image in its OS user/group.
+    It happens when the given values for runAsUser/runAsGroup/fsGroup in a Pod's SecurityContext do not exist with the container's image in 
+    its OS user/group database.
 
-2) How do you configure a pod to run its processes as a particular user/group?
+1. How do you configure a pod to run its processes as a particular user/group?
 
-  Use, runAsUser & runASGroup. runASGroup determines the primary group. if no runAsGroup provided, the primary group will be "root" only.
+    Use, runAsUser & runASGroup. runASGroup determines the primary group. if no runAsGroup provided, the primary group will be "root" only.
 
-3) How do you check what is the primary/secondary set?
+1. How do you check what is the primary/secondary group set for the container user?
 
-  Connect to the container and execute "id" command.
+   Connect to the container and execute "id" command.
 
 
-3) How filesystems' ownership/permissions will be provided/controlled?
+1. How filesystems' ownership/permissions will be provided/controlled?
 
   By providing GroupID to "fsGroup" for the Pod/Container. This does not affect owner/Group of the existing filesystems/files that came with the image of a container and they will remain the same. But, the filesystems getting mounted onto the container only will have the GroupID provided with "fsGroup".
 
-4) How secondary/supplementary groups could be assigned to those processes of a Pod/container?
+1. How secondary/supplementary groups could be assigned to those processes of a Pod/container?
 
-   Apart from changing group owner of those new filesystems being mounted on to containers, "fsGroup" is used to assign secondary/supplementary groups to the user/owner of the container(s).
+   Apart from changing group ownership of those filesystems being mounted on to containers, "fsGroup" is used to assign secondary/supplementary 
+   groups to the user/owner of the container(s).
 
-5) Give an example of Security context configured at a pod level?
+1. Give an example of Security context configured at a pod level?
 
 ```
 apiVersion: v1
@@ -79,16 +83,16 @@ spec:
       allowPrivilegeEscalation: false
 ```
 
-6) What will be set as a primary group ID when/if "runAsGroup" is omitted for a securityContext?
+1. What will be set as a primary group ID when/if "runAsGroup" is omitted for a securityContext?
 
 If this field is omitted, the primary group ID of the containers will be root(0).
 
-7) What is the difference between setting "fsGroup" along with "runAsUser" & "runAsGroup" and not setting "fsGroup" at all?
+1. What is the difference between setting "fsGroup" along with "runAsUser" & "runAsGroup" and not setting it at all?
 
-If "fsGroup" is set, any NEW files/directories generated on the filesystem(s) mounted with a Pod will have groupID set as the one provided with the "fsGroup" and userID as in "runAsUser". Otherwise, they will have their groupID set as what is provided with the "runAsGroup".
+If "fsGroup" is set, any NEW files/directories generated on the filesystem(s) mounted with a Pod will have the groupID set as the one provided with the "fsGroup" and userID as in "runAsUser". Otherwise, they will have their groupID set as what is provided with the "runAsGroup".
 
 
-8) List out security context for all the pod's.....
+1. List out security context for all the pod's.....
 
 ```
 kubectl get pods --all-namespaces -o go-template --template='{{range .items}}{{"pod: "}}{{.metadata.name}}
