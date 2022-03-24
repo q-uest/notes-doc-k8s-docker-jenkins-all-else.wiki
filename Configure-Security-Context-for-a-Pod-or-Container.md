@@ -36,7 +36,9 @@ A security context defines privilege and access control settings for a Pod or Co
 
 1. So, when will you have to use "runAsUser"?
   
-   In scenarios, where you want to run a container as a different user than the one provided while building the image.
+   In scenarios, where you want to run a container as a different user than the one that was provided with the image.
+   For example, when you want to download a apt package which requires root permissions where as the container started as a non-root by default 
+   per its image.
 
 
 1. Why do you see some numbers instead of usernames and Group names while listing out files or with the output of ID?
@@ -102,10 +104,127 @@ A security context defines privilege and access control settings for a Pod or Co
       -rw-r--r--    1 daemon   users            0 Mar 24 06:10 f1
 
       ```
+
   
+1. Below is the security context used by Helm Charts of Postgresql.
 
 
-     1. What will be set as a primary group ID when/if "runAsGroup" is omitted for a securityContext?
+```
+SecurityContext settings:
+
+   @ Postgresql's Pod level:
+
+      securityContext:
+        fsGroup: 1001
+
+  @ Container Level:
+
+       securityContext:
+         runAsUser: 1001
+
+
+From inside the container.......
+
+$ grep 1001 /etc/passwd
+postgresql:x:1001:0::/home/postgresql:/bin/sh
+
+$ grep 1001 /etc/group
+
+// No DATA returned. The "group" database does not have groupID 1001 //
+
+
+$ id
+uid=1001(postgresql) gid=0(root) groups=0(root),1001
+
+(1001 is added to the secondary group above, per the fsGroup value)
+
+
+$cd /bitnami/postgresql; ls -ltr
+total 4
+drwx------ 19 postgresql root 4096 Mar 24 07:30 data
+
+$cd /bitnami/data/postgresql;ls -ltr
+
+total 88
+drwx------ 2 postgresql root 4096 Mar 24 07:30 pg_commit_ts
+drwx------ 2 postgresql root 4096 Mar 24 07:30 pg_dynshmem
+drwx------ 2 postgresql root 4096 Mar 24 07:30 pg_serial
+drwx------ 2 postgresql root 4096 Mar 24 07:30 pg_snapshots
+drwx------ 2 postgresql root 4096 Mar 24 07:30 pg_twophase
+drwx------ 4 postgresql root 4096 Mar 24 07:30 pg_multixact
+drwx------ 2 postgresql root 4096 Mar 24 07:30 pg_replslot
+drwx------ 2 postgresql root 4096 Mar 24 07:30 pg_tblspc
+
+Note:
+
+Look at the GroupID of the filesytem/files above. The given "fsGroup" is reflected. Regardless of whether having the given "fsGroup" value with "/etc/group", Postgresql is not honouring it and changes it through the "entrypoint" scripts to "root" always.
+
+=========
+
+From the host OS:
+
+$ grep 1001 /etc/passwd
+oshokumar13:x:1001:1002::/home/oshokumar13:/bin/bash
+
+The userID @ hostOS is different from the container. The value "1001" is pointing to "oshokumar13".
+
+$ grep 1001 /etc/group
+google-sudoers:x:1001:
+
+
+$ cd /database-data/db/jenkins-data-release-name-postgresql-0-pvc-d248fd0a-8dbf-44d5-9d0a-e13bd8b29993
+$ ls -l
+total 4
+drwx------ 19 oshokumar13 root 4096 Mar 24 07:30 data
+
+
+$ cd data;ls -ltr 
+
+total 88
+drwx------ 2 oshokumar13 root 4096 Mar 24 07:30 pg_commit_ts
+drwx------ 2 oshokumar13 root 4096 Mar 24 07:30 pg_dynshmem
+drwx------ 2 oshokumar13 root 4096 Mar 24 07:30 pg_serial
+drwx------ 2 oshokumar13 root 4096 Mar 24 07:30 pg_snapshots
+drwx------ 2 oshokumar13 root 4096 Mar 24 07:30 pg_twophase
+drwx------ 4 oshokumar13 root 4096 Mar 24 07:30 pg_multixact
+drwx------ 2 oshokumar13 root 4096 Mar 24 07:30 pg_replslot
+drwx------ 2 oshokumar13 root 4096 Mar 24 07:30 pg_tblspc
+-rw------- 1 oshokumar13 root    3 Mar 24 07:30 PG_VERSION
+
+
+The userid, 1001 is different in the hostos, hence it is different (oshokumar13). As far as group ownerhip i concerned, the host OS goes by the groupid changed by the Postgresql container which is root(0).
+
+====
+
+After removing the securityContext from the manifest file & Executing....
+=========================================================================
+
+
+$ id
+uid=1001(postgresql) gid=0(root) groups=0(root)
+
+Note:
+It connects as 1001 by default which is actually "postgresql" user in the OS image.
+
+
+$ cd /bitnami/postgresql; ls -l
+total 4
+drwx------ 19 postgresql root 4096 Mar 24 11:29 data
+
+$ ls -l /bitnami/postgresql/data
+total 88
+drwx------ 6 postgresql root 4096 Mar 24 11:29 base
+drwx------ 2 postgresql root 4096 Mar 24 11:33 global
+drwx------ 2 postgresql root 4096 Mar 24 11:29 pg_commit_ts
+drwx------ 2 postgresql root 4096 Mar 24 11:29 pg_dynshmem
+-rw------- 1 postgresql root 1636 Mar 24 11:29 pg_ident.conf
+drwx------ 4 postgresql root 4096 Mar 24 11:35 pg_logical
+
+
+```
+
+
+1. What will be set as a primary group ID when/if "runAsGroup" is omitted for a securityContext?
 
    If this field is omitted, the primary group ID of the containers will be root(0).
 
