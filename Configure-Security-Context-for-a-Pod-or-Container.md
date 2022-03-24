@@ -160,7 +160,7 @@ drwx------ 2 postgresql root 4096 Mar 24 07:30 pg_tblspc
 ```
 Note:
 
-Look at the GroupID of the filesytem/files above. The given "fsGroup" is reflected. Regardless of whether having the given "fsGroup" value with "/etc/group", Postgresql is not honouring it and changes it through the "entrypoint" scripts to "root" always.
+Look at the GroupID of the filesytem/files above. The given "fsGroup" is NOT reflected. Regardless of whether having the given "fsGroup" entry with "/etc/group", Postgresql is not honouring it and changes it through the "entrypoint" scripts to "root" always.
 
 
 
@@ -197,7 +197,7 @@ drwx------ 2 oshokumar13 root 4096 Mar 24 07:30 pg_tblspc
 ```
 
 Note:
-The userid, 1001 is different in the hostos, hence it is different (oshokumar13). As far as group ownerhip i concerned, the host OS goes by the groupid changed by the Postgresql container which is root(0).
+The userid, 1001 is different in the host OS, hence her it is different (oshokumar13). As far as group ownership is concerned, the host OS goes by the groupID changed by the Postgresql container which is root(0) per its /etc/group database.
 
 
 
