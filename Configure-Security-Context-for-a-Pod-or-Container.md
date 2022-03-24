@@ -201,14 +201,17 @@ The userid, 1001 is different in the host OS, hence her it is different (oshokum
 
 
 
-### After removing the securityContext from the manifest file & Executing....
+### After removing the securityContext from the manifest file.......
+
+
+It will go by what is provided with the default image.
 
 ```
 $ id
 uid=1001(postgresql) gid=0(root) groups=0(root)
 
 Note:
-It connects as 1001 by default which is actually "postgresql" user in the OS image.
+It connects as 1001 by default which is actually "postgresql" per the container image's user database.
 
 
 $ cd /bitnami/postgresql; ls -l
