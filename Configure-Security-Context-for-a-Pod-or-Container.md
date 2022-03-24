@@ -72,25 +72,40 @@ A security context defines privilege and access control settings for a Pod or Co
    metadata:
      name: security-context-demo
    spec:
-     securityContext:
-       runAsUser: 1000
-       runAsGroup: 3000
-       fsGroup: 2000
-    volumes:
-      - name: sec-ctx-vol
-        emptyDir: {}
-    containers:
-      - name: sec-ctx-demo
-        image: busybox
-        command: [ "sh", "-c", "sleep 1h" ]
-        volumeMounts:
-          - name: sec-ctx-vol
-            mountPath: /data/demo
-        securityContext:
-          allowPrivilegeEscalation: false
+      securityContext:
+        runAsUser: 1
+        fsGroup: 100
+   volumes:
+     - name: sec-ctx-vol
+       emptyDir: {}
+   containers:
+     - name: sec-ctx-demo
+       image: busybox
+       command: [ "sh", "-c", "sleep 1h" ]
+       volumeMounts:
+         - name: sec-ctx-vol
+           mountPath: /data/demo
+
       ```
 
-1. What will be set as a primary group ID when/if "runAsGroup" is omitted for a securityContext?
+    Per the above securityContext parameters, the container has the following settings,
+      ```
+      $ id
+      uid=1(daemon) gid=1(daemon) groups=100(users)
+
+      /data/demo $ cd /data;ls -l
+      total 4
+      drwxrwsrwx    2 root     users         4096 Mar 24 06:10 demo
+      /data $ cd demo
+      /data/demo $ ls -ltr
+      total 0
+      -rw-r--r--    1 daemon   users            0 Mar 24 06:10 f1
+
+      ```
+  
+
+
+     1. What will be set as a primary group ID when/if "runAsGroup" is omitted for a securityContext?
 
    If this field is omitted, the primary group ID of the containers will be root(0).
 
