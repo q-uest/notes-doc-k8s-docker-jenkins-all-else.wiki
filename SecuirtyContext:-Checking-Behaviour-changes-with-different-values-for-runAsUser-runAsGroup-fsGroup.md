@@ -2,7 +2,9 @@
 
 * The behaviour of "fsGroup" is different while using PVC's (NFS mount) from "Local". The expected behaviour is seen only with the local filesystems, not for the NFS filesystems.
 
-* If the specified "hostPath" with the PV's manifest file does not exist, say for example, if it is a NFS filesystem, the path/directory is created automatically when you will create the PV & POD. The storageClass must be in place to make this happen. "root" will be the owner of th new path/directory.
+* If the specified "hostPath" with the PV's manifest file does not exist at the host, say for example, if it is a NFS filesystem, the path/directory is created automatically when you will create the POD which is referencing the volume after the creation of PV. The storageClass must be in place to make this happen. "root" will be the owner of the new path/directory.
+
+* Creation of the hostpath is nothing to do with the securityContext parameters of a POD.
 
 * Need to check on "storageClass" in case of any issue with the PV.
 
@@ -281,7 +283,8 @@ touch: cannot touch '/ram/f1': Permission denied
 $ ls -l /
 drwx------   3 ubuntu ubuntu  4096 Mar 25 11:31 nexus-data
 
-$ ls -ltr
+$ ls -ltr /nexus-data/test
+
 drwxr-xr-x  2 root   root   4096 Mar 25 11:40 test
 
 
@@ -296,42 +299,6 @@ drwxr-xr-x   2 root root 4096 Mar 25 11:40 ram
 # ls -l /ram
 total 0
 -rw-r--r-- 1 root root 0 Mar 25 11:40 f1
-
-=====
-
-7) 
-
-@host (before starting the container):
-
-drwxrwxrwx   3 ubuntu ubuntu  4096 Mar 25 12:06 nexus-data
-
-[ container ]
-$ id
-uid=1000 gid=0(root) groups=0(root),100(users)
-
-d?????????   ? ?    ?       ?            ? ram
-
-
-[ @host ]
-
-$ ls -l /nexus-data/
-total 8
-drwxrwxrwx 14 ubuntu ubuntu 4096 Mar 25 10:23 nexus
-drwxr-xr-x  2 root   root   4096 Mar 25 12:15 test
-
-(change GROUP permissions)
-
-$sudo chmod 770 /nexus-data/test
-
-
-[ @container ]
-$ls -l /
-
-drwxrwx---   2 root root 4096 Mar 25 12:15 ram
-
-$ ls -ltr /ram
-total 0
--rw-r--r-- 1 1000 root 0 Mar 25 12:27 f1
 
 =====
 
