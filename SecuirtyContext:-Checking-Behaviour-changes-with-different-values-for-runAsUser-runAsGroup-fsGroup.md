@@ -1,6 +1,13 @@
-Objservations:
+**Observations:**
 
-The behaviour of "fsGroup" is different while using PVC's (NFS mount) from "Local". The expected behaviour is seen only with the local filesystems, not for the NFS filesystems.
+* The behaviour of "fsGroup" is different while using PVC's (NFS mount) from "Local". The expected behaviour is seen only with the local filesystems, not for the NFS filesystems.
+
+* If the specified "hostPath" with the PV's manifest file does not exist, say for example, if it is a NFS filesystem, the path/directory is created automatically when you will create the PV & POD. The storageClass must be in place to make this happen. "root" will be the owner of th new path/directory.
+
+* Need to check on "storageClass" in case of any issue with the PV.
+
+
+
 
 
 [NFS mount]
@@ -127,9 +134,9 @@ spec:
       mountPath: /ram
 ```
 
-i) Params used: runAsUser: 1000 / runAsGroup: 3000 / fsGroup: 2000
+i) Params used: runAsUser: 1000 (non-existent user@container)/ runAsGroup: 3000 (non-existent group@container) / fsGroup: 2000 (non-existent group@container)
 
-Commands executed in sequence: "id" "ls -l /"  "cd: /ram" :
+Commands executed in sequence: "id" / "ls -l /"  / "cd: /ram" :
 
 ```
 uid=1000 gid=3000 groups=3000,2000
@@ -141,26 +148,58 @@ bash: cd: /ram: Permission denied
 ```
 
 
-ii) Params:- runAsUser: 1 (daemon) /     fsGroup: 100 (users @/etc/group)
-
+ii) Params used: runAsUser: 1000 (non-existent user@container) / runAsGroup: 3000 (non-existent group@container) / fsGroup: 2000 (non-existent group@container)
 
 Scenario 1)
-The Host OS directory has been deleted "/nexus-data/test",  before creating PV.
+The Host OS directory in the PV does NOT exist (It has been deleted "/nexus-data/test" for this testing purpose)
 
 
-It failed to create "test" directory under "/nexus-data".
+@host:
+
+# The "test" directory is created automatically with the below permissions as "root".
+
+```
+ls -l /nexus-data/|grep test
+drwxr-xr-x  2 root   root    4096 Mar 26 11:12 test
+```
 
 @container:-
 
-Commands executed in sequence: "id" / "ls -l /" / "ls -l /ram" :
+"id" / "ls -l /|grep ram"  /  "touch /ram/f1"
+
+```
+uid=1000 gid=3000 groups=3000,2000
+
+drwxr-xr-x   2 root root 4096 Mar 26 11:12 ram
+
+touch: cannot touch '/ram/f1': Permission denied
+
+```
+
+2) Params:- runAsUser: 1 (daemon) /     fsGroup: 100 (users @/etc/group)
+
+
+Scenario 1)
+The Host OS directory in the PV does NOT exist (It has been deleted "/nexus-data/test" for this testing purpose)
+
+
+@host:
+```
+ls -l /nexus-data/|grep test
+drwxr-xr-x  2 root   root    4096 Mar 26 11:45 test
+
+```
+
+@container:-
+
+Commands executed in sequence: "id" /  "ls -l /|grep ram" / "touch /ram/f1" :
 
 ```
 uid=1(daemon) gid=1(daemon) groups=1(daemon),100(users)
 
-drwxrwx---   2 root root 4096 Mar 25 12:27 ram
+drwxr-xr-x   2 root root 4096 Mar 26 11:45 ram
 
-
-ls: cannot open directory '/ram': Stale file handle
+touch: cannot touch '/ram/f1': Permission denied
 
 ```
 
@@ -207,74 +246,33 @@ Scenario 3: Grant ALL permissions to "others" too on "/nexus-data/test".
 
 3) Change permissions @host-path (host os level) to 700
 
-  securityContext:
-    runAsUser: 1 (daemon)
-    fsGroup: 100 (users @/etc/group)
+   runAsUser: 1 (daemon) /  fsGroup: 100 (users @/etc/group)
 
 
-$chmod 700 test
+@ host:
 
-$ls -l /nexus-data
-drwx------  2 ubuntu ubuntu 4096 Mar 25 10:53 test
+$chmod 700 /nexus-data/test
+
+$ls -l /nexus-data|grep test
+drwx------  2 root   root    4096 Mar 26 11:45 test
 
 
-[ inside container.... ]
+@ container:
 
-$$ id
+Commands: "id" / "ls -l / |grep ram"  / "touch /ram/f1"
+
+```
 uid=1(daemon) gid=1(daemon) groups=1(daemon),100(users)
 
-$ls -l /ram
-ls: cannot access '/ram': Stale file handle
+drwxr-xr-x   2 root root 4096 Mar 26 11:45 ram
 
-d?????????   ? ?    ?       ?            ? ram
-
-
-====
-
-4) set to a non-existing container OS user & Change permissions @host-path (host os level) to 700
-
-
-  securityContext:
-    runAsUser: 1 (daemon)
-    fsGroup: 100 (users @/etc/group)
-
-
-
-$ id
-uid=1000 gid=0(root) groups=0(root),100(users)
-
-
-$ls -l /ram
-ls: cannot access '/ram': Stale file handle
-
-d?????????   ? ?    ?       ?            ? ram
-
-====
-
-5) Let the kubernetes create the sub-directory "test" @ host level (remove /nexus-data/test directory before trying this)
-
-    runAsUser: 1 (daemon)
-    fsGroup: 100 (users @/etc/group)
-
-@ OS level:
-
-$ ls -l /nexus-data/
-drwxr-xr-x  2 root   root   4096 Mar 25 11:21 test
-
-$ id
-uid=1(daemon) gid=1(daemon) groups=1(daemon),100(users)
-
-$touch /ram/f1
 touch: cannot touch '/ram/f1': Permission denied
 
-
+```
 
 ====
 
-6) 
-  securityContext:
-    runAsUser: 0
-    fsGroup: 100
+6)  runAsUser: 0 (root@user@container) ,  fsGroup: 100 (users@group@container):
 
 
 @ host level:
