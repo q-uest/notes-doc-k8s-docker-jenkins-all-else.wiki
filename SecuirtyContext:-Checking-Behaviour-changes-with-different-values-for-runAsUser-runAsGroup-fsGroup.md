@@ -1,23 +1,28 @@
 Objservations:
 
-The behaviour of "fsGroup" is different while using PVC's (NFS mount) from "Local".
+The behaviour of "fsGroup" is different while using PVC's (NFS mount) from "Local". The expected behaviour is seen only with the local filesystems, not for the NFS filesystems.
+
 
 [NFS mount]
 
-Nexus container from image: sonatype/nexus3:3.38.0
+Nexus:-
 
-Nexus:
+ container image: sonatype/nexus3:3.38.0
+
       securityContext:
         runAsUser: 1000 (non-existing in container ]
         runAsGroup: 200 (nexus in /etc/group)
         fsGroup: 200    (nexus in /etc/group)
 
-@host
-Path:          /nexus-data/nexus
+@host:-
 
+Path:          /nexus-data/nexus
 drwxrwxr-x 14 ubuntu ubuntu 4096 Mar 25 04:46 nexus
 
-@container
+@container:-
+
+# Check the NFS mounted filesystem
+############
 $ ls -lrt /nexus-data/f2
 -rw-r--r-- 1 1000 nexus 0 Mar 25 05:17 /nexus-data/f2
 
@@ -26,7 +31,7 @@ $ ls -lrt /nexus-data/f2
 2) Without "runAsGroup"
 
       securityContext:
-        runAsUser: 1000
+        runAsUser: 1000 (non-existing user in the container OS)
         fsGroup: 200 (nexus @/etc/group)
 
 @ container:
@@ -34,15 +39,19 @@ $ ls -lrt /nexus-data/f2
 $ id
 uid=1000 gid=0(root) groups=0(root),200(nexus)
 
-
+# create a file & check owner/group
+##########
 $ ls -ltr f3
 -rw-r--r-- 1 1000 root 0 Mar 25 05:40 f3
 
+
+# The group is pointing to "root" only when runAsGroup is not used.
+
 =====
 
-Trying with ubuntu image with different values:
+Trying with ubuntu image with different securityContext parameters and Local/NFS filesystems:
 
-
+Pod spec:
 
 ```
 apiVersion: v1
@@ -118,26 +127,82 @@ spec:
       mountPath: /ram
 ```
 
+i) Params used: runAsUser: 1000 / runAsGroup: 3000 / fsGroup: 2000
+
+Commands executed in sequence: "id" "ls -l /"  "cd: /ram" :
+
+```
+uid=1000 gid=3000 groups=3000,2000
+
+drwxrwx---   2 root root 4096 Mar 25 12:27 ram
+
+bash: cd: /ram: Permission denied
+
+```
 
 
-2) Set runAsUser to the one existing in the container OS:
-  securityContext:
-    runAsUser: 1 (daemon)
-    fsGroup: 100 (users @/etc/group)
+ii) Params:- runAsUser: 1 (daemon) /     fsGroup: 100 (users @/etc/group)
 
-$ id
+
+Scenario 1)
+The Host OS directory has been deleted "/nexus-data/test",  before creating PV.
+
+
+It failed to create "test" directory under "/nexus-data".
+
+@container:-
+
+Commands executed in sequence: "id" / "ls -l /" / "ls -l /ram" :
+
+```
 uid=1(daemon) gid=1(daemon) groups=1(daemon),100(users)
 
-$ ls -l /ram
--rw-r--r-- 1 daemon daemon 0 Mar 25 06:53 f4
+drwxrwx---   2 root root 4096 Mar 25 12:27 ram
 
-ls -l /ram
+
 ls: cannot open directory '/ram': Stale file handle
 
+```
 
-Permissions on /ram:
+Scenario 2: Create "test" direcroty under "/nexus-data".
+   
+   @ host:
+   ```
+   ls -l /nexus-data/
+   drwxrwxr-x  2 ubuntu ubuntu 4096 Mar 26 06:28 test
+   ```
 
-drwxrwxrwx   2 1000 1000 4096 Mar 25 06:53 ram
+   @ container:
+
+   "id" / "ls -l / |grep ram" / "cd /ram;touch f1"
+
+   ```
+   uid=1(daemon) gid=1(daemon) groups=1(daemon),100(users)
+  
+   drwxrwxr-x   2 1000 1000 4096 Mar 26 06:28 ram
+
+   touch: cannot touch 'f1': Permission denied
+
+   ```
+
+Scenario 3: Grant ALL permissions to "others" too on "/nexus-data/test".
+
+        ```          
+        chmod 777 /nexus-data/test
+        ```
+
+       @container:
+       Executing "id"/ "ls -l /|grep ram" / "touch /ram/f2" / "ls -l /ram/f2":
+ 
+       ```
+       uid=1(daemon) gid=1(daemon) groups=1(daemon),100(users)
+
+       drwxrwxrwx   2 1000 1000 4096 Mar 26 07:00 ram
+
+       -rw-r--r-- 1 daemon daemon 0 Mar 26 07:00 /ram/f2
+       
+       ```
+
 ===
 
 3) Change permissions @host-path (host os level) to 700
@@ -185,9 +250,9 @@ ls: cannot access '/ram': Stale file handle
 d?????????   ? ?    ?       ?            ? ram
 
 ====
-5) Let the kubernetes create the sub-directory "test" @ host level (remove /nexus-data/test directory)
 
-  securityContext:
+5) Let the kubernetes create the sub-directory "test" @ host level (remove /nexus-data/test directory before trying this)
+
     runAsUser: 1 (daemon)
     fsGroup: 100 (users @/etc/group)
 
