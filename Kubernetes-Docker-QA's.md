@@ -67,7 +67,8 @@
 
 1. The PV's volume access modes, such as ReadWriteOnce, ReadOnlyMany, ReadWriteMany & ReadWriteOncePod are set at what level? Node or Pod?
    
-   While the PV's with ReadWriteMany & ReadOnlyMany could be mounted and used by multiple nodes, the ReadWriteOnce could be used only by a single node which may have multiple pods pointing to the PV.
+   While the PV's with ReadWriteMany & ReadOnlyMany could be mounted and used by multiple nodes, the ReadWriteOnce could be used only by a single node 
+   which may have multiple pods pointing to the PV.
 
    ReadWriteOncePod works at a Pod level and could be mounted and used by a single Pod in the cluster.
   
