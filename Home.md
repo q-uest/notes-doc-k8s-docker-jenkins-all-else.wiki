@@ -2,6 +2,7 @@ Kubernetes
 
 * [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
 
+* [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
 * [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
 
 * [Create Network File System NFS mounts](https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
