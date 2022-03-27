@@ -33,12 +33,27 @@
    
 1. How do you expand a storage volume of NFS type?
 
-   The Storage provisioner being used should support the expand operation. If it does, the prerequisites are:
+   First of all, the Storage provisioner being used should support the expand operation. If it does, the prerequisites are:
 
+   The steps to be performed,
+   
+   
+   1) The NFS StorageClass & BackendStorageClass must support volume expansion, which can configure by editing the StorageClass definition to have 
+      "allowVolumeExpansion: true".
+
+   2) Resize NFS volume by editing backend PVC spec.resources.requests.storage to reflect the newly desired size, which must be greater than the original 
+      size.
+
+   3) Wait till success expansion of backend PVC i.e .status.capacity.storage should match with spec.resources.requests.storage.
+
+   4) Update the NFS PV capacity manually, if necessary.
+
+   5) Update the NFS PVC capacity.
+   
    Example:
    https://github.com/openebs/dynamic-nfs-provisioner/blob/develop/docs/tutorial/nfs-volume-resize.md.
 
-
+=====
 
 
 
