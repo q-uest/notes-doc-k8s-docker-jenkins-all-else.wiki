@@ -82,7 +82,12 @@
   Setting the accessmode of a PV  to "ReadWriteOncePod" ensures the volume can be mounted as read-write by a single Pod only. Use this,  if you want to 
   ensure that only one pod across whole cluster can read that PVC or write to it.
 
+1. Can you find out whether a Pod is using a PVC and what it's name?
+   The field - "Used By" from the below command will have the Pod's name which is currently using the PVC.
 
+   ```
+   kubectl describe pvc <PVC-NAME>
+   ```
 
    
 
