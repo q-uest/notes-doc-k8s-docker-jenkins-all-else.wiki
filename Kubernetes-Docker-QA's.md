@@ -1,4 +1,4 @@
-1. Can you delete a PV which is used by a Pod?
+1. Can you delete a PV which is still in use by a Pod?
 
    No, you can not. Kubernetes uses the "Storage Object in Use Protection feature" to prevent it from happening. The purpose of the this feature is to 
    ensure that PersistentVolumeClaims (PVCs) in active use by a Pod and PersistentVolume (PVs) that are bound to PVCs are not removed from the system, as 
