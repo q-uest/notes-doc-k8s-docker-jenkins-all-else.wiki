@@ -72,6 +72,10 @@
 
    ReadWriteOncePod works at a Pod level and could be mounted and used by a single Pod in the cluster.
   
+1. What is the use case for access modes, "ReadWriteOnce" & "ReadWriteMany"?
+
+**   NEED TO CHECK**
+
 
 1. How to ensure a particular PVC is read & write by a single Pod in a cluster?
 
