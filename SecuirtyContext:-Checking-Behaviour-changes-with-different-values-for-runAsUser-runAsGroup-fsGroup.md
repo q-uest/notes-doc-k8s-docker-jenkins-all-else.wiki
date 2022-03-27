@@ -1,12 +1,17 @@
 **Observations:**
 
-* The behaviour of "fsGroup" is different while using PVC's (NFS mount) from "Local". The expected behaviour is seen only with the local filesystems, not for the NFS filesystems.
+* Per documentation, a volume specified in a Pod should be owned by the group specified with the "fsGroup" field value (also, it will be a secondary/supplementary group) in general. This behaviour of "fsGroup" is different while using PVC's ( with NFS mount) from "Local" filesystems. The expected behaviour is seen only with the local filesystems as documented, not with the NFS volumes.
 
-* If the specified "hostPath" with the PV's manifest file does not exist at the host, say for example, if it is a NFS filesystem, the path/directory is created automatically when you will create the POD which is referencing the volume after the creation of PV. The storageClass must be in place to make this happen. "root" will be the owner of the new path/directory.
+* If the specified "hostPath" with the PV's manifest file does not exist on the host  (NFS filesystem), the path/directory is created automatically when you will create the POD which is referencing the volume/directory after the creation of PV. The storageClass must be in place to make this happen. "root" will be the owner of the new path/directory in this case.
 
-* Creation of the hostpath is nothing to do with the securityContext parameters of a POD.
+* To effect the given "fsGroup" value, the CSI driver being used for the filesystem type should have 
 
-* Need to check on "storageClass" in case of any issue with the PV.
+
+
+
+* Creation of the hostpath is nothing to do with the securityContext parameters sepcified with a POD.
+
+* Check on "storageClass" in case of any issue with the PV is NOT getting created.
 
 
 
@@ -16,7 +21,7 @@
 
 Nexus:-
 
- container image: sonatype/nexus3:3.38.0
+ container image used: sonatype/nexus3:3.38.0
 
       securityContext:
         runAsUser: 1000 (non-existing in container ]
