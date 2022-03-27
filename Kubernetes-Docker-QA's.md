@@ -1,0 +1,21 @@
+1. Can you delete a PV which is used by a Pod?
+
+   No, you can not. Kubernetes uses the "Storage Object in Use Protection feature" to prevent it from happening. The purpose of the this feature is to 
+   ensure that PersistentVolumeClaims (PVCs) in active use by a Pod and PersistentVolume (PVs) that are bound to PVCs are not removed from the system, as 
+   this may result in data loss.
+
+1. What will happen if you delete a PVC when it is used by a Pod?
+   It won't delete the PVC rightaway, it sets the status of the PVC to "Terminating" but waits until the Pod is deleted. You could check the PVC's status 
+   by "describe"-ing it. The PVC would be deleted as soon as the Pod which was using it got deleted.
+
+1. Would it possible to recover data from a deleted PVC by mistake?
+   It is possible only if the "Reclaim Policy" of the PV which was used by the deleted PVC is "Retain". With "Retain" policy, when the 
+   PersistentVolumeClaim (PVC) is deleted, the PersistentVolume still exists and the volume is considered "released". But it is not yet available for 
+   another claim because the previous claimant's data remains on the volume.
+
+1. How do you manually recover data from a deleted PVC? (the PVC's PV has "Reclaim Policy"="Retain")?
+   Delete the PV and create a new one with the same storage asset definition. You could see the data which are there before.
+
+   
+
+
