@@ -53,7 +53,7 @@
    Example:
    https://github.com/openebs/dynamic-nfs-provisioner/blob/develop/docs/tutorial/nfs-volume-resize.md.
 
-1. How do you recover a PVC if the expanding underlying storage fails?
+1. How do you recover a PVC if the "expand" operation against an underlying storage has failed?
 
    If expanding underlying storage fails, the cluster administrator can manually recover the Persistent Volume Claim (PVC) state and cancel the resize 
    requests. Otherwise, the resize requests are continuously retried by the controller without administrator intervention.
