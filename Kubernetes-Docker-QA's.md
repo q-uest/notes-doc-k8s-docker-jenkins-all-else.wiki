@@ -5,17 +5,40 @@
    this may result in data loss.
 
 1. What will happen if you delete a PVC when it is used by a Pod?
+
    It won't delete the PVC rightaway, it sets the status of the PVC to "Terminating" but waits until the Pod is deleted. You could check the PVC's status 
    by "describe"-ing it. The PVC would be deleted as soon as the Pod which was using it got deleted.
 
 1. Would it possible to recover data from a deleted PVC by mistake?
+
    It is possible only if the "Reclaim Policy" of the PV which was used by the deleted PVC is "Retain". With "Retain" policy, when the 
    PersistentVolumeClaim (PVC) is deleted, the PersistentVolume still exists (the associated storage asset still exists in its external infrastructure 
-   such as AWS EBS, GCE PE, Azure Disk etc.) and the volume is considered "released". But it is not yet available for 
+   such as AWS EBS, GCE PE, Azure Disk etc.) and the volume is conHosidered "released". But it is not yet available for 
    another claim because the previous claimant's data remains on the volume.
 
 1. How do you manually recover data from a deleted PVC? (the PVC's PV has "Reclaim Policy"="Retain")?
+
    Delete the PV and create a new one with the same storage asset definition. You could see all the existing data remain there.
+
+1. What option would you go with, if you want to remove the volume and do not need any data on it?
+
+   Choose the Reclaim Policy "Delete". The underlying volumes' plugins support this feature, this removes the PersistentVolume object from Kubernetes, as         
+   well as the associated storage asset in the external infrastructure.
+
+1. In what way, while creating a PV only you can ensure it is to be reserved for the intended PVC only that you will create?
+
+   Specify the relevant PersistentVolumeClaim in the claimRef field of the PV so that other PVCs can not bind to it.
+   This is useful if you want to consume PersistentVolumes that have their claimPolicy set to Retain, including cases where you are reusing an existing   
+   PV
+   
+1. How do you expand a storage volume of NFS type?
+
+   The Storage provisioner being used should support the expand operation. If it does, the prerequisites are:
+
+   Example:
+   https://github.com/openebs/dynamic-nfs-provisioner/blob/develop/docs/tutorial/nfs-volume-resize.md.
+
+
 
 
 
