@@ -10,11 +10,14 @@
 
 1. Would it possible to recover data from a deleted PVC by mistake?
    It is possible only if the "Reclaim Policy" of the PV which was used by the deleted PVC is "Retain". With "Retain" policy, when the 
-   PersistentVolumeClaim (PVC) is deleted, the PersistentVolume still exists and the volume is considered "released". But it is not yet available for 
+   PersistentVolumeClaim (PVC) is deleted, the PersistentVolume still exists (the associated storage asset still exists in its external infrastructure 
+   such as AWS EBS, GCE PE, Azure Disk etc.) and the volume is considered "released". But it is not yet available for 
    another claim because the previous claimant's data remains on the volume.
 
 1. How do you manually recover data from a deleted PVC? (the PVC's PV has "Reclaim Policy"="Retain")?
-   Delete the PV and create a new one with the same storage asset definition. You could see the data which are there before.
+   Delete the PV and create a new one with the same storage asset definition. You could see all the existing data remain there.
+
+
 
    
 
