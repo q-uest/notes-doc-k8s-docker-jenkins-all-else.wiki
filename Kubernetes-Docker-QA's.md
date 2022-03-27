@@ -65,6 +65,19 @@
    * Don't forget to restore the reclaim policy of the PV.
 
 
+1. The PV's volume access modes, such as ReadWriteOnce, ReadOnlyMany, ReadWriteMany & ReadWriteOncePod are set at what level? Node or Pod?
+   
+   While the PV's with ReadWriteMany & ReadOnlyMany could be mounted and used by multiple nodes, the ReadWriteOnce could be used only by a single node which may have multiple pods pointing to the PV.
+
+   ReadWriteOncePod works at a Pod level and could be mounted and used by a single Pod in the cluster.
+  
+
+1. How to ensure a particular PVC is read & write by a single Pod in a cluster?
+
+  Setting the accessmode of a PV  to "ReadWriteOncePod" ensures the volume can be mounted as read-write by a single Pod only. Use this,  if you want to 
+  ensure that only one pod across whole cluster can read that PVC or write to it.
+
+
 
    
 
