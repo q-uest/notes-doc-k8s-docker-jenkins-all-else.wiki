@@ -17,7 +17,8 @@ helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/
 helm pull nfs-subdir-external-provisioner/nfs-subdir-external-provisioner
 tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
 ```
-/* Edit "values.yaml" to change the StorageClassName, and provide a different release name (helm) if it is the second time you are installing the 
+
+/* **Edit "values.yaml" to change the StorageClassName**, and provide a different release name (helm) if it is the second time you are installing the 
    provisioner  for another filesystem 
 */
 
@@ -25,7 +26,7 @@ tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
 helm install test-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/nexus-data -f values.yaml
 ```
 
-Changed "name" of the "storageClass" to "test-sc" in "values.yaml". It created the below.
+Changed "name" of the "storageClass" to "test-sc" in "values.yaml". And, it created the below.
 
 **kubectl describe sc test-sc**
 
@@ -40,7 +41,47 @@ MountOptions:          <none>
 ReclaimPolicy:         Delete
 VolumeBindingMode:     Immediate
 Events:                <none>
+```
 
+The following kubernetes objects are created to support this:
+```
+
+NAME                                                             READY   STATUS                  RESTARTS   AGE
+pod/test-prov-nfs-subdir-external-provisioner-75cd9f4744-87hdt   1/1     Running                 1          4h7m
+
+NAME                                                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/test-prov-nfs-subdir-external-provisioner   1/1     1            1           4h7m
+
+
+NAME                                                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/test-prov-nfs-subdir-external-provisioner-75cd9f4744   1         1         1       4h7m
+
+```
+
+Here is the NFS Deployment's container Spec which supports a particular NFS Volume. It contains the details such as NFS server and its volume/path to support. Each NFS volume which needs to be used will have its own set of kubernetes objets like above to support it. Hence, you would need to create another release with its different NFS server/path details, if you want to support another NFS volume.
+
+```
+      containers:
+        - name: nfs-subdir-external-provisioner
+          image: "k8s.gcr.io/sig-storage/nfs-subdir-external-provisioner:v4.0.2"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            {}
+          volumeMounts:
+            - name: nfs-subdir-external-provisioner-root
+              mountPath: /persistentvolumes
+          env:
+            - name: PROVISIONER_NAME
+              value: cluster.local/test-prov-nfs-subdir-external-provisioner
+            - name: NFS_SERVER
+              value: 10.138.0.7
+            - name: NFS_PATH
+              value: /nexus-data
+      volumes:
+        - name: nfs-subdir-external-provisioner-root
+          nfs:
+            server: 10.138.0.7
+            path: /nexus-data
 ```
 
 ### Static PV/PVC's
