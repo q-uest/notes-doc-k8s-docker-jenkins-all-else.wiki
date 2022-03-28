@@ -10,7 +10,7 @@ Kubernetes
 * [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
  
 
-Storage - PV/PVC's
+Storage
 
 * [PV/PVCs on NFS : Examples/QA's](https://github.com/q-uest/Notes-Kubernetes/wiki/Examples-QA's-on-PersistentVolumes-%5BPV%5D,-PersistentVolumeClaims-%5BPVC%5D-With-NFS-mounts)
 
