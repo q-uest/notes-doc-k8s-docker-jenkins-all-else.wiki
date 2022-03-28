@@ -1,4 +1,4 @@
-Note:
+**Note:**
 
 
 * StorageClassName should be provided for both, PV & PVC and it should match.
@@ -9,7 +9,7 @@ Note:
 
 ===
 
-Install NFS Provisioner Helm Release:
+### Install NFS Provisioner Helm Release:
 
 
 ```
@@ -135,7 +135,7 @@ drwxr-xr-x   2 root root 4096 Mar 28 13:03 ram
 
 ```
 
-**Dynamic PVC's:**
+### Dynamic PVC's:
 
 Just removing of the "volumeName" param from the PVC spec used above will make it dynamic.
 
@@ -193,7 +193,7 @@ Source:
 Events:        <none>
 ```
 
-
+You get to see the new directory created automatically in the source's "Path" in the above output.
 
 ##  permissions of the directory created:
 
@@ -228,21 +228,21 @@ Filesystem                                                                      
    ensure that PersistentVolumeClaims (PVCs) in active use by a Pod and PersistentVolume (PVs) that are bound to PVCs are not removed from the system, as 
    this may result in data loss.
 
-1. What will happen if you delete a PVC when it is used by a Pod?
+1. What will happen if you delete a PVC when it is in use by a Pod (i.e. active Pod which is pointing to it)?
 
-   It won't delete the PVC rightaway, it sets the status of the PVC to "Terminating" but waits until the Pod is deleted. You could check the PVC's status 
+   It won't delete the PVC rightaway, it sets the status of the PVC as "Terminating" but waits until the Pod is deleted. You could check the PVC's status 
    by "describe"-ing it. The PVC would be deleted as soon as the Pod which was using it got deleted.
 
-1. Would it possible to recover data from a deleted PVC by mistake?
+1. Would it be possible to recover data from a deleted PVC by mistake?
 
-   It is possible only if the "Reclaim Policy" of the PV which was used by the deleted PVC is "Retain". With "Retain" policy, when the 
+   It is possible only if the "Reclaim Policy" of the PV which was used by the deleted PVC was "Retain". With the "Retain" policy, when the 
    PersistentVolumeClaim (PVC) is deleted, the PersistentVolume still exists (the associated storage asset still exists in its external infrastructure 
-   such as AWS EBS, GCE PE, Azure Disk etc.) and the volume is conHosidered "released". But it is not yet available for 
+   such as AWS EBS, GCE PE, Azure Disk etc.) and the volume is considered "released". But it is not yet available for 
    another claim because the previous claimant's data remains on the volume.
 
 1. How do you manually recover data from a deleted PVC? (the PVC's PV has "Reclaim Policy"="Retain")?
 
-   Delete the PV and create a new one with the same storage asset definition. You could see all the existing data remain there.
+   Delete the PV, the PVC was based on, and create a new one with the same storage asset definition. You could see all the existing data remain there.
 
 1. What option would you go with, if you want to remove the volume and do not need any data on it?
 
