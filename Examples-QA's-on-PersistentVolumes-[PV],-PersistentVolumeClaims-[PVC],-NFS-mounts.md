@@ -25,7 +25,7 @@ tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
 helm install test-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/nexus-data -f values.yaml
 ```
 
-Changed "name" of the "storageClass" to "test-sc". It created the below.
+Changed "name" of the "storageClass" to "test-sc" in "values.yaml". It created the below.
 
 ```
 kubectl describe sc test-sc
