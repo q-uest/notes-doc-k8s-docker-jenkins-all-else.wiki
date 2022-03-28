@@ -1,3 +1,29 @@
+Note:
+
+
+* StorageClassName should be provided for both, PV & PVC and it should match.
+
+* The (host) Path with a PV is created, if it does not exist on the host machine at the time of creating a Pod whose PVC is based on the PV.
+
+
+
+===
+
+StorageClass:
+
+```
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: test-pv
+parameters:
+  type: pd-standard
+provisioner: cluster.local/nfs-subdir-external-provisioner
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+```
+
+
 Create PV:
 
 ```
@@ -22,6 +48,23 @@ In the above, the given path - "/nexus-data/test/mypod" is NFS mounted & the giv
 The specified (host)path will be created, if it does NOT exist already, when a Pod which will be using the PVC based on the above PV is created.
 
 
+
+PVC:
+
+```
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: test-pvc
+spec:
+  accessModes:
+    - "ReadWriteOnce"
+  resources:
+    requests:
+      storage: "1Gi"
+  volumeName: test-pv
+  storageClassName: test-pv
+```
 
 
 
