@@ -12,7 +12,7 @@ Kubernetes
 
 Storage - PV/PVC's
 
-* [Examples/QA's: PV/PVCs on NFS](https://github.com/q-uest/Notes-Kubernetes/wiki/Examples-QA's-on-PersistentVolumes-%5BPV%5D,-PersistentVolumeClaims-%5BPVC%5D-With-NFS-mounts)
+* [PV/PVCs on NFS : Examples/QA's](https://github.com/q-uest/Notes-Kubernetes/wiki/Examples-QA's-on-PersistentVolumes-%5BPV%5D,-PersistentVolumeClaims-%5BPVC%5D-With-NFS-mounts)
 
 Secrets
 
