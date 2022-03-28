@@ -10,6 +10,10 @@ Kubernetes
 * [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
  
 
+Storage - PV/PVC's
+
+* [PV/PVCs on NFS](https://github.com/q-uest/Notes-Kubernetes/wiki/PersistentVolumes-%5BPV%5D,-PersistentVolumeClaims-%5BPVC%5D,-NFS-mounts)
+
 Secrets
 
    * [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
