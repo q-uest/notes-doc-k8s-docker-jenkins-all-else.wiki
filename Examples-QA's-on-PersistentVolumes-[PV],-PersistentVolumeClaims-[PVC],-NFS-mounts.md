@@ -242,7 +242,7 @@ Filesystem                                                                      
 
 1. How do you manually recover data from a deleted PVC? (the PVC's PV has "Reclaim Policy"="Retain")?
 
-   Delete the PV, the PVC was based on, and create a new one with the same storage asset definition. You could see all the existing data remain there.
+   Delete the PV, the PVC was bound to, and create a new one with the same storage asset definition. You could see all the existing data remain there.
 
 1. What option would you go with, if you want to remove the volume and do not need any data on it?
 
