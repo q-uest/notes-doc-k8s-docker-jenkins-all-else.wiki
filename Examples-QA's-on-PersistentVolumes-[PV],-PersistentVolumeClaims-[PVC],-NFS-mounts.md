@@ -12,16 +12,18 @@ Note:
 Install NFS Provisioner Helm Release:
 
 
+```
 helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
 helm pull nfs-subdir-external-provisioner/nfs-subdir-external-provisioner
 tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
+```
+/* Edit "values.yaml" to change the StorageClassName, and provide a different release name (helm) if it is the second time you are installing the 
+   provisioner  for another filesystem 
+*/
 
-# Edit "values.yaml" to change the StorageClassName, and provide a different release name (helm) if it is the second time you are installing the 
-# provisioner  for another filesystem 
-##################################
-
+```
 helm install test-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/nexus-data -f values.yaml
-
+```
 
 Changed "name" of the "storageClass" to "test-sc". It created the below.
 
@@ -44,9 +46,9 @@ Events:                <none>
 
 ```
 
-**Static PV/PVC's**
+### Static PV/PVC's
 
-Create PV:
+**Create PV:**
 
 ```
 apiVersion: v1
@@ -68,13 +70,14 @@ spec:
 * In the above, the given path - "/nexus-data/test/mypod" is NFS mounted & the given storageClassName - "test-sc" is using the "NFS Provisioner" named "test-prov-nfs-subdir-external-provisioner" (there is a deployment object with the same name exists in K8s).
 
 * The specified (host)path will be created, if it does NOT exist already, when a Pod is getting created (which will be using this PV/PVC). The directory 
-  has the   following permissions:
+  has the following permissions set:
 
   drwxr-xr-x 2 root root 4096 Mar 28 03:29 mypod
 
 ====
 
-PVC:
+**PVC:**
+(Provide the "volumeName" as the PV created above) 
 
 ```
 kind: PersistentVolumeClaim
@@ -91,7 +94,7 @@ spec:
   storageClassName: test-sc
 ```
 
-Pod:
+**Pod:**
 
 ```
 apiVersion: v1
@@ -115,7 +118,7 @@ spec:
       mountPath: /ram
 ```
 
-Connect to the Pod & Check:
+**Connect to the Pod & Check:**
 
 ```
 >> kubectl exec -it security-context-demo -- /bin/bash
@@ -135,12 +138,9 @@ drwxr-xr-x   2 root root 4096 Mar 28 13:03 ram
 
 ```
 
+**Dynamic PVC's:**
 
-
-
-Dynamic PVC's:
-
-
+Just removing of the "volumeName" param will make it dynamic.
 
 ```
 kind: PersistentVolumeClaim
@@ -156,11 +156,8 @@ spec:
   storageClassName: test-sc
 ```
 
-Note:
 
-Removed the volumeName parameter from the PVC's spec which will make it dynamic.
-
-PV/PVC's created:
+**PV/PVC's created:**
 
 ```
 >> kubectl get pvc |grep test-pv
@@ -174,7 +171,7 @@ pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7   1Gi        RWO            Delete     
 
 ```
 
-Describing the PV.....
+**Describing the PV.....**
 
 ```
 kubectl describe pv pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7
@@ -209,7 +206,7 @@ drwxrwxrwx  2 root   root   4096 Mar 28 13:19 jenkins-test-pvc-pvc-244093f5-a0e1
 ```
 
 
-From the Pod:
+**From the Pod:**
 
 ```
 >> df -h /ram
@@ -225,8 +222,8 @@ Filesystem                                                                      
 
 ```
 
-QA's on PV/PVC
-==============
+### QA's on PV/PVC
+
 
 1. Can you delete a PV which is still in use by a Pod?
 
@@ -320,5 +317,3 @@ QA's on PV/PVC
    ```
 
    
-
-
