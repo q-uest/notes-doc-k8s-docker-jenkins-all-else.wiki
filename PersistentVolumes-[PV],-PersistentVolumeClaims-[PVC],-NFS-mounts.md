@@ -12,14 +12,14 @@ spec:
   - ReadWriteOnce
   capacity:
     storage: 1Gi
-  persistentVolumeReclaimPolicy: Recycle
+  persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /nexus-data/test
+    path: /nexus-data/test/mypod
+
 ```
 
-In the above, the given path - "/nexus-data/test" is NFS mounted & the given storageClassName - "test-pv" is using "NFS Provisioner".
-
-Here, "/nexus-data" is the NFS mount. The sub-directory - "test" is created every time while creating the above PV.
+In the above, the given path - "/nexus-data/test/mypod" is NFS mounted & the given storageClassName - "test-pv" is using "NFS Provisioner".
+The specified (host)path will be created, if it does NOT exist already, when a Pod which will be using the PVC based on the above PV is created.
 
 
 
