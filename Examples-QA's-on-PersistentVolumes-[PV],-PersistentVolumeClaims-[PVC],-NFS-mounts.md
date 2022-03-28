@@ -27,10 +27,7 @@ helm install test-prov nfs-subdir-external-provisioner/nfs-subdir-external-provi
 
 Changed "name" of the "storageClass" to "test-sc" in "values.yaml". It created the below.
 
-```
-kubectl describe sc test-sc
-
-```
+**kubectl describe sc test-sc**
 
 ```
 Name:                  test-sc
