@@ -16,8 +16,9 @@ helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/
 helm pull nfs-subdir-external-provisioner/nfs-subdir-external-provisioner
 tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
 
-# Edit "values.yaml" to change the StorageClassName, and provide a different release name (helm) if it is the second time you are installing the provisioner  for another filesystem 
-#  ########################
+### Edit "values.yaml" to change the StorageClassName, and provide a different release name (helm) if it is the second time you are installing the 
+### provisioner  for another filesystem 
+##################################
 
 helm install test-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/nexus-data -f values.yaml
 
