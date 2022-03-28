@@ -9,20 +9,41 @@ Note:
 
 ===
 
-StorageClass:
+Install NFS Provisioner Helm Release:
+
+
+helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
+helm pull nfs-subdir-external-provisioner/nfs-subdir-external-provisioner
+tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
+
+# Edit "values.yaml" to change the StorageClassName, and provide a different release name (helm) if it is the second time you are installing the provisioner  for another filesystem 
+#########################
+
+helm install test-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/nexus-data -f values.yaml
+
+
+Changed "name" of the "storageClass" to "test-sc". It created the below.
 
 ```
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: test-pv
-parameters:
-  type: pd-standard
-provisioner: cluster.local/nfs-subdir-external-provisioner
-allowVolumeExpansion: true
-reclaimPolicy: Retain
+kubectl describe sc test-sc
+
 ```
 
+```
+Name:                  test-sc
+IsDefaultClass:        No
+Annotations:           meta.helm.sh/release-name=test-prov,meta.helm.sh/release-namespace=jenkins
+Provisioner:           cluster.local/test-prov-nfs-subdir-external-provisioner
+Parameters:            archiveOnDelete=true
+AllowVolumeExpansion:  True
+MountOptions:          <none>
+ReclaimPolicy:         Delete
+VolumeBindingMode:     Immediate
+Events:                <none>
+
+```
+
+**Static PV/PVC's**
 
 Create PV:
 
@@ -33,7 +54,7 @@ metadata:
   name: test-pv
   namespace: jenkins
 spec:
-  storageClassName: test-pv
+  storageClassName: test-sc
   accessModes:
   - ReadWriteOnce
   capacity:
@@ -41,13 +62,12 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   hostPath:
     path: /nexus-data/test/mypod
-
 ```
 
-* In the above, the given path - "/nexus-data/test/mypod" is NFS mounted & the given storageClassName - "test-pv" is using "NFS Provisioner".
+* In the above, the given path - "/nexus-data/test/mypod" is NFS mounted & the given storageClassName - "test-sc" is using the "NFS Provisioner" named "test-prov-nfs-subdir-external-provisioner" (there is a deployment object with the same name exists in K8s).
 
-* The specified (host)path will be created, if it does NOT exist already, when a Pod is created (which will be using this PV/PVC). The directory has the 
-  following permissions:
+* The specified (host)path will be created, if it does NOT exist already, when a Pod is getting created (which will be using this PV/PVC). The directory 
+  has the   following permissions:
 
   drwxr-xr-x 2 root root 4096 Mar 28 03:29 mypod
 
@@ -67,7 +87,141 @@ spec:
     requests:
       storage: "1Gi"
   volumeName: test-pv
-  storageClassName: test-pv
+  storageClassName: test-sc
+```
+
+Pod:
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: security-context-demo
+spec:
+  securityContext:
+    runAsUser: 0
+    fsGroup: 100
+  volumes:
+    - name: testvol
+      persistentVolumeClaim:
+        claimName: test-pvc
+  containers:
+  - name: sec-ctx-demo
+    image: ubuntu:latest
+    command: [ "sh", "-c", "sleep 1h" ]
+    volumeMounts:
+    - name: testvol
+      mountPath: /ram
+```
+
+Connect to the Pod & Check:
+
+```
+>> kubectl exec -it security-context-demo -- /bin/bash
+
+>> df -h /ram
+Filesystem                         Size  Used Avail Use% Mounted on
+10.138.0.7:/nexus-data/test/mypod   20G  273M   20G   2% /ram
+
+>> ls -l / |grep ram
+drwxr-xr-x   2 root root 4096 Mar 28 13:03 ram
+
+
+>> touch /ram/f1
+
+>> ls -l /ram/f1
+-rw-r--r-- 1 root root 0 Mar 28 13:16 /ram/f1
+
+```
+
+
+
+
+Dynamic PVC's:
+
+
+
+```
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: test-pvc
+spec:
+  accessModes:
+    - "ReadWriteOnce"
+  resources:
+    requests:
+      storage: "1Gi"
+  storageClassName: test-sc
+```
+
+Note:
+
+Removed the volumeName parameter from the PVC's spec which will make it dynamic.
+
+PV/PVC's created:
+
+```
+>> kubectl get pvc |grep test-pv
+
+test-pvc                                     Bound    pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7   1Gi        RWO            test-sc        9s
+
+>> kubectl get pv |grep pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7
+
+pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7   1Gi        RWO            Delete           Bound         jenkins/test-pvc                                     test-sc                 57s
+
+
+```
+
+Describing the PV.....
+
+```
+kubectl describe pv pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7
+Name:            pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7
+Labels:          <none>
+Annotations:     pv.kubernetes.io/provisioned-by: cluster.local/test-prov-nfs-subdir-external-provisioner
+Finalizers:      [kubernetes.io/pv-protection]
+StorageClass:    test-sc
+Status:          Bound
+Claim:           jenkins/test-pvc
+Reclaim Policy:  Delete
+Access Modes:    RWO
+VolumeMode:      Filesystem
+Capacity:        1Gi
+Node Affinity:   <none>
+Message:
+Source:
+    Type:      NFS (an NFS mount that lasts the lifetime of a pod)
+    Server:    10.138.0.7
+    Path:      /nexus-data/jenkins-test-pvc-pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7
+    ReadOnly:  false
+Events:        <none>
+```
+
+
+
+##  permissions of the directory created:
+
+```
+>> ls -l /nexus-data|grep jenkins-test-pvc-pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7
+drwxrwxrwx  2 root   root   4096 Mar 28 13:19 jenkins-test-pvc-pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7
+```
+
+
+From the Pod:
+
+```
+>> df -h /ram
+
+Filesystem                                                                        Size  Used Avail Use% Mounted on
+10.138.0.7:/nexus-data/jenkins-test-pvc-pvc-244093f5-a0e1-4b45-8d26-5a80f11457a7   20G  273M   20G   2% /ram
+
+>> touch /ram/t1
+
+>> ls -l /ram/t1
+
+-rw-r--r-- 1 root root 0 Mar 28 13:24 /ram/t1
+
 ```
 
 QA's on PV/PVC
