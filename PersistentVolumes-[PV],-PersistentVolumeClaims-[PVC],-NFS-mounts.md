@@ -44,10 +44,14 @@ spec:
 
 ```
 
-In the above, the given path - "/nexus-data/test/mypod" is NFS mounted & the given storageClassName - "test-pv" is using "NFS Provisioner".
-The specified (host)path will be created, if it does NOT exist already, when a Pod which will be using the PVC based on the above PV is created.
+* In the above, the given path - "/nexus-data/test/mypod" is NFS mounted & the given storageClassName - "test-pv" is using "NFS Provisioner".
 
+* The specified (host)path will be created, if it does NOT exist already, when a Pod is created (which will be using this PV/PVC). The directory has the 
+  following permissions:
 
+  drwxr-xr-x 2 root root 4096 Mar 28 03:29 mypod
+
+====
 
 PVC:
 
@@ -65,6 +69,7 @@ spec:
   volumeName: test-pv
   storageClassName: test-pv
 ```
+
 
 
 
