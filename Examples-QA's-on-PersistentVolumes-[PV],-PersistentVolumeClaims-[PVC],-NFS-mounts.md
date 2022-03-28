@@ -137,7 +137,7 @@ drwxr-xr-x   2 root root 4096 Mar 28 13:03 ram
 
 **Dynamic PVC's:**
 
-Just removing of the "volumeName" param will make it dynamic.
+Just removing of the "volumeName" param from the PVC spec used above will make it dynamic.
 
 ```
 kind: PersistentVolumeClaim
