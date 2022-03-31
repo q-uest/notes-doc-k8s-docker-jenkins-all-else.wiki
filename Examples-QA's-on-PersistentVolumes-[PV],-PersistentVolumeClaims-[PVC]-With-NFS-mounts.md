@@ -1,3 +1,8 @@
+
+if you want to create NFS fileystems:
+https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud
+
+
 **Note:**
 
 
