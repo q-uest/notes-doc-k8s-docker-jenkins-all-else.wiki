@@ -49,4 +49,4 @@ Affinity
 * Helm Charts
   * [Basics](https://github.com/q-uest/kubernetes-notes/wiki/Helm-Charts---Basics)
   * [Level2](https://github.com/q-uest/kubernetes-notes/wiki/Helm-Charts---Level-2)
-  * [Templates Functions, Multiple Values & Files](https://github.com/q-uest/kubernetes-notes/wiki/Helm-Template-Functions,-Multiple-Values-&-Files)
+  * [Templates Functions, Multiple Values & Files](https://github.com/q-uest/Notes-Kubernetes/wiki/Using-multiple-values.yaml,-Functions---%22with%22-%22range%22-&-Variables)
