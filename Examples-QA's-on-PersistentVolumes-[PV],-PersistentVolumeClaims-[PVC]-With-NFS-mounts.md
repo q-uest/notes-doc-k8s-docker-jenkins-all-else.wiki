@@ -26,19 +26,32 @@ tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
 /* ** Each NFS mount/volume needs to have its own helm release (with its own StorageClassName etc). Edit "values.yaml" to change the StorageClassName**, and provide a different release name (helm) if it is the second time you are installing the provisioner  for another filesystem 
 */
 
-```
-helm install test-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/nexus-data -f values.yaml
-```
-
-Changed "name" of the "storageClass" to "test-sc" in "values.yaml". And, it created the below.
-
-**kubectl describe sc test-sc**
 
 ```
-Name:                  test-sc
+
+If/When you want to setup provisioner for multiple volumes/mounts, pass the required variable values as below using the same path where you created your first provisioner as shown in the below example:
+
+```
+helm install jenkins-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/jenkins-data --set storageClass.name=jenkins-sc -f values.yaml
+
+helm install sonarqube-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/database-data/sonar --set storageClass.name=sonarqube-sc -f values.yaml
+
+
+helm install postgres-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/database-data/postgresql --set storageClass.name=postgres-sc -f values.yaml
+
+
+helm install nexus-prov nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=10.138.0.7 --set nfs.path=/nexus-data --set storageClass.name=nexus-sc -f values.yaml
+
+```
+
+
+**kubectl describe sc nexus-sc**
+
+```
+Name:                  nexus-sc
 IsDefaultClass:        No
-Annotations:           meta.helm.sh/release-name=test-prov,meta.helm.sh/release-namespace=jenkins
-Provisioner:           cluster.local/test-prov-nfs-subdir-external-provisioner
+Annotations:           meta.helm.sh/release-name=nexus-prov,meta.helm.sh/release-namespace=default
+Provisioner:           cluster.local/nexus-prov-nfs-subdir-external-provisioner
 Parameters:            archiveOnDelete=true
 AllowVolumeExpansion:  True
 MountOptions:          <none>
@@ -48,17 +61,20 @@ Events:                <none>
 ```
 
 The following kubernetes objects are created to support this:
-```
 
+kubectl get all |grep nexus
+
+```
 NAME                                                             READY   STATUS                  RESTARTS   AGE
-pod/test-prov-nfs-subdir-external-provisioner-75cd9f4744-87hdt   1/1     Running                 1          4h7m
+pod/nexus-prov-nfs-subdir-external-provisioner-64bccf6ff8-pn8bp       1/1     Running             0          7m52s
+
 
 NAME                                                        READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/test-prov-nfs-subdir-external-provisioner   1/1     1            1           4h7m
+deployment.apps/nexus-prov-nfs-subdir-external-provisioner       1/1     1            1           7m52s
 
 
 NAME                                                                   DESIRED   CURRENT   READY   AGE
-replicaset.apps/test-prov-nfs-subdir-external-provisioner-75cd9f4744   1         1         1       4h7m
+replicaset.apps/nexus-prov-nfs-subdir-external-provisioner-64bccf6ff8       1         1         1       7m52s
 
 ```
 
@@ -86,7 +102,10 @@ Here is the NFS Deployment's container Spec which supports a particular NFS Volu
           nfs:
             server: 10.138.0.7
             path: /nexus-data
-```
+
+
+
+
 
 ### Static PV/PVC's
 
