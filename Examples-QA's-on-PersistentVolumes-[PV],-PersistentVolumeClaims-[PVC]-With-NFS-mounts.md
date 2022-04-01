@@ -64,15 +64,15 @@ The following kubernetes objects are created to support a provisioner:
 kubectl get all |grep nexus
 
 ```
-NAME                                                             READY   STATUS                  RESTARTS   AGE
+NAME                                                                  READY   STATUS              RESTARTS   AGE
 pod/nexus-prov-nfs-subdir-external-provisioner-64bccf6ff8-pn8bp       1/1     Running             0          7m52s
 
 
-NAME                                                        READY   UP-TO-DATE   AVAILABLE   AGE
+NAME                                                             READY   UP-TO-DATE   AVAILABLE   AGE
 deployment.apps/nexus-prov-nfs-subdir-external-provisioner       1/1     1            1           7m52s
 
 
-NAME                                                                   DESIRED   CURRENT   READY   AGE
+NAME                                                                        DESIRED   CURRENT   READY   AGE
 replicaset.apps/nexus-prov-nfs-subdir-external-provisioner-64bccf6ff8       1         1         1       7m52s
 
 ```
