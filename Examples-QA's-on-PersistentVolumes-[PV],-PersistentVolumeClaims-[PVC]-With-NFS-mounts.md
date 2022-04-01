@@ -27,7 +27,6 @@ tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
 */
 
 
-```
 
 If/When you want to setup provisioner for multiple volumes/mounts, pass the required variable values as below using the same path where you created your first provisioner as shown in the below example:
 
