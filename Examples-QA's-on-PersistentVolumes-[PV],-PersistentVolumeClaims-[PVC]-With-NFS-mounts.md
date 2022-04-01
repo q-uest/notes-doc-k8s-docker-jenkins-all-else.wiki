@@ -59,7 +59,7 @@ VolumeBindingMode:     Immediate
 Events:                <none>
 ```
 
-The following kubernetes objects are created to support this:
+The following kubernetes objects are created to support a provisioner:
 
 kubectl get all |grep nexus
 
