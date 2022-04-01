@@ -23,8 +23,7 @@ helm pull nfs-subdir-external-provisioner/nfs-subdir-external-provisioner
 tar -xvf nfs-subdir-external-provisioner-4.0.16.tgz
 ```
 
-/* **Edit "values.yaml" to change the StorageClassName**, and provide a different release name (helm) if it is the second time you are installing the 
-   provisioner  for another filesystem 
+/* ** Each NFS mount/volume needs to have its own helm release (with its own StorageClassName etc). Edit "values.yaml" to change the StorageClassName**, and provide a different release name (helm) if it is the second time you are installing the provisioner  for another filesystem 
 */
 
 ```
