@@ -77,7 +77,7 @@ replicaset.apps/nexus-prov-nfs-subdir-external-provisioner-64bccf6ff8       1   
 
 ```
 
-Here is the NFS Deployment's container Spec which supports a particular NFS Volume. It contains the details such as NFS server and its volume/path to support. Each NFS volume which needs to be used will have its own set of kubernetes objets like above to support it. Hence, you would need to create another release with its different NFS server/path details, if you want to support another NFS volume.
+Here is the NFS Deployment's container Spec which supports a particular NFS Volume. It contains the details such as NFS server and its volume/path to support. Each NFS volume which needs to be used will have its own set of kubernetes objets like above to support it. Hence, you would need to create another release with its different NFS server/path details, if you want to support another NFS volume/mount.
 
 ```
       containers:
@@ -101,10 +101,7 @@ Here is the NFS Deployment's container Spec which supports a particular NFS Volu
           nfs:
             server: 10.138.0.7
             path: /nexus-data
-
-
-
-
+```
 
 ### Static PV/PVC's
 
@@ -200,7 +197,7 @@ drwxr-xr-x   2 root root 4096 Mar 28 13:03 ram
 
 ### Dynamic PVC's:
 
-Just removing of the "volumeName" param from the PVC spec used above will make it dynamic.
+Just removing of the "volumeName" parameter from the PVC spec used above will make it dynamic.
 
 ```
 kind: PersistentVolumeClaim
