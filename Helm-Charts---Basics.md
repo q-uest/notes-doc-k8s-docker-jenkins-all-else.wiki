@@ -40,7 +40,7 @@ helm install frstrel ./nginx
 **This renders the values, generates manifest files (if none is there in the given path) and executes the same onto the cluster.**
 
 
-* List the Release details of Helm:
+* List the existing Helm Releases in the current Namespace(qa):
 
 ```
 helm list
@@ -49,6 +49,11 @@ frstrel qa              1               2022-02-12 22:17:08.2694875 +0530 IST   
 
 ```
 
+* List all helm releases in ALL the Namespaces:
+
+```
+ helm list -A
+```
 
 * Check the changes rolled-out on to the cluster
 
