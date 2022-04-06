@@ -1,3 +1,5 @@
+   #PV#PVC#PERSISTENT VOLUME#PERSISTENT VOLUME CLAIMS#
+
 1. Can you delete a PV which is still in use by a Pod?
 
    No, you can not. Kubernetes uses the "Storage Object in Use Protection feature" to prevent it from happening. The purpose of the this feature is to 
@@ -88,6 +90,15 @@
    ```
    kubectl describe pvc <PVC-NAME>
    ```
+   
+   #secret#
+
+1. Can you update/change a key's value of a secret object which is already mounted onto a Pod?
+
+   No, it is not possible. The Pod needs to be recreated after updating the secret.
+
+
+
 
    
 
