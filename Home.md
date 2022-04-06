@@ -29,7 +29,7 @@ Affinity
 
   * [Node Selectors](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
   
-  * [Node Affinity/Node Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/NodeAffinity)
+  * [Node Affinity/Node Anti-Affinity](https://github.com/q-uest/Notes-Kubernetes/wiki/Node-Affinity)
 
   * [Pod Affinity/Pod Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/PodAffinity)
 
