@@ -53,5 +53,7 @@ output:
 
 ### Get value set for the key "jenkins-admin-password"  & Decode (in a single line):
 
-```kubectl get secret jenkins -o jsonpath='{.data.jenkins-admin-password}'|base64 --decode```
+```
+kubectl get secret jenkins -o jsonpath='{.data.jenkins-admin-password}'|base64 --decode
+```
 
