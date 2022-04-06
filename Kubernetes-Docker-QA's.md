@@ -91,7 +91,7 @@
    kubectl describe pvc <PVC-NAME>
    ```
    
-   #secret#
+#secret#
 
 1. Can you update/change a key's value of a secret object which is already mounted onto a Pod?
 
