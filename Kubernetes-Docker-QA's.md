@@ -76,7 +76,7 @@
   
 1. What is the use case for access modes, "ReadWriteOnce" & "ReadWriteMany"?
 
-**   NEED TO CHECK**
+             **   NEED TO CHECK**
 
 
 1. How to ensure a particular PVC is read & write by a single Pod in a cluster?
@@ -91,8 +91,7 @@
    kubectl describe pvc <PVC-NAME>
    ```
    
-#secret#
-
+   #secret#
 1. Can you update/change a key's value of a secret object which is already mounted onto a Pod?
 
    No, it is not possible. The Pod needs to be recreated after updating the secret.
