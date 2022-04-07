@@ -111,7 +111,7 @@
      ```
      kubectl get pod/sonarqube-ui-test -o yaml| kubectl replace --force -f -
      ```
-===
+
 1. What is init containers in Kubernetes? 
   https://kubernetes.io/docs/concepts/workloads/pods/init-containers/ 
   The containers that are started up to complete certain prerequisite  conditions before starting up those regular/app containers in a POD. 
