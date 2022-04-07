@@ -157,66 +157,96 @@
 1. Can annotations be used in place labels? 
    No, though annotations are similar to labels but they are not mean  for that. Annotations can hold much larger 
  information and primarily meant to be used by tools. 
- ==== 
- 9) What is the need for namespaces? 
+
+1. What is the need for namespaces? 
+
  It is used to split complex systems with numerous components into  smaller distinct groups. They can also be used to 
  separate resources in a multi-tenant environment, splitting up  resources into production,development, and QA 
  environments, or in any other way needed. 
- ===== 
- 10) What are those different mechanisms that Kubernetes adopt to do  liveness probe against a container? 
+
+1. What are those different mechanisms that Kubernetes adopt to do  liveness probe against a container? 
+
  a) HTTP GET : Performs an HTTP GET request on the container's IP  address, a port and path. If it receives a response 
  and the response code does not represent an error, the probe is  considered successful. 
  b) TCP socket probe: If the TCP connection to the specied port of the  container is established successfully, the probe 
  is successful. 
  c) EXEC Probe: Executes an arbitrary command inside the container and  checks the command's exit status code. If it is 
  0, the probe is successful, else it's considered as a failure. 
- ===== 
- 11) What are the additional properties that can be used for liveness  probe? 
+
+1. What are the additional properties that can be used for liveness  probe? 
+
  The main ones are DELAY, TIMEOUT,PERIOD, FAILURE &  initialDelaySeconds. 
  For example,  Setting the DELAY=0 dictates the probing begins immediately after the  container is started.  The TIMEOUT=1 dictates the container must returns the response in 1  second, otherwise the probe is considered as a 
  failure. The PERIOD=10 dictates the probe should occur for every 10  seconds. The FAILURE=3 dictates, the container 
  gets restarted after 3 consecutive failures. And, the  INITIALDELAYSECONDS to set intial delay, to avoid the starting 
  of probing as soon as the container starts . 
- ====== 
- 12) How do you obtain the log of a crashed container? 
- kubectl logs <POD> --previous 
- ===== 
- 13) What happens to the existing Pods when you change the label  selector such that those Pods fall out of the scope of a replication  controller? 
+ 
+1. How do you obtain the log of a crashed container? 
+
+   ```kubectl logs <POD> --previous ```
+
+1. What happens to the existing Pods when you change the label  selector such that those Pods fall out of the scope of a replication  controller? 
+
  The replication controller stops caring about those pods. It will  continue to create and manage the pods as per the changed label. 
- ===== 
- 14) What are the use cases for Daemon set? 
- Log collector and resource monitor on every node. 
- === 
- 15) What do you do if you want to run a batch job for every 30  minutes? 
- Create a cronjob (kind) providing schedule in the spec like how a  typical cronjobs are setup in Linux and all. 
- ==== 
- ? Is it possible to make a service to support multiple port numbers? 
- Yes, it is. The required ports that a Pod listens on could be  configured to support in a service. 
- ==== 
- ? What is the advantage of defining names for ports in a service? 
- It enables you to change the port number in a Pod without having to  change the service spec. 
- Example: 
- apiVersion: v1  kind: Service  metadata:  name: kubia  spec:  ports:  - name: http  port: 80  targetPort: http  - name: https  port: 443  targetPort: https 
- ======  ? How do you use your service with FQDN to access your application,  instead of using Service's Cluster-IP? 
- Use the following format: 
- <SERVICE_NAME>.<domain suffix> 
- Look for domain suffixes inside a container in /etc/resolv.conf. 
- example: 
- kubia.default.svc.cluster.local 
- Use it as below in a command: 
- kubectl exec -it kubiars-ltpmv -- curl  http://kubia.default.svc.cluster.local 
- ====== 
- ? Why a curl command works with the service name & domain suffix  combo while ssh or ping do not work ? 
- It is because the service's cluster IP is virtual IP, and only has  meaning when it is combined with the service port. 
- ====== 
- ? What happens when a new Pod/ReplicaSet is created with the same  selector that an existing service is supporting? For 
+
+1. What are the use cases for Daemon set? 
+
+   Log collector and resource monitor on every node. 
+ 
+1. What do you do if you want to run a batch job for every 30  minutes? 
+    Create a cronjob (kind) providing schedule in the spec like how a  typical cronjobs are setup in Linux and all. 
+
+ 
+1. Is it possible to make a service to support multiple port numbers? 
+   Yes, it is. The required ports that a Pod listens on could be  configured to support in a service. 
+ 
+1. What is the advantage of defining names for ports in a service? 
+   It enables you to change the port number in a Pod without having to  change the service spec. 
+   Example: 
+
+```
+   apiVersion: v1  
+   kind: Service  
+   metadata:  
+     name: kubia  
+     spec:  
+       ports:  
+       - name: http  
+         port: 80  
+         targetPort: http  
+       - name: https  
+         port: 443  
+         targetPort: https 
+```
+
+1. How do you use your service with FQDN to access your application,  instead of using Service's Cluster-IP? 
+   Use the following format: 
+   <SERVICE_NAME>.<domain suffix> 
+    Look for domain suffixes inside a container in /etc/resolv.conf. 
+    example: 
+      kubia.default.svc.cluster.local 
+    Use it as below in a command: 
+ 
+    ```
+    kubectl exec -it kubiars-ltpmv -- curl  http://kubia.default.svc.cluster.local 
+    ```
+ 
+1. Why a curl command works with the service name & domain suffix  combo while ssh or ping do not work ? 
+
+   It is because the service's cluster IP is virtual IP, and only has  meaning when it is combined with the service port. 
+
+1. What happens when a new Pod/ReplicaSet is created with the same  selector that an existing service is supporting? For 
  example, while a service was configured to support a replicaset with  2 replicas having selector label as "myname: 
  kubia", another replicaset with 2 replicas with the same label is  configured. 
- The service goes by the selector label and will start supporting the  new replicasets too. It will include the end 
+ 
+  The service goes by the selector label and will start supporting the  new replicasets too. It will include the end 
  points of both the replicasets and eventually will have 4 end points.  Hence, we should exercise caution while providing selector labels to  the objects. 
- ===== 
- ? How will the front-end pods connect/reach to the backend database  pod? 
- The database backend pod is exposed by a service which is used by the  frontend pods.  The front-end pods will get the IP address and port of the backend  service via environment variables or DNS lookups.  The DNS is configured in /etc/resolv.conf file inside the pod's  container. 
- ===== 
- ? How a service redirects the incoming connections to the  corresponding pods? 
- Although the pod selector is configured in the service spec, it's not  used directly when redirecting incoming connections. Instead, the  selector is used to build a list of IPs and ports, which is then  stored in the endpoints resource. When a client connects to the  service, the service proxy selects one of those IP and port pairs and  redirects to the corrosponding server. 
+
+ 
+1. How will the front-end pods connect/reach to the backend database  pod? 
+
+   The database backend pod is exposed by a service which is used by the  frontend pods.  The front-end pods will get the IP address and port of the backend  service via environment variables or DNS lookups.  The DNS is configured in /etc/resolv.conf file inside the pod's  container. 
+
+1. How a service redirects the incoming connections to the  corresponding pods? 
+
+ Although the pod selector is configured in the service spec, it's not  used directly when redirecting incoming connections. Instead, the  selector is used to build a list of IPs and ports, which is then  stored in the endpoints resource. When a client connects to the  service, the service proxy selects one of those IP and port pairs and  redirects to the corresponding server. 
