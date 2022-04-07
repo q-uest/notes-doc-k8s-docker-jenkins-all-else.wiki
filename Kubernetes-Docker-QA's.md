@@ -252,33 +252,33 @@
    
     Yes, in that case, you will need to create the Endpoints resource and  include the list of endpoints the service would  need to support. 
 
-     A service without pod selector:  
+    A service without pod selector:  
   
-   ```
+    ```
 
-  apiVersion: v1  
-  kind: Service  
-  metadata:  
-  name: external-service  
-  spec:  
-    ports:  
-    - port: 80 
-```
+      apiVersion: v1  
+      kind: Service  
+      metadata:  
+        name: external-service  
+      spec:  
+        ports:  
+        - port: 80 
+    ```
  
-  The Endpoint resource having the same name as the service would look  like as below: 
+     The Endpoint resource having the same name as the service would look  like as below: 
   
-  ```
-  apiVersion: v1  
-  kind: Endpoints  
-  metadata:  
-    name: external-service  
-  subsets:  
-    - addresses:  
-         - ip: 11.11.11.11  
-         - ip: 22.22.22.22  
-         ports:  
-           - port: 80 
      ```
+     apiVersion: v1  
+     kind: Endpoints  
+     metadata:  
+       name: external-service  
+     subsets:  
+        - addresses:  
+            - ip: 11.11.11.11  
+            - ip: 22.22.22.22  
+          ports:  
+           - port: 80 
+       ```
   
 1. What are the ways to expose your services, for example your web  application, to the external world? 
 
