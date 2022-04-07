@@ -344,18 +344,18 @@
 
    A sidecar container is a container that augments the operation of the  main container of the pod. 
 
-  Use case: 
+   Use case: 
 
-  A static website whose contents are stored in GitHub repo. And,  everytime the pod is started, it should clone the repo and start the  webserver to serve the contents. instead of having both the logic  together in a single container, have an init/sidecar container which  does the cloning part in a volume shared with the web server  container. 
+     A static website whose contents are stored in GitHub repo. And,  everytime the pod is started, it should clone the repo and start the  webserver to serve the contents. instead of having both the logic  together in a single container, have an init/sidecar container which  does the cloning part in a volume shared with the web server  container. 
 
  
 1. What option do you set for persistentReclaimPolicy? 
 
    The available options are, Retain, Recycle, and Delete. 
 
- The scenario where it comes into the picture is while deleting a  persistent volume claim. If you want to retain the underlying volume  of the claim, you should set it to "Retain", to reuse it or make it  available for a different claim, set it to "Recycle" and if you want  to delete the volume itself, set it to "Delete". 
+   The scenario where it comes into the picture is while deleting a  persistent volume claim. If you want to retain the underlying volume  of the claim, you should set it to "Retain", to reuse it or make it  available for a different claim, set it to "Recycle" and if you want  to delete the volume itself, set it to "Delete". 
 
- With the “Retain” policy, if a user deletes a PersistentVolumeClaim,  the corresponding PersistentVolume is not be deleted. Instead, it is  moved to the Released phase, where all of its data can be manually  recovered. 
+    With the “Retain” policy, if a user deletes a PersistentVolumeClaim,  the corresponding PersistentVolume is not be deleted. Instead, it is  moved to the Released phase, where all of its data can be manually  recovered. 
 
 
 1. What access modes are available for a persistent volume? 
@@ -364,9 +364,9 @@
    ROX - ReadOnlyMany - Multiple nodes can mount the volume for reading. 
    RWX - ReadWriteMany - Multiple nodes can mount 
 
- If the use case is such that you want to retain the contents of a  persistent volume after deleting the persistent volume claim which is  using it, set it to "Retain", else if you want to....
+   If the use case is such that you want to retain the contents of a  persistent volume after deleting the persistent volume claim which is  using it, set it to "Retain", else if you want to....
 
- minikube start --extra-config=apiserver.cloud-provider=aws  --extra-config=controller-manager.cloud-provider=aws 
+    minikube start --extra-config=apiserver.cloud-provider=aws  --extra-config=controller-manager.cloud-provider=aws 
 
 
 
@@ -377,16 +377,16 @@
    - ENTRYPOINT node app.js  
    - ENTRYPOINT ["node", "app.js"] 
 
- The first one runs the given command inside a shell only, while the  second one runs it directly. The first type of running the command is  called shell form and the second one is called exec form. 
+    The first one runs the given command inside a shell only, while the  second one runs it directly. The first type of running the command is  called shell form and the second one is called exec form. 
 
- The shell process is unnecessary, hence using the second command is  recommended. 
+     The shell process is unnecessary, hence using the second command is  recommended. 
 
 
 1. In Kubernetes, how do you override the given ENTRYPOINT & CMD of the  container/image? 
 
    Set the properties command and args in the container specification to  override ENTRYPOINT and CMD respectively. 
 
- The command and args field can not be updated after the pod is  created. 
+   The command and args field can not be updated after the pod is  created. 
  
 1. What is the use of configMaps? 
 
@@ -399,8 +399,6 @@
 
 1. What happens if the given key in the configMap is invalid (for  example, "CONFIG_FOO-BAR", having "-" as part of the key name is not  accepted as a valid)? 
    It skips the key but records an event informing it skipped it. 
-
-
 
 1. How do you ensure that Kubernetes pull only the latest updated image  for pod's? 
 
@@ -426,12 +424,14 @@
 1. Is it possible to update the existing image in a pod? 
 
    Yes, use the below command to modify a container of any resource  types, such as, replication set, deployments and so on..... 
- kubectl set image <RESOURCE_TYPE> pod_name  container_name=image_new_version 
- Example: 
+   
+   ```kubectl set image <RESOURCE_TYPE> pod_name  container_name=image_new_version ```
  
-  ```
-  kubectl set image deployment kubia nodejs=luksa/kubia:v2 
-  ```
+   Example: 
+ 
+   ```
+   kubectl set image deployment kubia nodejs=luksa/kubia:v2 
+   ```
    If it is a Deployment object, it will trigger rollouts, and the  existing pods with the older version will be replaced with the new  ones one by one. 
 
 
@@ -442,8 +442,8 @@
  
 1. What kinds of applications a ReplicationSet can not support? 
 
- The multiple replicas of a pod in a ReplicaSet share the same volumes  only. 
- A replicaSet will not support an application whose pods need to have  their own volumes. For such requirements, StatfulSets are used. 
+   The multiple replicas of a pod in a ReplicaSet share the same volumes  only. 
+   A replicaSet will not support an application whose pods need to have  their own volumes. For such requirements, StatfulSets are used. 
 
 1. Why does StatefulSets scale down only one pod at a time? 
 
@@ -493,7 +493,7 @@
 
     Excerpts from -  https://mgarod.medium.com/the-curious-case-of-failing-over-in-kubernetes-fcd16bc9a94d 
 
- After a node becomes Unknown or NotReady and pods are ready to be evicted, the  statefulset pods too will become Unknown … and they will stay that way “forever” (i.e. until the  node is able to re-establish communication with the master). For example, when  datastore-statefulset-1 enters an Unknown state, the master will not spin up a replacement as  it would a deployment. Remember that the pod and node cannot communicate with the  master, and statefulsets have a guarantee that there  will be at most one pod per index  .  The Kubernetes master cannot verify the existence of datastore-statefulset-1, therefore it  does not have enough information  to be certain that  spinning up a new pod would not violate  the “at most one” guarantee. This is not a bug, it  is a feature that the designers of Kubernetes  built to protect the integrity of state and associated stateful resources like hard disks. 
+    After a node becomes Unknown or NotReady and pods are ready to be evicted, the  statefulset pods too will become Unknown … and they will stay that way “forever” (i.e. until the  node is able to re-establish communication with the master). For example, when  datastore-statefulset-1 enters an Unknown state, the master will not spin up a replacement as  it would a deployment. Remember that the pod and node cannot communicate with the  master, and statefulsets have a guarantee that there  will be at most one pod per index  .  The Kubernetes master cannot verify the existence of datastore-statefulset-1, therefore it  does not have enough information  to be certain that  spinning up a new pod would not violate  the “at most one” guarantee. This is not a bug, it  is a feature that the designers of Kubernetes  built to protect the integrity of state and associated stateful resources like hard disks. 
 
      If you are certain that your stateful resources will not be affected by a statefulset pod being  replaced like a deployment pod, there is a modification that you can make to have it act as  such. Simply set the  terminationGracePeriod  of the  statefulset pod to 0. With this change,  the Kubernetes master is now ensured that the statefulset pod will be forcefully killed when  connection is re-established, and therefore it need not await any kind of status check  regarding the pod. Now if the statefulset pod is rescheduled while the node is partitioned and  the previous pod is in Unknown state, the master would not be violating “at most one”  guarantee.But remember that those partitioned pods may still be running! From the official  documentation regarding nodes: 
 
