@@ -136,13 +136,15 @@
 
 1. How do you list pods that do not have a particular label,for  example env included? 
 
- kubectl get po -l "|env" 
+    kubectl get po -l "|env" 
  
 1. How do you list all the pods categerized by providing 2 different  values using labels? 
 
- kubectl get po -l env in (prod,devel) 
+   ```
+   kubectl get po -l env in (prod,devel) 
+   ```
 
 1. How do you schedule a pod on  specific nodes? 
 
- Nodes also could be labeled like Pods. So, adding a label to the  concerned nodes and specifying it in the 
- "nodeSelector" clause while creating the pod will do. 
+   Nodes also could be labeled like Pods. So, adding a label to the  concerned nodes and specifying it in the 
+   "nodeSelector" clause while creating the pod will do. 
