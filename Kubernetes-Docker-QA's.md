@@ -162,14 +162,11 @@
 
    It is used to split complex systems with numerous components into  smaller distinct groups. They can also be used to separate resources in a multi-tenant environment, splitting up  resources into production,development, and QA  environments, or in any other way needed. 
 
-1. What are those different mechanisms that Kubernetes adopt to do  liveness probe against a container? 
+1. What are those different mechanisms that Kubernetes adopt to do liveness probe against a container? 
 
- a) HTTP GET : Performs an HTTP GET request on the container's IP  address, a port and path. If it receives a response 
- and the response code does not represent an error, the probe is  considered successful. 
- b) TCP socket probe: If the TCP connection to the specied port of the  container is established successfully, the probe 
- is successful. 
- c) EXEC Probe: Executes an arbitrary command inside the container and  checks the command's exit status code. If it is 
- 0, the probe is successful, else it's considered as a failure. 
+    a) HTTP GET : Performs an HTTP GET request on the container's IP  address, a port and path. If it receives a response and the response code does not represent an error, the probe is  considered successful. 
+    b) TCP socket probe: If the TCP connection to the specied port of the  container is established successfully, the probe is successful. 
+    c) EXEC Probe: Executes an arbitrary command inside the container and  checks the command's exit status code. If it is  0, the probe is successful, else it's considered as a failure. 
 
 1. What are the additional properties that can be used for liveness  probe? 
 
