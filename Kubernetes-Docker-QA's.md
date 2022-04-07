@@ -315,7 +315,7 @@
 
    A readiness probe ensures that clients only talk to those healthy  pods and never notice of any issues with the system. 
 
- Imagine that a group of pod's (for example, pods running application  servers), depends on a service provided by another pod (a backend  database, for example). If at any point one of the foreground pods  experiences any connectivity issue with the database, it may be wise  for its readiness probe to signal to Kubernetes that the pod is not  ready to serve any requests at that time. If the other pod's are not  experiencing the same issues, they will continue to serve. 
+   Imagine that a group of pod's (for example, pods running application  servers), depends on a service provided by another pod (a backend  database, for example). If at any point one of the foreground pods  experiences any connectivity issue with the database, it may be wise  for its readiness probe to signal to Kubernetes that the pod is not  ready to serve any requests at that time. If the other pod's are not  experiencing the same issues, they will continue to serve. 
 
 1. Are readiness probes recommended to configure always? 
 
