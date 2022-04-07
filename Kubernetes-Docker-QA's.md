@@ -128,3 +128,21 @@
    yes, they're modifiable with "--overwrite" option as in the below  example. 
 
    kubectl label po kubia-manual-v2 env=debug --overwrite 
+
+1. What is canary release? 
+
+     A canary release is when you deploy a new version of an application  next to a stable version, and      only let a small fraction of users hit the new version to see how it behaves befor  rolling out to      all users. This prevents a bad 
+ release from being exposed to too many users. 
+
+1. How do you list pods that do not have a particular label,for  example env included? 
+
+ kubectl get po -l "|env" 
+ 
+1. How do you list all the pods categerized by providing 2 different  values using labels? 
+
+ kubectl get po -l env in (prod,devel) 
+
+1. How do you schedule a pod on  specific nodes? 
+
+ Nodes also could be labeled like Pods. So, adding a label to the  concerned nodes and specifying it in the 
+ "nodeSelector" clause while creating the pod will do. 
