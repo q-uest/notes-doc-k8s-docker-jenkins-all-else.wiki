@@ -122,7 +122,7 @@
   1) Starting the application containers only after confirming the  required database & application services are started  up. 
   2) Clone the static web application files from a SCM like Github to a  shared volumes before starting up the web server  container to serve the same. 
 
-=====  
+
 
 1. Are existing labels assigned to a Pod are modifiable? 
    yes, they're modifiable with "--overwrite" option as in the below  example. 
