@@ -469,7 +469,7 @@
     Kubernetes will kill the pod, and restart it if the restart policy is  set to Always or OnFailure. It restarts it every time when the  condition recurs. After a few more such re-starts, Kubernetes will be  restarting it with increased delays between restarts. 
 
 
- ++stateful set++stateful pod++stateful pod not moving to another  node++ failover++stateful pod failover++ Node failure++ 
+      ++stateful set++stateful pod++stateful pod not moving to another  node++ failover++stateful pod failover++ Node failure++ 
 
 1. Why is a Stateful set pod not shifting/failing-over to  another node, when the current node where it is fails? 
 
@@ -481,14 +481,14 @@
  	This PVC goes onto another node only when you cordon the node, drain  the node and delete the 	node from the cluster.  Now  the master knows  this node doesn't exist in the cluster. Hence 	master moves PVC to  another node and pod comes up on that node. 
 
 
- ++deleted node++deleted node back++getting deleted node back++ 
+               ++deleted node++deleted node back++getting deleted node back++ 
 
 1. Is it possible to get the deleted node back?
 
    The command  - “kubectl uncordon <node_name>” shows even the deleted  node before. 
 
 
- ##important##must-know##statefulset failover++ 
+            ##important##must-know##statefulset failover++ 
  
 1. Why are StatefulSet Pods not failing over to another node and waiting  indefinitely? 
 
