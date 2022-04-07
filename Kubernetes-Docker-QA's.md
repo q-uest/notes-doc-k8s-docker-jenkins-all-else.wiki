@@ -246,13 +246,13 @@
 
 1. How a service redirects the incoming connections to the  corresponding pods? 
 
-   Although the pod selector is configured in the service spec, it's not  used directly when redirecting incoming connections. Instead, the  selector is used to build a list of IPs and ports, which is then  stored in the endpoints resource. When a client connects to the  service, the service proxy selects one of those IP and port pairs and  redirects to the corresponding server. 
+    Although the pod selector is configured in the service spec, it's not  used directly when redirecting incoming connections. Instead, the  selector is used to build a list of IPs and ports, which is then  stored in the endpoints resource. When a client connects to the  service, the service proxy selects one of those IP and port pairs and  redirects to the corresponding server. 
 
 1. Is it possible to create a service without pod selector? 
    
-   Yes, in that case, you will need to create the Endpoints resource and  include the list of endpoints the service would  need to support. 
+    Yes, in that case, you will need to create the Endpoints resource and  include the list of endpoints the service would  need to support. 
 
-   A service without pod selector:  
+     A service without pod selector:  
   
    ```
 
@@ -278,7 +278,7 @@
          - ip: 22.22.22.22  
          ports:  
            - port: 80 
- ```
+     ```
   
 1. What are the ways to expose your services, for example your web  application, to the external world? 
 
