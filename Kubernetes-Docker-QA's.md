@@ -182,21 +182,25 @@
 
 1. What happens to the existing Pods when you change the label  selector such that those Pods fall out of the scope of a replication  controller? 
 
- The replication controller stops caring about those pods. It will  continue to create and manage the pods as per the changed label. 
+   The replication controller stops caring about those pods. It will  continue to create and manage the pods as per the changed label. 
 
 1. What are the use cases for Daemon set? 
 
    Log collector and resource monitor on every node. 
  
 1. What do you do if you want to run a batch job for every 30  minutes? 
-    Create a cronjob (kind) providing schedule in the spec like how a  typical cronjobs are setup in Linux and all. 
+
+   Create a cronjob (kind) providing schedule in the spec like how a  typical cronjobs are setup in Linux and all. 
 
  
 1. Is it possible to make a service to support multiple port numbers? 
+
    Yes, it is. The required ports that a Pod listens on could be  configured to support in a service. 
  
 1. What is the advantage of defining names for ports in a service? 
+
    It enables you to change the port number in a Pod without having to  change the service spec. 
+
    Example: 
 
 ```
@@ -215,6 +219,7 @@
 ```
 
 1. How do you use your service with FQDN to access your application,  instead of using Service's Cluster-IP? 
+
    Use the following format: 
    <SERVICE_NAME>.<domain suffix> 
     Look for domain suffixes inside a container in /etc/resolv.conf. 
@@ -234,7 +239,7 @@
  example, while a service was configured to support a replicaset with  2 replicas having selector label as "myname: 
  kubia", another replicaset with 2 replicas with the same label is  configured. 
  
-  The service goes by the selector label and will start supporting the  new replicasets too. It will include the end 
+ The service goes by the selector label and will start supporting the  new replicasets too. It will include the end 
  points of both the replicasets and eventually will have 4 end points.  Hence, we should exercise caution while providing selector labels to  the objects. 
 
  
@@ -244,4 +249,4 @@
 
 1. How a service redirects the incoming connections to the  corresponding pods? 
 
- Although the pod selector is configured in the service spec, it's not  used directly when redirecting incoming connections. Instead, the  selector is used to build a list of IPs and ports, which is then  stored in the endpoints resource. When a client connects to the  service, the service proxy selects one of those IP and port pairs and  redirects to the corresponding server. 
+   Although the pod selector is configured in the service spec, it's not  used directly when redirecting incoming connections. Instead, the  selector is used to build a list of IPs and ports, which is then  stored in the endpoints resource. When a client connects to the  service, the service proxy selects one of those IP and port pairs and  redirects to the corresponding server. 
