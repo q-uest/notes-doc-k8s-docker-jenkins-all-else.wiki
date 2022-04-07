@@ -170,7 +170,7 @@
 
 1. What are the additional properties that can be used for liveness  probe? 
 
- The main ones are DELAY, TIMEOUT,PERIOD, FAILURE &  initialDelaySeconds. 
+   The main ones are DELAY, TIMEOUT,PERIOD, FAILURE &  initialDelaySeconds. 
  For example,  Setting the DELAY=0 dictates the probing begins immediately after the  container is started.  The TIMEOUT=1 dictates the container must returns the response in 1  second, otherwise the probe is considered as a 
  failure. The PERIOD=10 dictates the probe should occur for every 10  seconds. The FAILURE=3 dictates, the container 
  gets restarted after 3 consecutive failures. And, the  INITIALDELAYSECONDS to set intial delay, to avoid the starting 
