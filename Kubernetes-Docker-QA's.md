@@ -235,9 +235,7 @@
 
    It is because the service's cluster IP is virtual IP, and only has  meaning when it is combined with the service port. 
 
-1. What happens when a new Pod/ReplicaSet is created with the same  selector that an existing service is supporting? For 
- example, while a service was configured to support a replicaset with  2 replicas having selector label as "myname: 
- kubia", another replicaset with 2 replicas with the same label is  configured. 
+1. What happens when a new Pod/ReplicaSet is created with the same  selector that an existing service is supporting? For example, while a service was configured to support a replicaset with  2 replicas having selector label as "myname:  kubia", another replicaset with 2 replicas with the same label is  configured. 
  
   The service goes by the selector label and will start supporting the  new replicasets too. It will include the end points of both the replicasets and eventually will have 4 end points.  Hence, we should exercise caution while providing selector labels to  the objects. 
 
