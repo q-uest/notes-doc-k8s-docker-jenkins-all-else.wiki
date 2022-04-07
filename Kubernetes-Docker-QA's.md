@@ -160,9 +160,7 @@
 
 1. What is the need for namespaces? 
 
- It is used to split complex systems with numerous components into  smaller distinct groups. They can also be used to 
- separate resources in a multi-tenant environment, splitting up  resources into production,development, and QA 
- environments, or in any other way needed. 
+   It is used to split complex systems with numerous components into  smaller distinct groups. They can also be used to separate resources in a multi-tenant environment, splitting up  resources into production,development, and QA  environments, or in any other way needed. 
 
 1. What are those different mechanisms that Kubernetes adopt to do  liveness probe against a container? 
 
