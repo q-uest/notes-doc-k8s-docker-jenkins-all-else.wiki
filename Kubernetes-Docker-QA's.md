@@ -113,8 +113,9 @@
      ```
 
 1. What is init containers in Kubernetes? 
-    https://kubernetes.io/docs/concepts/workloads/pods/init-containers/ 
-    The containers that are started up to complete certain prerequisite  conditions before starting up those regular/app containers in a POD. 
+
+   https://kubernetes.io/docs/concepts/workloads/pods/init-containers/ 
+   The containers that are started up to complete certain prerequisite  conditions before starting up those regular/app containers in a POD. 
  
     The one or more init containers will run sequentially. Each init  container must succeed before the next can run. When all of the init containers have run to completion, kubelet  initializes the application containers for the pod and runs them as usual. 
     The usage examples of init containers:  
