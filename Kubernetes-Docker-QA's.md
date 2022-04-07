@@ -203,7 +203,7 @@
 
    Example: 
 
-```
+   ```
    apiVersion: v1  
    kind: Service  
    metadata:  
@@ -216,7 +216,7 @@
        - name: https  
          port: 443  
          targetPort: https 
-```
+      ```
 
 1. How do you use your service with FQDN to access your application,  instead of using Service's Cluster-IP? 
 
@@ -239,7 +239,7 @@
  example, while a service was configured to support a replicaset with  2 replicas having selector label as "myname: 
  kubia", another replicaset with 2 replicas with the same label is  configured. 
  
- The service goes by the selector label and will start supporting the  new replicasets too. It will include the end 
+  The service goes by the selector label and will start supporting the  new replicasets too. It will include the end 
  points of both the replicasets and eventually will have 4 end points.  Hence, we should exercise caution while providing selector labels to  the objects. 
 
  
