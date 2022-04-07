@@ -398,11 +398,12 @@
    The container referencing the non-existing configMap will fail to  start, but the other containers, if any, will start normally. If you  then create the missing configMap, the failed container is started  without requiring you to recreate the pod. 
 
 1. What happens if the given key in the configMap is invalid (for  example, "CONFIG_FOO-BAR", having "-" as part of the key name is not  accepted as a valid)? 
-   It skips the key but records an event informing it skipped it. 
+
+    It skips the key but records an event informing it skipped it. 
 
 1. How do you ensure that Kubernetes pull only the latest updated image  for pod's? 
 
-  1) Set "imagePullPolicy" property to "Always".  2) Change the tag everytime the image is updated.  3) Tag the image "latest". 
+   1) Set "imagePullPolicy" property to "Always".  2) Change the tag everytime the image is updated.  3) Tag the image "latest". 
 
 
 1. What strategies are available to follow for Deployments? 
