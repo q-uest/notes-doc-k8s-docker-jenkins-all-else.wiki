@@ -603,3 +603,7 @@
    NAME        STATUS   ROLES    AGE     VERSION
    k8s-node2   Ready    <none>   7d16h   v1.23.5
    ```
+
+1. When will you have to drain & evict pods on a node?
+
+   Before shutting down a node for maintenance or for purposes such as upgrade, it is necessary to evict the Pods running on the node safely. The ‘kubectl drain’ command comes handy during this situation.
