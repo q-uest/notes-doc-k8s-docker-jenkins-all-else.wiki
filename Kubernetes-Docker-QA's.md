@@ -522,7 +522,7 @@ drwxr-x--- 7 root root 4096 Apr  8 03:14 volumes
 
 1. How do you see the contents of emptyDir volume of a Pod on the node?
 
--- Get PodID
+    -- Get PodID
 
 kubectl get pods -n <namespace> <pod-name> -o jsonpath='{.metadata.uid}'
 
