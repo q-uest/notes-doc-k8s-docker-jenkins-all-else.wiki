@@ -577,7 +577,7 @@
 
 1. What is the difference between executing "cordon"  & "drain" on a node?
 
-   "cordon":- will not allow any new pods on the node
+   "cordon":- Prevents new pods getting scheduled on to the node.
 
    "drain":  Evicts those running Pods (except the standalone pods & one created by Daemon sets) & creates them on other available nodes. 
 
