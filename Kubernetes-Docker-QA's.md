@@ -551,18 +551,20 @@
 
    -- When you try to drain a node, you will get a warning like the below,
 
-  ```
-  kubectl drain k8s-node2
+   ```
+    kubectl drain k8s-node2
  
-  node/k8s-node2 already cordoned
-  error: unable to drain node "k8s-node2", aborting command...
+    node/k8s-node2 already cordoned
+    error: unable to drain node "k8s-node2", aborting command...
 
-  There are pending nodes to be drained:
-   k8s-node2
-  cannot delete Pods with local storage (use --delete-emptydir-data to override): jenkins/jenkins-0, 
+    There are pending nodes to be drained:
+     k8s-node2
+    cannot delete Pods with local storage (use --delete-emptydir-data to override): jenkins/jenkins-0, 
 
-  jenkins/sonarqube-postgresql-0, jenkins/sonarqube-sonarqube-b5fc958c-bpd4k
-  cannot delete DaemonSet-managed Pods (use --ignore-daemonsets to ignore): kube-system/kube-flannel-ds-2mtlk, kube-system/kube-proxy-w2m72  ```
+    jenkins/sonarqube-postgresql-0, jenkins/sonarqube-sonarqube-b5fc958c-bpd4k
+    cannot delete DaemonSet-managed Pods (use --ignore-daemonsets to ignore): kube-system/kube-flannel-ds-2mtlk, kube-system/kube-proxy-w2m72  
+
+    ```
 
      -- if you still want to proceed besides the above warning:
 
