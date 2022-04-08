@@ -333,7 +333,7 @@
 
 1. What volume types are available in kubernetes? 
 
-   emptryDir - A simple empty directory used for storing transient data. Created on the node where a pod is created on and gets deleted when the pod is deleted. All containers in the Pod can read and write the same files in the emptyDir volume, though that volume can be mounted at the same or different paths in each container. 
+   emptyDir - A simple empty directory used for storing transient data. Created on the node where a pod is created on and gets deleted when the pod is deleted. All containers in the Pod can read and write the same files in the emptyDir volume, though that volume can be mounted at the same or different paths in each container. 
 
    hostPath - used for mounting directories from the worker node's  filesystem into the pod. 
 
