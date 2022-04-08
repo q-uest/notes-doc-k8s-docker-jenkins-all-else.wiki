@@ -505,3 +505,67 @@
 
     In some cases when the node is unreachable, the apiserver is  unable to communicate with the kubelet on the node. The  decision to delete the pods cannot be communicated to the  kubelet until communication with the apiserver is  re-established. In the meantime, the pods that are scheduled  for deletion may continue to run on the partitioned node. 
 
+
+1. Where Kubernetes keeps track of everything relating to Pods?
+
+    It has everything related to a Pod at the below directories/files on the respective host where a Pod is running on,
+
+    main path:
+    /var/lib/kubelet/pods/<pod_id>
+
+
+drwxr-x--- 5 root root 4096 Apr  8 06:04 containers
+-rw-r--r-- 1 root root  250 Apr  8 06:04 etc-hosts
+drwxr-x--- 3 root root 4096 Apr  8 03:14 plugins
+drwxr-x--- 3 root root 4096 Apr  8 06:04 volume-subpaths
+drwxr-x--- 7 root root 4096 Apr  8 03:14 volumes
+
+1. How do you see the contents of emptyDir volume of a Pod on the node?
+
+-- Get PodID
+
+kubectl get pods -n <namespace> <pod-name> -o jsonpath='{.metadata.uid}'
+
+e.g:
+
+kubectl get pod jenkins-0 -o jsonpath='{.metadata.uid}'
+
+
+-- The path where ALL of a Pod's volumes (Well, except "hostPath" volumes) are mounted on to the host:
+
+Path: /var/lib/kubelet/pods/<pod_id>/volumes
+
+kubernetes.io~configmap
+kubernetes.io~empty-dir
+kubernetes.io~nfs
+kubernetes.io~projected
+kubernetes.io~secret
+
+
+
+
+1. What will happen to those running pods when you drain node?
+
+-- When you try to drain a node, you will get a warning like the below,
+
+>> kubectl drain k8s-node2
+
+node/k8s-node2 already cordoned
+error: unable to drain node "k8s-node2", aborting command...
+
+There are pending nodes to be drained:
+ k8s-node2
+cannot delete Pods with local storage (use --delete-emptydir-data to override): jenkins/jenkins-0, 
+
+jenkins/sonarqube-postgresql-0, jenkins/sonarqube-sonarqube-b5fc958c-bpd4k
+cannot delete DaemonSet-managed Pods (use --ignore-daemonsets to ignore): kube-system/kube-flannel-ds-2mtlk, kube-system/kube-proxy-w2m72
+
+
+
+-- if you still want to proceed besides the above warning:
+
+kubectl drain k8s-node2  --delete-emptydir-data --ignore-daemonsets
+
+The pods are switched over to a different node now.
+
+
