@@ -578,9 +578,10 @@
 
 1. What is the difference between executing "cordon"  & "drain" on a node?
 
-   "cordon":- Prevents new pods getting scheduled on to the node.
+   "cordon": Prevents new pods getting scheduled on to the node.
 
-   "drain":  Evicts those running Pods (except the standalone pods & one created by Daemon sets) & creates them on other available nodes. 
+   "drain": Evicts ALL those running Pods  & creates them back (except the standalone pods & one created by Daemon sets) on other available 
+            nodes. 
 
 1. How do you put a node back into service which was cordoned and drained before?
 
