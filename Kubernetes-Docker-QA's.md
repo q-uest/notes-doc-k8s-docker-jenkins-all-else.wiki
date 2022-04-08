@@ -573,3 +573,8 @@
       The node is drained and pods are switched over to a different node now.
 
 
+1. What is the difference between executing "cordon"  & "drain" on a node?
+
+   "cordon":- will not allow any new pods on the node
+   "drain":  Evicts those running Pods (except the standalone pods & one created by Daemon sets) & creates them on other available nodes. 
+
