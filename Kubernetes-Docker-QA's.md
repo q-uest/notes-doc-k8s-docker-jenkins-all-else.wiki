@@ -586,13 +586,15 @@
    The current status of a node, post cordoning and draining:
 
    ```
+    NAME         STATUS                     ROLES                  AGE     VERSION
     k8s-node2    Ready,SchedulingDisabled   <none>                 7d15h   v1.23.5
    ```
 
    ```
    kubectl uncordon node k8s-node2
    ```
-
+   
+   The current status of the node:
    ```
    kubectl get node k8s-node2
 
