@@ -528,49 +528,50 @@
 1. How do you see the contents of emptyDir volume of a Pod on the node?
 
     -- Get PodID
+    ```
+    kubectl get pods -n <namespace> <pod-name> -o jsonpath='{.metadata.uid}'
+    ```
+    e.g:
 
-kubectl get pods -n <namespace> <pod-name> -o jsonpath='{.metadata.uid}'
-
-e.g:
-
-kubectl get pod jenkins-0 -o jsonpath='{.metadata.uid}'
-
-
--- The path where ALL of a Pod's volumes (Well, except "hostPath" volumes) are mounted on to the host:
-
-Path: /var/lib/kubelet/pods/<pod_id>/volumes
-
-kubernetes.io~configmap
-kubernetes.io~empty-dir
-kubernetes.io~nfs
-kubernetes.io~projected
-kubernetes.io~secret
+    kubectl get pod jenkins-0 -o jsonpath='{.metadata.uid}'
 
 
+    -- The path where ALL of a Pod's volumes (Well, except "hostPath" volume type) are mounted on to the host:
+
+       Path: /var/lib/kubelet/pods/<pod_id>/volumes
+
+           kubernetes.io~configmap
+           kubernetes.io~empty-dir
+           kubernetes.io~nfs
+           kubernetes.io~projected
+           kubernetes.io~secret
 
 
 1. What will happen to those running pods when you drain node?
 
--- When you try to drain a node, you will get a warning like the below,
+   -- When you try to drain a node, you will get a warning like the below,
 
->> kubectl drain k8s-node2
+  ```
+  kubectl drain k8s-node2
+ 
+  node/k8s-node2 already cordoned
+  error: unable to drain node "k8s-node2", aborting command...
 
-node/k8s-node2 already cordoned
-error: unable to drain node "k8s-node2", aborting command...
+  There are pending nodes to be drained:
+   k8s-node2
+  cannot delete Pods with local storage (use --delete-emptydir-data to override): jenkins/jenkins-0, 
 
-There are pending nodes to be drained:
- k8s-node2
-cannot delete Pods with local storage (use --delete-emptydir-data to override): jenkins/jenkins-0, 
+  jenkins/sonarqube-postgresql-0, jenkins/sonarqube-sonarqube-b5fc958c-bpd4k
+  cannot delete DaemonSet-managed Pods (use --ignore-daemonsets to ignore): kube-system/kube-flannel-ds-2mtlk, kube-system/kube-proxy-w2m72
 
-jenkins/sonarqube-postgresql-0, jenkins/sonarqube-sonarqube-b5fc958c-bpd4k
-cannot delete DaemonSet-managed Pods (use --ignore-daemonsets to ignore): kube-system/kube-flannel-ds-2mtlk, kube-system/kube-proxy-w2m72
+```
 
+   -- if you still want to proceed besides the above warning:
 
+      ```
+      kubectl drain k8s-node2  --delete-emptydir-data --ignore-daemonsets
+      ```
 
--- if you still want to proceed besides the above warning:
-
-kubectl drain k8s-node2  --delete-emptydir-data --ignore-daemonsets
-
-The pods are switched over to a different node now.
+      The node is drained and pods are switched over to a different node now.
 
 
