@@ -547,7 +547,7 @@
            kubernetes.io~secret
 
 
-1. What will happen to those running pods when you drain node?
+1. What will happen to those running pods when you drain node after cordoning it?
 
    -- When you try to drain a node, you will get a warning like the below,
 
