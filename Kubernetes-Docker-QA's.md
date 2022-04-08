@@ -92,9 +92,10 @@
    ```
    
    #secret#
-1. Can you update/change a key's value of a secret object which is already mounted onto a Pod?
+1. A key's value of a secret object has just been updated/changed. Can you get this updated value from a Pod which is already using the secret 
+   object?
 
-   No, it is not possible. The Pod needs to be recreated after updating the secret.
+   No, it is not possible. The Pod needs to be recreated after updating the secret object.
 
    #pod behaviour#restart pod#
 
