@@ -515,10 +515,15 @@
 
 
 drwxr-x--- 5 root root 4096 Apr  8 06:04 containers
+
 -rw-r--r-- 1 root root  250 Apr  8 06:04 etc-hosts
+
 drwxr-x--- 3 root root 4096 Apr  8 03:14 plugins
+
 drwxr-x--- 3 root root 4096 Apr  8 06:04 volume-subpaths
+
 drwxr-x--- 7 root root 4096 Apr  8 03:14 volumes
+
 
 1. How do you see the contents of emptyDir volume of a Pod on the node?
 
