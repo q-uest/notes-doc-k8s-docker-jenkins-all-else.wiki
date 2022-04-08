@@ -581,3 +581,21 @@
 
    "drain":  Evicts those running Pods (except the standalone pods & one created by Daemon sets) & creates them on other available nodes. 
 
+1. How do you put a node back into service which was cordoned and drained before?
+
+   The current status of a node, post cordoning and draining:
+
+   ```
+    k8s-node2    Ready,SchedulingDisabled   <none>                 7d15h   v1.23.5
+   ```
+
+   ```
+   kubectl uncordon node k8s-node2
+   ```
+
+   ```
+   kubectl get node k8s-node2
+
+   NAME        STATUS   ROLES    AGE     VERSION
+   k8s-node2   Ready    <none>   7d16h   v1.23.5
+   ```
