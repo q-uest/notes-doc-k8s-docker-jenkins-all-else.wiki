@@ -564,7 +564,7 @@
   jenkins/sonarqube-postgresql-0, jenkins/sonarqube-sonarqube-b5fc958c-bpd4k
   cannot delete DaemonSet-managed Pods (use --ignore-daemonsets to ignore): kube-system/kube-flannel-ds-2mtlk, kube-system/kube-proxy-w2m72
 
-   ```
+  ```
 
      -- if you still want to proceed besides the above warning:
 
