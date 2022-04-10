@@ -101,6 +101,16 @@
 
    ```
 
+1. Would it be possible to use any image other than the ones generated with in the same Dockerfile (multi-stage builds)? 
+
+   ```
+   COPY --from=nginx:latest /etc/nginx/nginx.conf /nginx.conf
+   ```
+   
+   COPY --from instruction oould be used to copy from a separate image, either using the local image name, a tag available locally or on a Docker registry, or a tag ID. The Docker client pulls the image if necessary and copies the artifact from there.
+
+
+
 1. What were the steps you had to do before the days of multi-stage builds feature provided by Docker?
 
    Write a shell script to perform the below steps.
@@ -168,11 +178,3 @@
        COPY app ./
        CMD ["./app"]  
        ```
-1. While using multi-stage builds, how do you use an external image as a stage and copy from it, instead of the image created with in the same Dockerfile?
-
-   ```
-   COPY --from=nginx:latest /etc/nginx/nginx.conf /nginx.conf
-   ```
-   
-   COPY --from instruction oould be used to copy from a separate image, either using the local image name, a tag available locally or on a Docker registry, or a tag ID. The Docker client pulls the image if necessary and copies the artifact from there.
-
