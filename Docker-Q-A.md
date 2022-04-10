@@ -50,3 +50,76 @@
 
    https://github.com/krallin/tini/issues/8
 
+1. What is multi-stage builds in Docker?
+
+    With multi-stage builds, you use multiple FROM statements in your Dockerfile. Each FROM instruction can use a different base, and each of them begins a new stage of the build. You can selectively copy artifacts from one stage to another, leaving behind everything you don’t want in the final image. 
+
+
+1. What were the steps you had to do before the days of multi-stage builds feature provided by Docker?
+
+   1) Write a Dockerfile with instructions to perform the below steps:
+
+      i) Copy in the application code into the container which has the base image of the concerned application package tool (for e.g.maven or gradle).
+
+      ii) Compile/Build image out of the application code.
+
+   2) Start an Intermediate container with the image built in step 1 & Copy only the necessary application image (should aim to keep it small/slim) to the host and remove the container. 
+
+   3) Write a Shell script to,
+
+      i) Build an image from another Dockerfile which contains instructions to copy in the application image generated and available on the host into the container of the required base image to run the application.
+
+      ii) Remove the application image on the host.
+
+      **Example:**
+
+      **build.sh**
+
+      ```
+
+      #!/bin/sh
+      #Building Application image (with the tag - build) per step 1 above (use Dockerfile.build)
+      ###############
+
+      docker build --build-arg https_proxy=$https_proxy --build-arg http_proxy=$http_proxy \  
+      -t alexellis2/href-counter:build . -f Dockerfile.build
+
+      # Create intermediate container and get only application image per step2 above
+      ###################
+
+      docker container create --name extract alexellis2/href-counter:build  
+      docker container cp extract:/go/src/github.com/alexellis/href-counter/app ./app  
+      docker container rm -f extract
+
+      # Build application image with the tag latest, per step 3 above (using Dockerfile)
+      #####################
+
+      docker build --no-cache -t alexellis2/href-counter:latest .
+      rm ./app
+
+      ```
+
+       **Dockerfile.build**
+
+       ```
+       # syntax=docker/dockerfile:1
+       FROM golang:1.16
+       WORKDIR /go/src/github.com/alexellis/href-counter/
+       COPY app.go ./
+       RUN go get -d -v golang.org/x/net/html \
+         && CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o app .
+
+       ```
+       **Dockerfile**
+
+       ```
+       # syntax=docker/dockerfile:1
+       FROM alpine:latest  
+       RUN apk --no-cache add ca-certificates
+       WORKDIR /root/
+       COPY app ./
+       CMD ["./app"]  
+       ```
+
+       **build.sh**
+   
