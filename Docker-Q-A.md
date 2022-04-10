@@ -57,17 +57,19 @@
 
 1. What were the steps you had to do before the days of multi-stage builds feature provided by Docker?
 
-   1) Write a Dockerfile with instructions to perform the below steps:
+   Write a shell script to perform the below steps.
 
-      i) Copy in the application code into the container which has the base image of the concerned application package tool (for e.g.maven or gradle).
+   1) Buile image via a Dockerfile with the required instructions to perform the below (refer, "Dockerfile.build" below) :
 
-      ii) Compile/Build image out of the application code.
+      a) Copy in the application code into the container which has the base image of the concerned application package tool (for e.g.maven or gradle).
+
+      b) Compile/Build image out of the application code.
 
    2) Start an Intermediate container with the image built in step 1 & Copy only the necessary application image (should aim to keep it small/slim) to the host and remove the container. 
 
-   3) Write a Shell script to,
+   3) Build the application image
 
-      i) Build an image from another Dockerfile which contains instructions to copy in the application image generated and available on the host into the container of the required base image to run the application.
+      i) Build an image from another Dockerfile (refer: Dockerfile below) which contains instructions to copy in the application image generated and available on the host into the container of the required base image to run the application.
 
       ii) Remove the application image on the host.
 
@@ -121,5 +123,4 @@
        CMD ["./app"]  
        ```
 
-       **build.sh**
    
