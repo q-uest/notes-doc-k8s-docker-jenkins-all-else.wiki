@@ -54,6 +54,52 @@
 
     With multi-stage builds, you use multiple FROM statements in your Dockerfile. Each FROM instruction can use a different base, and each of them begins a new stage of the build. You can selectively copy artifacts from one stage to another, leaving behind everything you don’t want in the final image. 
 
+     Example:
+     
+     Dockerfile (multi-stage build)
+     ```
+     # syntax=docker/dockerfile:1
+     FROM golang:1.16
+     WORKDIR /go/src/github.com/alexellis/href-counter/
+     RUN go get -d -v golang.org/x/net/html  
+     COPY app.go ./
+     RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o app .
+
+     FROM alpine:latest  
+     RUN apk --no-cache add ca-certificates
+     WORKDIR /root/
+     COPY --from=0 /go/src/github.com/alexellis/href-counter/app ./
+     CMD ["./app"]  
+     
+     ```
+
+     **Note:**
+         By default, the stages are not named, and you refer to them by their integer number, starting with 0 for the first FROM instruction in the above. However, you can name your stages, by adding an AS <NAME> to the FROM instruction
+
+     Build image with the above Dockerfile
+
+     ```
+     docker build -t alexellis2/href-counter:latest .
+
+     ```
+
+1. How do you name the stages in multi stage builds?
+
+   ```
+   # syntax=docker/dockerfile:1
+   FROM golang:1.16 AS builder
+   WORKDIR /go/src/github.com/alexellis/href-counter/
+   RUN go get -d -v golang.org/x/net/html  
+   COPY app.go    ./
+   RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o app .
+
+   FROM alpine:latest  
+   RUN apk --no-cache add ca-certificates
+   WORKDIR /root/
+   COPY --from=builder /go/src/github.com/alexellis/href-counter/app ./
+   CMD ["./app"]  
+
+   ```
 
 1. What were the steps you had to do before the days of multi-stage builds feature provided by Docker?
 
@@ -122,5 +168,11 @@
        COPY app ./
        CMD ["./app"]  
        ```
+1. While using multi-stage builds, how do you use an external image as a stage and copy from it, instead of the image created with in the same Dockerfile?
 
+   ```
+   COPY --from=nginx:latest /etc/nginx/nginx.conf /nginx.conf
+   ```
    
+   COPY --from instruction oould be used to copy from a separate image, either using the local image name, a tag available locally or on a Docker registry, or a tag ID. The Docker client pulls the image if necessary and copies the artifact from there.
+
