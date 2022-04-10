@@ -69,9 +69,9 @@
 
    3) Build the application image
 
-      i) Build an image from another Dockerfile (refer: Dockerfile below) which contains instructions to copy in the application image generated and available on the host into the container of the required base image to run the application.
+      a) Build an image from another Dockerfile (refer: Dockerfile below) which contains instructions to copy in the application image generated and available on the host into the container of the required base image to run the application.
 
-      ii) Remove the application image on the host.
+      b) Remove the application image on the host.
 
       **Example:**
 
