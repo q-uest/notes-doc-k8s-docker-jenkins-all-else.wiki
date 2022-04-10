@@ -20,14 +20,27 @@
    docker create -v /data --name data ubuntu
    ```
 
-   Use the "data" volume from another container:
+   Use the "data" volume from different containers:
   
   ```
-  # docker run -i --rm --volumes-from data ubuntu touch /data/f1
-  # docker run -i --rm --volumes-from data ubuntu ls /data
-  f1
+
+  ## Create a file named, /data/f1 and list it from another container
+  ##########
+
+  >> docker run -i --rm --volumes-from data ubuntu touch /data/f1
+  >> docker run -i --rm --volumes-from data ubuntu ls -l /data
+    total 0
+    -rw-r--r-- 1 root root 0 Apr 10 06:34 f1
+ 
   ```
+
+
    
+    ** NEED TO FIND OUT A USE-CASE FOR THIS.**
+
+
+1. Can you access a volume of another container from a different container?
+
 
 
 
