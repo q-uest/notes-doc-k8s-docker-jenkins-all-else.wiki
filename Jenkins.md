@@ -64,4 +64,20 @@ node {
 
 ```
 
+====
 
+Issues with Nexus Repository Manager.
+
+Error with the pipeline job:
+
+```
+received unexpected HTTP status: 500 Server Error
+```
+
+The nexus.log showed the below error which was due to lack of space where the database files of Nexus have been and fixed the issue by resizing the filesystem.
+
+```
+2022-05-19 16:42:01,317+0000 WARN  [qtp1481478392-95]  admin org.sonatype.nexus.repository.docker.internal.V2Handlers - Error: PUT /v2/appointme-admin-api/blobs/uploads/cc1c594e-eadd-4d91-a113-7d9dcbf0800a
+com.orientechnologies.orient.core.exception.OLowDiskSpaceException: Error occurred while executing a write operation to database 'component' due to limited free space on the disk (2237 MB). The database is now working in read-only mode. Please close the database (or stop OrientDB), make room on your hard drive and then reopen the database. The minimal required space is 4096 MB. Required space is now set to 4096MB (you can change it by setting parameter storage.diskCache.diskFreeSpaceLimit) .^M
+        DB name="component"
+```
