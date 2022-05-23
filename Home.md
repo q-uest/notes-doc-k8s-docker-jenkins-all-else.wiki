@@ -3,6 +3,9 @@ Jenkins
 
 * [Jenkins](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins)
 
+
+* [++running Jenkins as a POD on k8s cluster++ Jenkins multi-branch pipeline job ++ Deployment job with Helm Chart ++ ] (https://hands-on-tech.github.io/2020/03/15/k8s-jenkins-example.html)
+
 Kubernetes 
 
 * [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
