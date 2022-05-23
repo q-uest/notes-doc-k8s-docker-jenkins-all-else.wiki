@@ -7,6 +7,32 @@
 1. A **_release_** is a running instance of a chart, combined with a specific config.
 
 
+*  Install Helm
+
+```
+   wget https://get.helm.sh/helm-v3.8.0-linux-amd64.tar.gz
+   gunzip helm-v3.8.0-linux-amd64.tar.gz
+   tar -xvf helm-v3.8.0-linux-amd64.tar
+   sudo mv ./linux-amd64/helm /usr/local/bin/helm
+```
+
+* Add Jenkins to Helm Charts Repo:
+
+```
+  helm repo add jenkinsci https://charts.jenkins.io
+  helm repo list
+  helm repo update
+```
+
+
+* Get Chart Name by Searching Repo for Jenkins &  Pull/Download scripts:
+
+```
+  helm search repo jenkinsci  
+  helm pull jenkinsci/jenkins
+```
+
+====
 
 * Create Helm Chart for the application:
 
@@ -212,8 +238,4 @@ REVISION        UPDATED                         STATUS          CHART           
 helm upgrade --install firsthelm ./nginx
 
 This command is very helpful to use from your ci/cd pipelines....
-
-
-
-
 
