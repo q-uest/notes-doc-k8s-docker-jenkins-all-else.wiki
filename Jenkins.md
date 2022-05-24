@@ -29,7 +29,7 @@ https://www.jenkins.io/doc/pipeline/steps/credentials-binding/
 Here, the Global credential of kind/type "Secret Text"  is used to provide credentials to the Docker login in the above example. 
 
 
- * An example that uses Nexus as a Docker Repo with "Username with Password":
+ * Credential of type/kind: "Username with Password":
 
 ```
 stage("Docker build & push") {
@@ -51,7 +51,7 @@ Here, it uses the credential of type/kind as "Username with Password" and the re
 
 
 
-* An example with "File" type/kind:
+* Credential of type/kind: "File"
 
 ```
 node {
