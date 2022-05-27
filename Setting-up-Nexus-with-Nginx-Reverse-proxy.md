@@ -74,7 +74,7 @@ Note that 10.128.0.18 is the [private] IP address of the  Nexus host.
 
 To access the web page of Nexus you can now open your browser and enter one of the following URLs:
 
-HTTP: [http://35.202.196.238] (replace with your IP address or DNS name) this will redirect you to [https://35.202.196.238] per the NGINX configuration done.
+HTTP: [http://35.202.196.238] (replace with your IP address or DNS name) this will redirect you to [https://35.202.196.238] per the NGINX configuration done above.
 
 HTTPs: [https://35.202.196.238]
 
@@ -95,3 +95,16 @@ total 8
 -rwxr-xr-x 1 root root 1749 May 21 20:10 CA.crt
 
 ```
+
+
+* Logging into Docker:
+
+Provide the IP address of the Nginx host.
+
+ ```
+docker login -u admin -p password 35.202.196.238
+```
+
+**The command adds /v2/ to the IP address automatically above and uses 8082 port as configured in Nginx.**
+
+
