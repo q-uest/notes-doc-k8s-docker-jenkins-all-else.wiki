@@ -7,7 +7,7 @@
 * [++running Jenkins as a POD on k8s cluster++ Jenkins multi-branch pipeline job ++ Deployment job with Helm Chart ++] https://hands-on-tech.github.io/2020/03/15/k8s-jenkins-example.html
 
 
-* [++Nexus with Nginx Reverse proxy++setting up nexus with Nginx Reverse proxy++Use Docker with Reverses proxy++Nexus & Docker with Nginx proxy++]
+* [++Nexus with Nginx Reverse proxy++setting up nexus with Nginx Reverse proxy++Use Docker with Reverses proxy++Nexus & Docker with Nginx proxy++](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
 
 Kubernetes 
 
