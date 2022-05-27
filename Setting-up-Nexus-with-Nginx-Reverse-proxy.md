@@ -86,10 +86,12 @@ Because we have configured HTTPs and we used a self-signed certificate, the dock
 For the docker engine to trust the self-signed certificate we used for NGINX, we must place a copy of this certificate in a special directory on the client host. Make a copy of the .crt file generated earlier, name it ca.crt and place it under /etc/docker/certs.d/[35.202.196.238](http://192.168.0.17:8080/)(replace the name of the last directory in the past with your IP or DNS name) on your client host; you will need to create this directory.
 
 
-This is how Docker client looks on Jenkins host (@/etc/docker/certs.d/35.202.196.238):
+This is how Docker client looks on Jenkins host (@/etc/docker/certs.d/35.202.196.238) with the certificates:
 
-
+```
 root@jenkins:/etc/docker/certs.d/35.202.196.238# ls -ltr
 total 8
 -rwxr-xr-x 1 root root 1712 May 21 20:10 app.crt
 -rwxr-xr-x 1 root root 1749 May 21 20:10 CA.crt
+
+```
