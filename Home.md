@@ -9,7 +9,7 @@
 
 * [++Nexus with Nginx Reverse proxy++setting up nexus with Nginx Reverse proxy++Use Docker with Reverses proxy++Nexus & Docker with Nginx proxy++](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
 
-* [++docker push through nginx rev proxy fails++413 Request Entity Too Large++nginx error++docker push fails++
+* [++docker image push through nginx rev proxy fails++413 Request Entity Too Large++nginx error++docker push fails++
 ](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/docker-push-through-nginx-reverse-proxy-fails-due-to-entity-size)
 
 Kubernetes 
