@@ -10,7 +10,7 @@ https://medium.com/@bjammal/install-nexus-repository-manager-behind-nginx-revers
 
 * Once you have the certificate and private key, you can create an NGINX configuration file to terminate the SSL session and forward traffic in plain HTTP to Nexus. 
 
-'''
+```
 
 root@nginx-revproxy2:/etc/nginx/sites-enabled# cat nexus
 
@@ -56,4 +56,24 @@ server {
                 return 302 https://$server_name$request_uri;
                 }
 
-'''
+```
+
+There are 2 server blocks in the above.
+
+In this configuration, the first server block makes NGINX listen to HTTP requests on port 80 and redirects it to HTTPs. The second server block declares a server on port 443 to listen to HTTPs traffic, it points to the certificate and key that the TLS endpoint must use, and it configures two URL locations:
+
+The root ‘/’ corresponds to the Nexus3 UI which listens on TCP port 8081.
+
+The ‘/v2/’ corresponds to the docker registry path and forwards traffic that comes from the docker command line client (docker login, pull or push) to the registry on port 8082. 
+
+Note that 10.128.0.18 is the [private] IP address of the  Nexus host.
+
+
+
+* Access the Nexus Web User Interface
+
+To access the web page of Nexus you can now open your browser and enter one of the following URLs:
+
+HTTP: [http://35.202.196.238] (replace with your IP address or DNS name) this will redirect you to [https://35.202.196.238] per NGINX configuration.
+
+HTTPs: [https://35.202.196.238]
