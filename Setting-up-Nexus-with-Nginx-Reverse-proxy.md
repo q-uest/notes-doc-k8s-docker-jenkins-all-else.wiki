@@ -11,7 +11,9 @@ https://medium.com/@bjammal/install-nexus-repository-manager-behind-nginx-revers
 * Once you have the certificate and private key, you can create an NGINX configuration file to terminate the SSL session and forward traffic in plain HTTP to Nexus. 
 
 '''
+
 root@nginx-revproxy2:/etc/nginx/sites-enabled# cat nexus
+
 server {
             listen 443 ssl;
             listen [::]:443 ssl;
