@@ -74,7 +74,7 @@ Note that 10.128.0.18 is the [private] IP address of the  Nexus host.
 
 To access the web page of Nexus you can now open your browser and enter one of the following URLs:
 
-HTTP: [http://35.202.196.238] (replace with your IP address or DNS name) this will redirect you to [https://35.202.196.238] per NGINX configuration.
+HTTP: [http://35.202.196.238] (replace with your IP address or DNS name) this will redirect you to [https://35.202.196.238] per the NGINX configuration done.
 
 HTTPs: [https://35.202.196.238]
 
