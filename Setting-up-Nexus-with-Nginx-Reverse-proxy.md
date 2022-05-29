@@ -5,26 +5,49 @@ A must Read document:
 https://medium.com/@bjammal/install-nexus-repository-manager-behind-nginx-reverse-proxy-using-docker-18f745f207ee
 
 
-* Create Self-signed certificate.
-
+* Install & Configure Nginx to access Nexus. You could use the Ansible playbook to accomplish it. The Playbook is available at https://github.com/q-uest/Ansible_playbooks.git. The Readme.md is availble @https://github.com/q-uest/Ansible_playbooks/tree/patch-1.
 
 * Once you have the certificate and private key, you can create an NGINX configuration file to terminate the SSL session and forward traffic in plain HTTP to Nexus. 
 
 ```
 
 root@nginx-revproxy2:/etc/nginx/sites-enabled# cat nexus
-
-server {
+         server {
             listen 443 ssl;
             listen [::]:443 ssl;
 
-            include snippets/self-signed.conf;
-            include snippets/ssl-params.conf;
+            ssl_certificate /root/app.crt;
+            ssl_certificate_key /root/app_key.pem;
+
+
+ 
+            ssl_protocols TLSv1.3;
+            ssl_prefer_server_ciphers on;
+            ssl_ciphers EECDH+AESGCM:EDH+AESGCM;
+            ssl_ecdh_curve secp384r1;
+            ssl_session_timeout  10m;
+            ssl_session_cache shared:SSL:10m;
+            ssl_session_tickets off;
+            ssl_stapling on;
+            ssl_stapling_verify on;
+            resolver 8.8.8.8 8.8.4.4 valid=300s;
+            resolver_timeout 5s;
+            # Disable strict transport security for now. You can uncomment the following
+            # line if you understand the implications.
+            #add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload";
+            add_header X-Frame-Options DENY;
+            add_header X-Content-Type-Options nosniff;
+            add_header X-XSS-Protection "1; mode=block";
+
+
             server_name  nginx-revprxy-4-nexus.com;
             access_log /var/log/nginx/nexus.access.log;
             error_log /var/log/nginx/nexus.error.log;
+ 
+            # For Nexus Web URL:
 
-            location / {
+            location / 
+            {
               proxy_pass http://10.128.0.18:8081;
               proxy_set_header Host $host;
               proxy_set_header X-Real-IP $remote_addr;
@@ -37,34 +60,38 @@ server {
               proxy_send_timeout 120;
               proxy_read_timeout 300;
               client_max_body_size 10m;
-              }
+             }
 
-             location /v2/ {
+             # For Docker Connections (this is used by Docker client by default):
+
+              location /v2/ 
+              {
                  proxy_set_header Host $host;
                  proxy_set_header X-Real-IP $remote_addr;
                  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                  proxy_set_header X-Forwarded-Proto "https";
+                 client_max_body_size 2048m;
                 proxy_pass http://10.128.0.18:8082;
-                          }
               }
-
-             server {
+              }
+            server {
                 listen 80;
                 listen [::]:80;
 
-                server_name 35.202.196.238;
+                server_name 34.67.194.116;
                 return 302 https://$server_name$request_uri;
                 }
+
 
 ```
 
 There are 2 server blocks in the above.
 
-In this configuration, the first server block makes NGINX listen to HTTP requests on port 80 and redirects it to HTTPs. The second server block declares a server on port 443 to listen to HTTPs traffic, it points to the certificate and key that the TLS endpoint must use, and it configures two URL locations:
+In this configuration, the second server block makes NGINX listen to HTTP requests on port 80 and redirects it to HTTPs. The first server block declares a server on port 443 to listen to HTTPs traffic, it points to the certificate and key that the TLS endpoint must use, and it configures two URL locations:
 
 The root ‘/’ corresponds to the Nexus3 UI which listens on TCP port 8081.
 
-The ‘/v2/’ corresponds to the docker registry path and forwards traffic that comes from the docker command line client (docker login, pull or push) to the registry on port 8082. 
+The ‘/v2/’ corresponds to the docker registry path and forwards traffic that comes from the docker command line client (docker login, pull or push) to the registry on port 8082. This port needs to be configured in the Nexus repo.
 
 Note that 10.128.0.18 is the [private] IP address of the  Nexus host.
 
@@ -74,9 +101,9 @@ Note that 10.128.0.18 is the [private] IP address of the  Nexus host.
 
 To access the web page of Nexus you can now open your browser and enter one of the following URLs:
 
-HTTP: [http://35.202.196.238] (replace with your IP address or DNS name) this will redirect you to [https://35.202.196.238] per the NGINX configuration done above.
+HTTP: [http://34.67.194.116] (replace with your IP address or DNS name) this will redirect you to [https://34.67.194.116] per the NGINX configuration done above.
 
-HTTPs: [https://35.202.196.238]
+HTTPs: [https://34.67.194.116]
 
 
 * Configure the Docker Client Daemon to Trust the Certificate
@@ -88,7 +115,7 @@ For the docker engine to trust the self-signed certificate we used for NGINX, we
 This is how Docker client looks on Jenkins host (@/etc/docker/certs.d/35.202.196.238) with the certificates:
 
 ```
-root@jenkins:/etc/docker/certs.d/35.202.196.238# ls -ltr
+root@jenkins:/etc/docker/certs.d/34.67.194.116# ls -ltr
 total 4
 -rwxr-xr-x 1 root root 1712 May 29 16:55 app.crt
 ```
@@ -102,7 +129,7 @@ The same needs to be done on all the Docker/Kubernetes hosts.
 Provide the IP address of the Nginx host.
 
  ```
-docker login -u admin -p password 35.202.196.238
+docker login -u admin -p password 34.67.194.116
 ```
 
 **The command adds /v2/ to the IP address automatically above and uses 8082 port as configured in Nginx.**
@@ -110,7 +137,7 @@ docker login -u admin -p password 35.202.196.238
 Try the below to see whether it works
 
 ```
-docker pull 35.202.196.238/appointme-admin-api:129
+docker pull 34.67.194.116/appointme-admin-api:129
 ```
 
 **Here, the IP address of the reverse proxy prefixed with the image works like an alias (with https) in order to get to the Nexus host (the nginx has been configured to redirect to it).**
