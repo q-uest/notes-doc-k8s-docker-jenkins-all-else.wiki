@@ -107,4 +107,11 @@ docker login -u admin -p password 35.202.196.238
 
 **The command adds /v2/ to the IP address automatically above and uses 8082 port as configured in Nginx.**
 
+Try the below to see whether it works
+
+```
+docker pull 35.202.196.238/appointme-admin-api:129
+```
+
+**Here, the IP address of the reverse proxy prefixed with the image works like an alias (with https) in order to get to the Nexus host (the nginx has been configured to redirect to it).**
 
