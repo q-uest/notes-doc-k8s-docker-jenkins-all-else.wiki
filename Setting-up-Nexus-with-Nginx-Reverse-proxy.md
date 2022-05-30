@@ -142,5 +142,5 @@ Try the below to see whether it works
 docker pull 34.67.194.116/appointme-admin-api:129
 ```
 
-**Here, the IP address of the reverse proxy prefixed with the image works like an alias (with https) in order to get to the Nexus host (the nginx has been configured to redirect to it).**
+**Here, the IP address of the reverse proxy prefixed with the image works like an alias (with https) to the Nexus host. Behind the scenes, the configuration done at Nginx does redirection to the Nexus host.**
 
