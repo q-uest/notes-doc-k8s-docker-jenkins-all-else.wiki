@@ -72,7 +72,7 @@ Affinity
 
 * [Security SSL/TLS Certificate implementation - with Ansible](https://github.com/q-uest/Ansible_playbooks/tree/nginx-revproxy-4-nexus)
 
-     (**Keys:** ++ssl++tls++https++encryption++security++)
+     (**Keys:** ++Nexus with Reverse proxy++ ++nexus with Nginx Reverse Proxy++Private Docker Repository++ ++Enable Security with https++ssl++tls++https++encryption++security++)
 
 * [Install & Use MongoDB on Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/mongodb-Deployment)
 
