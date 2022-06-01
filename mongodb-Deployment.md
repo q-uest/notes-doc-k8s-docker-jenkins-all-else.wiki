@@ -1,7 +1,7 @@
 # Kubernetes MongoDB Deployment
 
-mongo-secret.yaml
-=================
+**mongo-secret.yaml**
+
 
 ```
 apiVersion: v1
@@ -14,8 +14,9 @@ metadata:
 type: Opaque
 ```
 ===
-mongo.yaml (with security enabled)
-==================================
+
+**mongo.yaml (with security enabled)**
+
 
 ```
 apiVersion: apps/v1
@@ -53,9 +54,8 @@ spec:
               key: password
 ```
 
-=====
-mongo.yaml (with out security)
-===============================
+**mongo.yaml (with out security)**
+
 
 ```
 apiVersion: apps/v1
@@ -81,9 +81,9 @@ spec:
           limits:
             memory: "500Mi"
 ```
-=====
-mongodb-client.yaml
-====================
+
+**mongodb-client.yaml**
+
 ```
 apiVersion: apps/v1
 kind: Deployment
@@ -116,10 +116,9 @@ spec:
         - name: mongo-client_INITDB_ROOT_PASSWORD
           value: 'password123'
 ```
-===
 
-mongodb-svc.yaml
-================
+**mongodb-svc.yaml**
+
 ```
 apiVersion: v1
 kind: Service
