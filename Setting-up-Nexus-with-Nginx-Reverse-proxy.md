@@ -144,3 +144,43 @@ docker pull 34.67.194.116/appointme-admin-api:129
 
 **Here, the IP address of the reverse proxy prefixed with the image works like an alias (with https) to the Nexus host. Behind the scenes, the configuration done at Nginx does redirection to the Nexus host.**
 
+In order to pull images through Kubernetes, create a kubernetes secret from the Dockerr's config.json as below:
+
+```
+kubectl create secret generic regcred     --from-file=.dockerconfigjson=/root/.docker/config.json     --type=kubernetes.io/dockerconfigjson
+```
+
+
+Pass on the secret with "imagePullSecrets" as below:
+
+```
+      containers:
+        - name: admin-api
+          securityContext:
+            {}
+          image: "34.67.194.116/appointme-admin-api:161"
+          imagePullPolicy: IfNotPresent
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          ports:
+            - name: http
+              containerPort: 5050
+              protocol: TCP
+          livenessProbe:
+            exec:
+              command:
+              - cat
+              - /dev/null
+          readinessProbe:
+            exec:
+              command:
+              - cat
+              - /dev/null
+      imagePullSecrets:
+        - name: regcred
+```
