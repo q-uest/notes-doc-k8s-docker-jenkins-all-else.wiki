@@ -142,8 +142,10 @@ status:
 
 ### Connect to Mongo (without password) & Execute commands:
 
+
+* Connecting to Mongodb:
+
 ```
-root@k-master:~# kubectl exec -it mongo-66889b9cb6-j9qqh -- /bin/bash
 root@mongo-66889b9cb6-j9qqh:/# mongo
 MongoDB shell version v5.0.8
 connecting to: mongodb://127.0.0.1:27017/?compressors=disabled&gssapiServiceName=mongodb
@@ -172,37 +174,83 @@ The server generated these startup warnings when booting:
         To enable free monitoring, run the following command: db.enableFreeMonitoring()
         To permanently disable this reminder, run the following command: db.disableFreeMonitoring()
 ---
+
+```
+
+* List Databases
+
+```
 > show dbs
 admin       0.000GB
 appoint-me  0.000GB
 config      0.000GB
 local       0.000GB
-> show collections
+
+```
+
+* Connect to a database & Listing Collections
+
+```
+
 > use appoint-me
 switched to db appoint-me
 > show collections
 appointments
+
+```
+
+* List Records of a collection
+
+```
 > db.appointments.find()
 { "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
 { "_id" : ObjectId("6297a3a049fac9b940b2b325"), "name" : "mat", "fulfilled" : false }
-> db.appointments.find({where name: ram});
-uncaught exception: SyntaxError: missing : after property id :
-@(shell):1:28
-> db.appointments.find({ where name: "ram" });
-uncaught exception: SyntaxError: missing : after property id :
-@(shell):1:29
+```
+
+* Fetch Records based on criteria
+
+```
 > db.appointments.find({ name: "ram" });
 { "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
-> db.appointments.find({ name: "ram" });
-{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+
 > db.appointments.find({ fulfilled: false });
 { "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
 { "_id" : ObjectId("6297a3a049fac9b940b2b325"), "name" : "mat", "fulfilled" : false }
+```
+
+* Insert Records
+
+```
 > db.appointments.save({name:'new chap',fulfilled: false});
 WriteResult({ "nInserted" : 1 })
+
 > db.appointments.find()
 { "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
 { "_id" : ObjectId("6297a3a049fac9b940b2b325"), "name" : "mat", "fulfilled" : false }
 { "_id" : ObjectId("6297b19c01cd024afe55c6a4"), "name" : "new chap", "fulfilled" : false }
+```
+
+* Update Records
+
+```
+> db.appointments.update({ "name" : "Mat"},{"name" : "Mat", "fulfilled" : true });
+WriteResult({ "nMatched" : 1, "nUpserted" : 0, "nModified" : 1 })
+
+> db.appointments.find()
+{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+{ "_id" : ObjectId("6297a3a049fac9b940b2b325"), "name" : "Mat", "fulfilled" : true }
+{ "_id" : ObjectId("6297b19c01cd024afe55c6a4"), "name" : "new chap", "fulfilled" : false }
+```
+
+* Remove/Delete Records
+
+```
+> db.appointments.remove({"name" : "Mat"});
+WriteResult({ "nRemoved" : 1 })
+
+> db.appointments.find()
+{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+{ "_id" : ObjectId("6297b19c01cd024afe55c6a4"), "name" : "new chap", "fulfilled" : false }
+
 ```
 ===
