@@ -610,4 +610,23 @@
 
   Check for more info on cordon/drain: https://networkandcode.wordpress.com/2019/10/10/kubernetes-nodes-drain-or-cordon-nodes/
 
+1. The scenario is such that you do not have the manifest file of a deployment available (say, a restart of a mongodb pod/deployment is required) so you can not delete the existing and re-create the deployment. How do you handle it?
+
+```
+kubectl rollout restart deployment/mongo
+```
+
+This command deletes the existing deployment and creates a new one.
+
+```
+kubectl rollout status deployment/mongo
+Waiting for deployment "mongo" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mongo" rollout to finish: 1 old replicas are pending termination...
+deployment "mongo" successfully rolled out
+```
+
+
+
+
+
 
