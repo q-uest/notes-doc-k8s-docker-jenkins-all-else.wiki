@@ -1,6 +1,9 @@
+# Kubernetes MongoDB Deployment
+
 mongo-secret.yaml
 =================
 
+```
 apiVersion: v1
 data:
   password: cGFzc3dvcmQxMjM=
@@ -9,11 +12,12 @@ kind: Secret
 metadata:
   name: mongo-creds
 type: Opaque
-
+```
 ===
 mongo.yaml (with security enabled)
 ==================================
 
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -47,13 +51,13 @@ spec:
             secretKeyRef:
               name: mongo-creds
               key: password
-
+```
 
 =====
 mongo.yaml (with out security)
 ===============================
 
-
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -76,11 +80,11 @@ spec:
         resources:
           limits:
             memory: "500Mi"
-
+```
 =====
 mongodb-client.yaml
 ====================
-
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -111,12 +115,12 @@ spec:
           value: 'adminuser'
         - name: mongo-client_INITDB_ROOT_PASSWORD
           value: 'password123'
-
+```
 ===
 
 mongodb-svc.yaml
 ================
-
+```
 apiVersion: v1
 kind: Service
 metadata:
@@ -134,6 +138,72 @@ spec:
   type: NodePort
 status:
   loadBalancer: {}
+```
+===
 
+### Connect to Mongo (without password) & Execute commands:
 
+```
+root@k-master:~# kubectl exec -it mongo-66889b9cb6-j9qqh -- /bin/bash
+root@mongo-66889b9cb6-j9qqh:/# mongo
+MongoDB shell version v5.0.8
+connecting to: mongodb://127.0.0.1:27017/?compressors=disabled&gssapiServiceName=mongodb
+Implicit session: session { "id" : UUID("6664712d-1ead-4644-9a19-a5f97748b1c1") }
+MongoDB server version: 5.0.8
+================
+Warning: the "mongo" shell has been superseded by "mongosh",
+which delivers improved usability and compatibility.The "mongo" shell has been deprecated and will be removed in
+an upcoming release.
+For installation instructions, see
+https://docs.mongodb.com/mongodb-shell/install/
+================
+---
+The server generated these startup warnings when booting:
+        2022-06-01T17:28:33.802+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+        2022-06-01T17:28:34.509+00:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+---
+---
+        Enable MongoDB's free cloud-based monitoring service, which will then receive and display
+        metrics about your deployment (disk utilization, CPU, operation statistics, etc).
+
+        The monitoring data will be available on a MongoDB website with a unique URL accessible to you
+        and anyone you share the URL with. MongoDB may use this information to make product
+        improvements and to suggest MongoDB products and deployment options to you.
+
+        To enable free monitoring, run the following command: db.enableFreeMonitoring()
+        To permanently disable this reminder, run the following command: db.disableFreeMonitoring()
+---
+> show dbs
+admin       0.000GB
+appoint-me  0.000GB
+config      0.000GB
+local       0.000GB
+> show collections
+> use appoint-me
+switched to db appoint-me
+> show collections
+appointments
+> db.appointments.find()
+{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+{ "_id" : ObjectId("6297a3a049fac9b940b2b325"), "name" : "mat", "fulfilled" : false }
+> db.appointments.find({where name: ram});
+uncaught exception: SyntaxError: missing : after property id :
+@(shell):1:28
+> db.appointments.find({ where name: "ram" });
+uncaught exception: SyntaxError: missing : after property id :
+@(shell):1:29
+> db.appointments.find({ name: "ram" });
+{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+> db.appointments.find({ name: "ram" });
+{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+> db.appointments.find({ fulfilled: false });
+{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+{ "_id" : ObjectId("6297a3a049fac9b940b2b325"), "name" : "mat", "fulfilled" : false }
+> db.appointments.save({name:'new chap',fulfilled: false});
+WriteResult({ "nInserted" : 1 })
+> db.appointments.find()
+{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+{ "_id" : ObjectId("6297a3a049fac9b940b2b325"), "name" : "mat", "fulfilled" : false }
+{ "_id" : ObjectId("6297b19c01cd024afe55c6a4"), "name" : "new chap", "fulfilled" : false }
+```
 ===
