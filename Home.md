@@ -72,7 +72,7 @@ Affinity
 
 * Security SSL/TLS Certificate implementation - with Ansible
 
-     (Keys:++ssl++tls++https++encryption++security++)
+     (**Keys:** ++ssl++tls++https++encryption++security++)
 
 * [Mongo Installation on Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/mongodb-Deployment)
 
