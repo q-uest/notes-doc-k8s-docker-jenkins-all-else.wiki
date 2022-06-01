@@ -232,6 +232,9 @@ WriteResult({ "nInserted" : 1 })
 
 * Update Records
 
+Note:
+Include all the fields whether they need to be updated or not. 
+
 ```
 > db.appointments.update({ "name" : "Mat"},{"name" : "Mat", "fulfilled" : true });
 WriteResult({ "nMatched" : 1, "nUpserted" : 0, "nModified" : 1 })
@@ -241,6 +244,20 @@ WriteResult({ "nMatched" : 1, "nUpserted" : 0, "nModified" : 1 })
 { "_id" : ObjectId("6297a3a049fac9b940b2b325"), "name" : "Mat", "fulfilled" : true }
 { "_id" : ObjectId("6297b19c01cd024afe55c6a4"), "name" : "new chap", "fulfilled" : false }
 ```
+
+* Update without setting all the fields
+
+```
+> db.appointments.update({ "name" : "new chap"},{"name" : "Mat"});
+WriteResult({ "nMatched" : 1, "nUpserted" : 0, "nModified" : 1 })
+> db.appointments.find()
+{ "_id" : ObjectId("6297a39349fac9b940b2b324"), "name" : "ram", "fulfilled" : false }
+{ "_id" : ObjectId("6297b19c01cd024afe55c6a4"), "name" : "Mat" }
+
+```
+Note:
+The field, "fulfilled" is missing in the second record, as it was not included while setting values in the above update.
+
 
 * Remove/Delete Records
 
