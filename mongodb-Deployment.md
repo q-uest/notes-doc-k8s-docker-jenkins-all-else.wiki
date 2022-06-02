@@ -120,6 +120,46 @@ spec:
               key: password
         volumeMounts:
         - name: "mongo-data-dir"
+          mountPath: "/data/db"
+      volumes:
+      - name: "mongo-data-dir"
+        persistentVolumeClaim:
+          claimName: "pvc"
+```
+===
+
+**mongo-pv.yaml**
+
+```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  capacity:
+    storage: 1Gi
+  hostPath:
+    path: /data/mongo
+```
+===
+
+**mongo-pvc.yaml**
+
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc
+spec:
+  storageClassName: ""
+  accessModes:
+    - ReadWriteOnce
+  volumeName: mongo-data
+  resources:
+    requests:
+      storage: 1Gi
 ```
 ===
 **mongodb-client.yaml**
