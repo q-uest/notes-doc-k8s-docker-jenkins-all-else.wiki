@@ -81,7 +81,7 @@ spec:
           limits:
             memory: "500Mi"
 ```
-**mongodb-deployment.yaml (with PV/PVC)**
+**mongo.yaml (with PV/PVC)**
 
 ```
 apiVersion: apps/v1
