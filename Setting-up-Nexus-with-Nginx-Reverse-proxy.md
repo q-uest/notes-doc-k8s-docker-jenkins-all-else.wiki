@@ -144,6 +144,8 @@ docker pull 34.67.194.116/appointme-admin-api:129
 
 **Here, the IP address of the reverse proxy prefixed with the image works like an alias (with https) to the Nexus host. Behind the scenes, the configuration done at Nginx does redirection to the Nexus host.**
 
+Make sure the Reverse proxy's IP address/domain is also added to "insecure-registries" as part of "/etc/docker/daemon.json".
+
 In order to pull images through Kubernetes, create a kubernetes secret from the Dockerr's config.json as below. Otherwise, you may end up getting errors like ""unauthorized: authentication required" :
 
 ```
