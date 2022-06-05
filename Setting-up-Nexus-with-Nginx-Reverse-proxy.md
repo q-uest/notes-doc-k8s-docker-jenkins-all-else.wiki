@@ -72,8 +72,11 @@ root@nginx-revproxy2:/etc/nginx/sites-enabled# cat nexus
                  proxy_set_header X-Real-IP $remote_addr;
                  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                  proxy_set_header X-Forwarded-Proto "https";
+         
+              # "client_max_body_size" allows large uploads of files - refer to nginx documentation
                  client_max_body_size 2048m;
-                proxy_pass http://10.128.0.18:8082;
+              
+                 proxy_pass http://10.128.0.18:8082;
               }
               }
             server {
@@ -86,6 +89,8 @@ root@nginx-revproxy2:/etc/nginx/sites-enabled# cat nexus
 
 
 ```
+
+The Nginx reverse proxy is to handle SSL certificates and termination.
 
 **There are 2 server blocks in the above.**
 
@@ -122,7 +127,7 @@ total 4
 -rwxr-xr-x 1 root root 1712 May 29 16:55 app.crt
 ```
 
-The same needs to be done on all the Docker/Kubernetes hosts.
+**The same needs to be done on all the Docker/Kubernetes hosts.**
 
 
 
