@@ -9,12 +9,13 @@
    **Keys:**++running Jenkins as a POD on k8s cluster++ Jenkins multi-branch pipeline job ++ Deployment job with Helm Chart ++
 
 
-* [setting up Nexus with Nginx Reverse proxy](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
+* [Setting up Nexus with Nginx Reverse proxy](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
 
    **Keys:** ++Nexus with Nginx Reverse proxy++setting up nexus with Nginx Reverse proxy++Use Docker/Kubernetes with Reverses proxy++Nexus & Docker/kubernetes with Nginx proxy++
 
-* [++docker image push through nginx rev proxy fails++413 Request Entity Too Large++nginx error++docker push fails++
-](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/docker-push-through-nginx-reverse-proxy-fails-due-to-entity-size)
+* [Nginx Fails with "413 Request Entity Too Large"](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/docker-push-through-nginx-reverse-proxy-fails-due-to-entity-size)
+
+[**Keys:** ++docker image push through nginx rev proxy fails++413 Request Entity Too Large++nginx error++docker push fails++]
 
 Kubernetes 
 
