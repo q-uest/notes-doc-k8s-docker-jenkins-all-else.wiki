@@ -1,4 +1,10 @@
-### Install Kubernetes (on Ubuntu 20.04 LTS)
+### Install Kubernetes V.1.24.1 (on Ubuntu 20.04 LTS)
+
+** Note:**
+ **The earlier version of Kubernetes (1.22.x) had had some issues, hence its previous version of the tools (1.21) was used with the tools - **
+ **kubeadm, kubelet&kubectl. Hence they were installed by explicitly providing the version numbers like "apt install -y kubeadm=1.21.0-00 **
+ **kubelet=1.21.0-00 kubectl=1.21.0-00".**
+
 
  Master (As root user) 
 ```
@@ -8,11 +14,9 @@
  apt update -y
 ```
 
- Note:
- The latest version available by default had issues in Ubuntu, hence the below version is  #used.  
 
 ```
- apt install -y kubeadm=1.21.0-00 kubelet=1.21.0-00 kubectl=1.21.0-00 ;
+ apt install -y kubeadm kubelet kubectl
  #hostnamectl set-hostname master 
  kubeadm init --pod-network-cidr=10.244.0.0/16 ;
 ```
@@ -50,7 +54,7 @@ Execute the below:
  curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add;
  sudo apt-add-repository  "deb http://apt.kubernetes.io/ kubernetes-xenial main" ;
  apt update -y;
- apt install -y kubeadm=1.21.0-00 
+ apt install -y kubeadm
 ```
 
  (Copy the command like the below with the token from the Master and apply)  
