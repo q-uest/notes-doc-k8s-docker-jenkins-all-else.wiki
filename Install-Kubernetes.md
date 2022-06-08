@@ -1,9 +1,12 @@
 ### Install Kubernetes V.1.24.1 (on Ubuntu 20.04 LTS)
 
  Note:
- The earlier version of Kubernetes (1.22.x) had had some issues, hence its previous version of the tools (1.21) was used with the tools - 
- kubeadm, kubelet&kubectl. Hence they were installed by explicitly providing the version numbers like "apt install -y kubeadm=1.21.0-00 
- kubelet=1.21.0-00 kubectl=1.21.0-00".
+ The earlier version of Kubernetes (1.22.x) had had some issues, hence its previous version (1.21) of the tools - kubeadm, kubelet & kubectl were 
+ installed. They were installed by explicitly providing the version numbers with the command like -
+
+ ```
+ apt install -y kubeadm=1.21.0-00  kubelet=1.21.0-00 kubectl=1.21.0-00"
+ ```
 
 
  Master (As root user) 
