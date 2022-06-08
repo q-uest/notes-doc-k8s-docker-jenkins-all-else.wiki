@@ -20,7 +20,9 @@
 Note:
 If you do not want to upgrade certain components, use the below command to do so,
 
-**sudo apt-mark hold kubelet kubeadm kubectl**
+```
+sudo apt-mark hold kubelet kubeadm kubectl
+```
 
 
 * Make a non-root user to access kubernetes cluster: 
