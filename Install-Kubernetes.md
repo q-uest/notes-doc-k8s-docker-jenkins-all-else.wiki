@@ -17,10 +17,9 @@
  kubeadm init --pod-network-cidr=10.244.0.0/16 ;
 ```
 
-Note:
-If you do not want to upgrade certain components, use the below command to do so,
 
 ```
+If you do not want to upgrade certain components, use the below command to do so:
 sudo apt-mark hold kubelet kubeadm kubectl
 ```
 
