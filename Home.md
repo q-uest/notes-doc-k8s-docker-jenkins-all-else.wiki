@@ -28,7 +28,7 @@ Kubernetes
 
 * [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
 
-* [Extract password from a secret] (https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Get-password-from-a-Secret)
+* [Extract password from a secret](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Get-password-from-a-Secret)
 
   keys: ++Get password from secret++decrypt password++base64++get plain password++
  
