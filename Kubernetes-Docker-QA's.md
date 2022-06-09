@@ -606,27 +606,29 @@
 
 1. When will you have to drain & evict pods on a node?
 
-   Before shutting down a node for maintenance or for purposes such as upgrade, it is necessary to evict the Pods running on the node safely. The ‘kubectl drain’ command comes handy during this situation. 
+   Before shutting down a node for maintenance or for purposes such as upgrade, it is necessary to evict the Pods running on the node safely. The 
+   ‘kubectl drain’ command comes handy during this situation. 
 
   Check for more info on cordon/drain: https://networkandcode.wordpress.com/2019/10/10/kubernetes-nodes-drain-or-cordon-nodes/
 
 1. The scenario is such that you do not have the manifest file of a deployment available (say, a restart of a mongodb pod/deployment is required) so you can not delete the existing and re-create the deployment. How do you handle it?
 
-```
-kubectl rollout restart deployment/mongo
-```
+   ```
+   kubectl rollout restart deployment/mongo
+   ```
 
-This command deletes the existing deployment and creates a new one.
+   This command deletes the existing deployment and creates a new one.
 
-```
-kubectl rollout status deployment/mongo
-Waiting for deployment "mongo" rollout to finish: 1 old replicas are pending termination...
-Waiting for deployment "mongo" rollout to finish: 1 old replicas are pending termination...
-deployment "mongo" successfully rolled out
-```
+   ```
+   kubectl rollout status deployment/mongo
+   Waiting for deployment "mongo" rollout to finish: 1 old replicas are pending termination...
+   Waiting for deployment "mongo" rollout to finish: 1 old replicas are pending termination...
+   deployment "mongo" successfully rolled out
+    ```
 
+1. Can you specify your own IP address to a service?
 
+   You can specify your own cluster IP address as part of a Service creation request. To do this, set the .spec.clusterIP field. For example, if you already have an existing DNS entry that you wish to reuse, or legacy systems that are configured for a specific IP address and difficult to re-configure.
 
-
-
+   The IP address that you choose must be a valid IPv4 or IPv6 address from within the service-cluster-ip-range CIDR range that is configured for the API server. If you try to create a Service with an invalid clusterIP address value, the API server will return a 422 HTTP status code to indicate that there's a problem.
 
