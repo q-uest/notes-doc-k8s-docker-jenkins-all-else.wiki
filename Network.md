@@ -160,5 +160,24 @@ IP6.ROUTE[1]:                           dst = fe80::/64, nh = ::, mt = 256
 
 ```
 
+### Configuration of ens4 interface
 
+
+**/etc/netplan/50-cloud-init.yaml:**
+```
+
+# This file is generated from information provided by the datasource.  Changes
+# to it will not persist across an instance reboot.  To disable cloud-init's
+# network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    ethernets:
+        ens4:
+            dhcp4: true
+            match:
+                macaddress: 42:01:0a:b6:00:02
+            set-name: ens4
+    version: 2
+```
 
