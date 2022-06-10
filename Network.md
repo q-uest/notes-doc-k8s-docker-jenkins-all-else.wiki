@@ -48,6 +48,23 @@ ip route get 10.244.1.16
 ```
 
 
+### IP Routing Table with "netstat":
+
+This is to get network statistics which is  used to display very detailed information about how your computer is communicating with other computers or network devices.Specifically, it can show details about individual network connections, overall and protocol specific networking statistics, and much more, all of which could help troubleshoot certain kinds of networking issues.
+
+>> netstat -r
+```
+netstat -r
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
+default         _gateway        0.0.0.0         UG        0 0          0 ens4
+_gateway        0.0.0.0         255.255.255.255 UH        0 0          0 ens4
+10.244.0.0      0.0.0.0         255.255.255.0   U         0 0          0 cni0
+10.244.1.0      10.244.1.0      255.255.255.0   UG        0 0          0 flannel.1
+172.17.0.0      0.0.0.0         255.255.0.0     U         0 0          0 docker0
+
+```
+
 ### Network Manager to get Device Details:
 
 
