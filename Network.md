@@ -1,6 +1,6 @@
 # Check which interface is used for routing
 
-** To check which interface through which your traffic is routing through for the given IP:**
+**To check which interface through which your traffic is routing through for the given IP:**
 
 ```
 >> ip route get 10.96.0.1
@@ -13,7 +13,7 @@ Output:
     cache
 ```
 
-# to get only the IP address of interface from the above command:
+To get only the IP address of interface from the above command:
 
 ```
 ip route get 10.96.0.1| awk '{print $7}'
