@@ -1,6 +1,6 @@
-# Checking which interface is being used for routing different IPs.
+# Check which interface is used for routing
 
-** To check which interface through which it is routing through for the given IP:**
+** To check which interface through which your traffic is routing through for the given IP:**
 
 ```
 >> ip route get 10.96.0.1
