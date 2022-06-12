@@ -77,6 +77,7 @@ Affinity
   * [Level2](https://github.com/q-uest/kubernetes-notes/wiki/Helm-Charts---Level-2)
   * [Templates Functions, Multiple Values & Files](https://github.com/q-uest/Notes-Kubernetes/wiki/Using-multiple-values.yaml,-Functions---%22with%22-%22range%22-&-Variables)
 
+* [Argocd Install/configuration]()
 
 * [Security SSL/TLS Certificate implementation - with Ansible](https://github.com/q-uest/Ansible_playbooks/tree/nginx-revproxy-4-nexus)
 
