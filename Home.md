@@ -85,3 +85,7 @@ Affinity
 * [Install & Use MongoDB on Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/mongodb-Deployment)
 
   (**keys:** ++mongo on kubernetes++mongodb on kubernetes++mongodb manifest files++mongo on k8s++mongo kubernetes manifests with password ++mongo kubernetes manifests without password++data manupulation with mongodb++insert/update/delete records++mongodb collections++mongodb records++using mongodb)
+
+* [Network Troubleshooting]
+  
+  keys:++network issues++network troubleshooting++ip route++netstat++nmcli++network configuration++network interface++route++
