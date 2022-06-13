@@ -198,3 +198,12 @@ network:
     version: 2
 ```
 
+=====
+
+### Why I do not get to see the ports being used by a Docker container in "netstat"? How to get it too?
+
+use netstat with "All" and "Numeric" options as below:
+
+```
+sudo netstat -an
+```
