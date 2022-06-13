@@ -1,8 +1,4 @@
-
-
-
-
-Argocd ok GKE (with LoadBalancer)
+# Argocd ok GKE (with LoadBalancer)
 
 A_MUST_READ: https://devopscube.com/setup-kubernetes-cluster-google-cloud/
 
@@ -48,9 +44,13 @@ curl https://35.239.199.23:443
 curl: (35) error:1408F10B:SSL routines:ssl3_get_record:wrong version number
 
 
-https://deploy.seldon.io/en/v1.2/contents/getting-started/production-installation/gitops.html
+
 
 ### Solution for the error:
+
+
+**https://deploy.seldon.io/en/v1.2/contents/getting-started/production-installation/gitops.html**
+
 
 
 As a general choice, we recommend to handle SSL termination at the ingress / load balancer level. This simplifies the components setup within the cluster.
