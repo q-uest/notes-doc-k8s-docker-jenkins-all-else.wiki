@@ -64,3 +64,46 @@ kubectl patch deploy argocd-server \
     --type json
 ```
 
+
+### Getting Argocd Admin Password
+
+```
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 --decode && echo
+```
+
+OR
+
+```
+kubectl get secret argocd-initial-admin-secret -n argocd -o yaml|grep password|cut -d ":" -f2|cut -d " " -f2|base64 -d
+```
+
+
+### Argocd Application Configuration
+
+
+```
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: myapp-argo-application
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/projectdec2021/appointme-admin-api.git
+    targetRevision: helm-deployment
+    path: helm/argocd
+  destination: 
+    server: https://kubernetes.default.svc
+    namespace: appointme-admin
+
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true
+
+    automated:
+      selfHeal: true
+      prune: true
+```
+
