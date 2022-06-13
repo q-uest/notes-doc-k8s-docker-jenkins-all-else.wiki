@@ -274,8 +274,11 @@ local       0.000GB
 
 > use appoint-me
 switched to db appoint-me
+> db.createCollection('appointments');
+{ "ok" : 1 }
 > show collections
 appointments
+
 
 ```
 
