@@ -633,3 +633,12 @@
 
    The IP address that you choose must be a valid IPv4 or IPv6 address from within the service-cluster-ip-range CIDR range that is configured for the API server. If you try to create a Service with an invalid clusterIP address value, the API server will return a 422 HTTP status code to indicate that there's a problem.
 
+1. What will happen if you try to create a PV pointed to a non-existing path  (in hostPath)?
+
+   It does NOT throw any errors but the PV gets created. But, at the time of creating pods in the PV/C only, it will throw the error, for example, in case if it is not able to create the path, like the below:
+
+   "Error: failed to generate container "1285929e2fa2f3f99054364fd2961d95aac35c66ce01433c6fed1e6b
+e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /data: read-only file system"
+
+   
+
