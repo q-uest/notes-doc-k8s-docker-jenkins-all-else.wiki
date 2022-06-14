@@ -645,31 +645,31 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    It means,  the container(s) in the pod are successfully completed and there are no more process to complete.
 
    e.g.
-   ```
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: busybox-deployment
-  labels:
-    app: busybox
-spec:
-  replicas: 1
-  strategy:
-    type: RollingUpdate
-  selector:
-    matchLabels:
-      app: busybox
-  template:
-    metadata:
-      labels:
-        app: busybox
-    spec:
-      containers:
-      - name: busybox
-        image: busybox
-        imagePullPolicy: IfNotPresent
-        command: ['sh', '-c', 'echo Container 1 is Running ; sleep 10']
-   ```
+     ```
+     apiVersion: apps/v1
+     kind: Deployment
+     metadata:
+       name: busybox-deployment
+     labels:
+       app: busybox
+     spec:
+       replicas: 1
+       strategy:
+         type: RollingUpdate
+       selector:
+         matchLabels:
+           app: busybox
+       template:
+         metadata:
+           labels:
+             app: busybox
+         spec:
+           containers:
+           - name: busybox
+             image: busybox
+             imagePullPolicy: IfNotPresent
+             command: ['sh', '-c', 'echo Container 1 is Running ; sleep 10']
+       ```
    
     The above Pod is showed as "Completed" when the busybox container in it has executed the given commands (echo & sleep).
 
