@@ -1,3 +1,5 @@
+
+[ArgoCD Installation_Configuration.pdf](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/files/8903720/ArgoCD.Installation_Configuration.pdf)
 # Argocd ok GKE (with LoadBalancer)
 
 A_MUST_READ: https://devopscube.com/setup-kubernetes-cluster-google-cloud/
