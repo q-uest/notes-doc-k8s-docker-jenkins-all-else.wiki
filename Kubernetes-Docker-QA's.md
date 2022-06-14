@@ -672,7 +672,6 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
        ```
    
     The above Pod is showed as "Completed" when the busybox container in it has executed the given commands (echo & sleep).
-
     ```
     NAME                                      READY   STATUS      RESTARTS   AGE
     busybox-deployment-757bdd75f5-mv4qh       0/1     Completed   0          13s
