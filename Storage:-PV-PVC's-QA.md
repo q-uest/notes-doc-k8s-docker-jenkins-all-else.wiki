@@ -91,6 +91,7 @@
    ```
    kubectl describe pvc <PVC-NAME>
    ```
+
 1. What will happen if you try to create a PV pointed to a non-existing path (in hostPath)?
 
 It does NOT throw any errors but the PV gets created. But, at the time of creating pods in the PV/C only, it will throw the error, for example, in case if it is not able to create the path, like the below:
