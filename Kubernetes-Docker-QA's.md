@@ -1,6 +1,6 @@
    #PV#PVC#PERSISTENT VOLUME#PERSISTENT VOLUME CLAIMS#
 
-[PV/PVC's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Storage:-PV-PVC's-QA)
+[QA's related to Storage/PV/PVC's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Storage:-PV-PVC's-QA)
 
 
    #secret#
