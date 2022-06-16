@@ -647,3 +647,24 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
     kubectl patch deployment patch-demo --patch-file patch-file.yaml
     ```
 
+    Pods Before Patch:
+  
+    ```
+    NAME                        READY     STATUS    RESTARTS   AGE
+    patch-demo-28633765-670qr   1/1       Running   0          23s
+    patch-demo-28633765-j5qs3   1/1       Running   0          23s
+    ```
+
+    Pods After Patch:
+
+    ```
+    NAME                          READY     STATUS    RESTARTS   AGE
+    patch-demo-1081991389-2wrn5   2/2       Running   0          1m
+    patch-demo-1081991389-jmg7b   2/2       Running   0          1m
+    ```
+
+    
+    
+
+    
+
