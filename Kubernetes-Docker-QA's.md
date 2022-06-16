@@ -647,15 +647,16 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
     kubectl patch deployment patch-demo --patch-file patch-file.yaml
     ```
 
-    Pods Before Patch:
+    Pods Before Patch (only a single container shows up under READY column) :
   
     ```
     NAME                        READY     STATUS    RESTARTS   AGE
     patch-demo-28633765-670qr   1/1       Running   0          23s
     patch-demo-28633765-j5qs3   1/1       Running   0          23s
     ```
+    
 
-    Pods After Patch:
+    Pods After Patch( 2 containers show up under READY column now):
 
     ```
     NAME                          READY     STATUS    RESTARTS   AGE
