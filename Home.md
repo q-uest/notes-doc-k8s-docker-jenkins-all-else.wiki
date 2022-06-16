@@ -42,7 +42,7 @@ Storage
 
 * [PV/PVCs on GCE (Google Compute Engine) Persistent Disk](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/PV-PVC's-on-GCE-Persistent-Disk)
 
-* [QA's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Storage:-PV-PVC's-QA)
+* [QA on Storage - PV/PVC's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Storage:-PV-PVC's-QA)
 
 
 Secrets
