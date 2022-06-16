@@ -77,7 +77,7 @@
   
 1. What is the use case for access modes, "ReadWriteOnce" & "ReadWriteMany"?
 
-**   NEED TO CHECK**
+    **   NEED TO CHECK**
 
 
 1. How to ensure a particular PVC is read & write by a single Pod in a cluster?
