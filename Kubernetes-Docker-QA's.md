@@ -590,4 +590,60 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
     busybox-deployment-757bdd75f5-mv4qh       0/1     Completed   0          13s
     ```
    
-1. 
+1.  Would it be possible to update a Pod's spec with out re-creating? 
+   
+    What is the Patch command used for? And, how?
+
+    Use kubectl patch to update an API object in place. 
+
+    "Patch" command can be used to update an existing Pod's spec or update an existing service from ClusterIP to LoadBalancer , for example.
+
+    Note that these could be accomplished by editing the Pod/Service also.
+    
+    **    Update Service Type:**
+
+    ```
+    kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
+    ```
+    ** Add another container to an exiting Pod **
+    
+    **Deployment.yml:**
+
+    ```
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: patch-demo
+    spec:
+      replicas: 2
+    selector:
+      matchLabels:
+        app: nginx
+    template:
+      metadata:
+        labels:
+          app: nginx
+      spec:
+        containers:
+        - name: patch-demo-ctr
+          image: nginx
+    ```
+
+    ** patch-file.yaml:**
+  
+    ```
+    spec:
+    template:
+      spec:
+        containers:
+        - name: patch-demo-ctr-2
+          image: redis
+     ```
+
+
+     Patch the deployment:
+  
+    ```     
+    kubectl patch deployment patch-demo --patch-file patch-file.yaml
+    ```
+
