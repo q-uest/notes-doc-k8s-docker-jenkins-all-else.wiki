@@ -1,7 +1,7 @@
 
 
 
-* [Jenkins](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins)
+* # [Jenkins](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins)
 
 
 * [Jenkins as a POD on K8s cluster](https://hands-on-tech.github.io/2020/03/15/k8s-jenkins-example.html)
@@ -17,15 +17,15 @@
 
 [**Keys:** ++docker image push through nginx rev proxy fails++413 Request Entity Too Large++nginx error++docker push fails++]
 
-Kubernetes 
+## Kubernetes 
 
-* [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
+* ### [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
 
-* [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
+* ### [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
+
 * [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
 
 * [Install GKE Clusters](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Install-Configure-GKE-Standard-Clusters)
-
 
 * [Create Network File System NFS mounts](https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
 
@@ -36,13 +36,13 @@ Kubernetes
   keys: ++Get password from secret++decrypt password++base64++get plain password++
  
 
-Storage
+## Storage
 
-* [PV/PVCs on NFS - with Helm NFS Provisioner Examples](https://github.com/q-uest/Notes-Kubernetes/wiki/Examples-QA's-on-PersistentVolumes-%5BPV%5D,-PersistentVolumeClaims-%5BPVC%5D-With-NFS-Provisioners-(Helm))
+* ### [PV/PVCs on NFS - with Helm NFS Provisioner Examples](https://github.com/q-uest/Notes-Kubernetes/wiki/Examples-QA's-on-PersistentVolumes-%5BPV%5D,-PersistentVolumeClaims-%5BPVC%5D-With-NFS-Provisioners-(Helm))
 
-* [PV/PVCs on GCE (Google Compute Engine) Persistent Disk](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/PV-PVC's-on-GCE-Persistent-Disk)
+* ### [PV/PVCs on GCE (Google Compute Engine) Persistent Disk](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/PV-PVC's-on-GCE-Persistent-Disk)
 
-* [QA on Storage - PV/PVC's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Storage:-PV-PVC's-QA)
+* ### [QA on Storage - PV/PVC's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Storage:-PV-PVC's-QA)
 
 
 Secrets
