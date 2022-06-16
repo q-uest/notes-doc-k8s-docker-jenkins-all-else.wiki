@@ -40,6 +40,8 @@ Storage
 
 * [PV/PVCs on NFS - with Helm NFS Provisioner: Examples/QA's](https://github.com/q-uest/Notes-Kubernetes/wiki/Examples-QA's-on-PersistentVolumes-%5BPV%5D,-PersistentVolumeClaims-%5BPVC%5D-With-NFS-Provisioners-(Helm))
 
+* [PV/PVCs on GCE (Google Compute Engine) Persistent Disk](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/PV-PVC's-on-GCE-Persistent-Disk)
+
 Secrets
 
    * [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
