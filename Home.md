@@ -37,6 +37,8 @@
 
   keys: ++Get password from secret++decrypt password++base64++get plain password++
  
+* [Kubernetes Best Practices](https://cloud.google.com/blog/products/containers-kubernetes/your-guide-kubernetes-best-practices?utm_source=googleblog&utm_medium=leftrail&utm_campaign=kubernetes_best_practices)
+
 
 ## Storage
 
