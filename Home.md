@@ -96,6 +96,6 @@ Affinity
 
   (**keys:** ++mongo on kubernetes++mongodb on kubernetes++mongodb manifest files++mongo on k8s++mongo kubernetes manifests with password ++mongo kubernetes manifests without password++data manupulation with mongodb++insert/update/delete records++mongodb collections++mongodb records++using mongodb)
 
-* [Network Troubleshooting](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Network-Troubleshooting)
+* [Network Troubleshooting - Linux/Docker/Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Network-Troubleshooting)
   
   keys:++network issues++network troubleshooting++ip route++netstat++nmcli++network configuration++network interface++route++ports being used by a Docker container++ports by a container++container ports with netstat++kubernetes network++pod network++kubectl port-forward++k8s network++
