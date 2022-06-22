@@ -207,3 +207,62 @@ use netstat with "All" and "Numeric" options as below:
 ```
 sudo netstat -an
 ```
+
+===
+
+** How to access a Nginx pod without creating a service?**
+
+
+```
+>> kubectl get pod -o wide
+
+NAME                               READY   STATUS    RESTARTS      AGE     IP                NODE       NOMINATED NODE   READINESS GATES
+nginx-test                         1/1     Running   0             56m     192.168.161.242   k-node-1   <none>           <none>
+```
+**The Pod is accessible from the Master node as below:**
+
+```
+curl 192.168.161.242
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+    body {
+        width: 35em;
+        margin: 0 auto;
+        font-family: Tahoma, Verdana, Arial, sans-serif;
+    }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.</p>
+
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+```
+
+** Port-forwarding in order to Access the Pod from internet **
+
+```
+kubectl port-forward --address 0.0.0.0 pod/nginx-test 80:80
+```
+
+**Now, this appears in the "netstat -tulpn" output as below:**
+
+```
+# netstat -tulpn
+
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      29589/kubectl    
+```
+
+
