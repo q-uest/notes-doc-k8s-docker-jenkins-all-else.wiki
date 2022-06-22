@@ -98,4 +98,4 @@ Affinity
 
 * [Network Troubleshooting](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Network-Troubleshooting)
   
-  keys:++network issues++network troubleshooting++ip route++netstat++nmcli++network configuration++network interface++route++ports being used by a Docker container++ports by a container++container ports with netstat++
+  keys:++network issues++network troubleshooting++ip route++netstat++nmcli++network configuration++network interface++route++ports being used by a Docker container++ports by a container++container ports with netstat++kubernetes network++pod network++kubectl port-forward++k8s network++
