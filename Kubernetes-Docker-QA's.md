@@ -691,6 +691,13 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    1) ConfigMap 2) Secrets 3) Services 4) Deployment
 
 
+1. A Pod is using deriving value from a configMap object. When the variable's value is changed in the configMap, will it affect the value in the running 
+   pod?
+
+   No, it does not change the value of the variable referred in the Pod.
+
+
+
 
 
 
