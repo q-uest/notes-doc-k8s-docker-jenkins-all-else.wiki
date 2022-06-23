@@ -664,6 +664,15 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
     patch-demo-1081991389-jmg7b   2/2       Running   0          1m
     ```
 
+1. How do you debug/fix an issue with a Pod which is getting restarted by the Liveness probe configured with it?
+   
+   For debugging, we can increase the Liveness check initialization time or remove the check for some time and see what the problem is by going through 
+   the pod logs.
+
+
+
+ 
+
     
     
 
