@@ -674,6 +674,16 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
   To get idea of the behavior of container in terms of memory /cpu usage/limit, this solely depends on the application type, load its handling, heap 
   memory it uses etc. After observations on the fluctuation by load testing and performance analysis, the limits & requests has to be set.
 
+1. What is the difference between Liveness probe & Readiness Probe in terms of their responsive/corrective action when they get failure response from the 
+   configured probe?
+
+   The readiness probe will take out the Pod from service while the Liveness probe will try to fix the issue by restarting the container/pod.
+
+1. When do you get to see "CrashLoopBackOff" as a status of a Pod?
+
+   When it necessiates a Pod to restart a container (for example, a container with Alpine unix image without any command given) multiple-times and still the container keeps stopping/failing, the status of the pod will be set as "CrashLoopBackOff".
+
+
 
 
  
