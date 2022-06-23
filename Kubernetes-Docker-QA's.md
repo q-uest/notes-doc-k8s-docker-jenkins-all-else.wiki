@@ -669,6 +669,11 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    For debugging, we can increase the Liveness check initialization time or remove the check for some time and see what the problem is by going through 
    the pod logs.
 
+1. How to arrive at what values to set for Resource Limits/Requests? 
+
+  To get idea of the behavior of container in terms of memory /cpu usage/limit, this solely depends on the application type, load its handling, heap 
+  memory it uses etc. After observations on the fluctuation by load testing and performance analysis, the limits & requests has to be set.
+
 
 
  
