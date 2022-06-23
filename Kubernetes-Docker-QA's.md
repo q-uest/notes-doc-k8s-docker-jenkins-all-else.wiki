@@ -671,8 +671,8 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
 1. How to arrive at what values to set for Resource Limits/Requests? 
 
-  To get idea of the behavior of container in terms of memory /cpu usage/limit, this solely depends on the application type, load its handling, heap 
-  memory it uses etc. After observations on the fluctuation by load testing and performance analysis, the limits & requests has to be set.
+   To get idea of the behavior of container in terms of memory /cpu usage/limit, this solely depends on the application type, load its handling, heap 
+   memory it uses etc. After observations on the fluctuation by load testing and performance analysis, the limits & requests has to be set.
 
 1. What is the difference between Liveness probe & Readiness Probe in terms of their responsive/corrective action when they get failure response from the 
    configured probe?
@@ -681,7 +681,16 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
 1. When do you get to see "CrashLoopBackOff" as a status of a Pod?
 
-   When it necessiates a Pod to restart a container (for example, a container with Alpine unix image without any command given) multiple-times and still the container keeps stopping/failing, the status of the pod will be set as "CrashLoopBackOff".
+   When a Pod restarts a container (for example, a container with Alpine unix image without any daemon/command running inside) multiple-times and still the container keeps stopping/failing, the status of the pod will be set as "CrashLoopBackOff".
+
+1. What the status of Pod "ImagePullBackoff" says?
+
+   It means, Kubernetes is not able to pull the image, and the issue is nothing but something to do with the given image only.
+
+1. What is the order you following while creating objects for a deployment?
+   1) ConfigMap 2) Secrets 3) Services 4) Deployment
+
+
 
 
 
