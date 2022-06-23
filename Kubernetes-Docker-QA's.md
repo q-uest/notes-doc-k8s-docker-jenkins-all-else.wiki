@@ -696,6 +696,10 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
    No, it does not change the value of the variable referred in the Pod.
 
+1. Is having Labels mandatory for all the objects?
+   No, it is not mandatory, but specifying one is a good practice.
+
+
 
 
 
