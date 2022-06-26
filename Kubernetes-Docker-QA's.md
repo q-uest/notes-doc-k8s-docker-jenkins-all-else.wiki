@@ -702,8 +702,8 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
 1. Are ServiceAccounts are namespaced object?
 
-   Service accounts are also resources that are stored in and managed by the Kubernetes cluster. Service accounts are namespace resources meaning they 
-   can only be used within one Kubernetes namespace and name of service accounts must be unique within the namespace but not across different namespaces.
+   Service accounts are namespace resources meaning they can only be used within one Kubernetes namespace and name of service accounts must be unique 
+   within the namespace but not across different namespaces.
 
 
 
