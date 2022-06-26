@@ -700,7 +700,7 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    No, it is not mandatory, but specifying one is a good practice.
 
 
-1. Are ServiceAccounts are namespaced object?
+1. Are ServiceAccounts namespaced object?
 
    Service accounts are namespace resources meaning they can only be used within one Kubernetes namespace and name of service accounts must be unique 
    within the namespace but not across different namespaces.
