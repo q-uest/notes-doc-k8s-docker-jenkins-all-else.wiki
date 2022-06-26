@@ -131,15 +131,17 @@ Start a web application:
 kubectl run  web --image=nginx --labels=app=web --expose --port 80
 ```
 
-**Create a other namespace and label it:**
+**Create a namespace named "other" labelled "team=operation" **
 
 ```
 kubectl create namespace other
 kubectl label namespace/other team=operations
 ```
 
-The following manifest restricts traffic to only pods with label type=monitoring in namespaces labelled team=operations. Save it to web-allow-all-ns-monitoring.yaml and apply to the cluster:
+The following manifest restricts traffic to only pods with label "type=monitoring" located in a namespace labelled "team=operations".
 
+
+web-allow-all-ns-monitoring.yaml
 ```
 kind: NetworkPolicy
 apiVersion: networking.k8s.io/v1
@@ -213,11 +215,12 @@ If you don't see a command prompt, try pressing enter.
 
 **Cleanup**
 
+```
 kubectl delete networkpolicy web-allow-all-ns-monitoring
 kubectl delete namespace other
 kubectl delete pod web
 kubectl delete service web
-
+```
 
 ### ALLOW traffic from some pods or from another namespace
 
