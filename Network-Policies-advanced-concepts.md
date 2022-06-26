@@ -138,10 +138,10 @@ kubectl create namespace other
 kubectl label namespace/other team=operations
 ```
 
-The following manifest restricts traffic to only pods with label "type=monitoring" located in a namespace labelled "team=operations".
+The following manifest allows traffic only from pods with label "type=monitoring" located in a namespace labelled "team=operations".
 
 
-web-allow-all-ns-monitoring.yaml
+web-allow-all-ns-monitoring.yaml:
 ```
 kind: NetworkPolicy
 apiVersion: networking.k8s.io/v1
