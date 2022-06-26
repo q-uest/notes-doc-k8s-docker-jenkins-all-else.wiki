@@ -3,7 +3,7 @@
 **The ingress network policy was not working until having cilium deployed.**
 
 
-### Restricting incoming traffic to Pods
+### Test: Restrict ingress - The Pod accepts Traffic only from Pods labelled "app=foo"
 
 First, run a web server application with label app=hello and expose it internally in the cluster:
 ```
@@ -55,13 +55,15 @@ Make the same request to observe that the traffic is not allowed and therefore t
 
 ```wget -qO- --timeout=2 http://hello-web:8080```
 
-### Restricting outgoing traffic from the Pods
+### Test: Restricting outgoing traffic from the Pods
 
-The following manifest specifies a network policy controlling the egress traffic from Pods with label app=foo with two allowed destinations:
+**The following manifest specifies a network policy controlling the egress traffic from Pods labelled "app=foo" with two allowed destinations:**
 
-Pods in the same namespace with the label app=hello.
+1) Pods in the same namespace labelled "app=hello".
 
-Cluster Pods or external endpoints on port 53 (UDP and TCP).
+2) Cluster Pods or external endpoints on port 53 (UDP and TCP). 
+
+**Note: The Calico networking solutions (used in this testing) does NOT support the Port Level restrictions imposed in the example.**
 
 ```
 kind: NetworkPolicy
@@ -103,7 +105,7 @@ kubectl run hello-web2 --labels app=hello-web2 \
 
 ```
 
-Next, run a temporary Pod with the label app=foo and open a shell inside the container:
+Next, run a temporary Pod labelled app=foo and open a shell inside the container:
 
 ```kubectl run -l app=foo --image=alpine --rm -i -t --restart=Never test-3```
 
@@ -115,7 +117,7 @@ Validate that the Pod cannot establish connections to hello-web-2:8080:
 
 ```wget -qO- --timeout=2 http://hello-web-2:8080```
 
-**ALLOW traffic from some pods in another namespace**
+### Test: ALLOW traffic from some pods in another namespace
 
 Since Kubernetes v1.11, it is possible to combine podSelector and namespaceSelector with an AND (intersection) operation.
 
