@@ -131,7 +131,7 @@ Start a web application:
 kubectl run  web --image=nginx --labels=app=web --expose --port 80
 ```
 
-**Create a namespace named "other" labelled "team=operation" **
+** Create a namespace named "other" labelled "team=operation" **
 
 ```
 kubectl create namespace other
