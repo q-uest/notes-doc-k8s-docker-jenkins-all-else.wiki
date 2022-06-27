@@ -705,6 +705,14 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    Service accounts are namespace resources meaning they can only be used within one Kubernetes namespace and name of service accounts must be unique 
    within the namespace but not across different namespaces.
 
+1. When will you need to create  ServiceAccounts?
+
+   When you want to assign additional permissions to a Pod to perform certain operations which it can not do with the "default" ServiceAccount, you will 
+   create a new serviceAccount with the required permissions and assign the Pod to it. 
+
+
+
+
 
 
 
