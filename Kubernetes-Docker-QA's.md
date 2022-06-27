@@ -708,7 +708,7 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 1. When will you need to create  ServiceAccounts?
 
    When you want to assign additional permissions to a Pod to perform certain operations which it can not do with the "default" ServiceAccount, you will 
-   create a new serviceAccount with the required permissions granted via roles and assign the Pod to it. 
+   create a new serviceAccount with the required permissions granted via roles (roles or/and ClusterRoles whatever is required) and assign the Pod to it. 
 
 
 
