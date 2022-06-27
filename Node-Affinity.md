@@ -4,7 +4,7 @@ There are currently two types of node affinity, called
 
 1. requiredDuringSchedulingIgnoredDuringExecution ( Hard ) 
       
-   specifies rules that must be met for a pod to be scheduled onto a node, similar to node selector
+   specifies rules that must be met for a pod to be scheduled onto a node, similar to node selector, but if the node's label is changed/deleted later, it does not affect the running pod.
 
 1. preferredDuringSchedulingIgnoredDuringExecution ( Soft )
    
