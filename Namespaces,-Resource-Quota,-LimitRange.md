@@ -392,6 +392,10 @@ Update the pod spec with a revised memory/CPU requests:
 
 The above succeeds as it complies the min rules set by the limitRange.
 
+Note:
+
+If the above Pod does not have resource requests/limits included, still it will get created as those values are derived from the LimitRange object which will have  the max limits set as the default value for both default-requests/default-limits.
+
 
 =====
 
