@@ -96,9 +96,9 @@ This node affinity rule says the pod can only be placed on a node with a label w
 You can see the operator "In" being used in the example. The new node affinity syntax supports the following operators: **In, NotIn, Exists, DoesNotExist, Gt, Lt**. 
 ### You can use NotIn and DoesNotExist to achieve node anti-affinity behavior, or use node taints to repel pods from specific nodes.
 
-If you specify both nodeSelector and nodeAffinity, both must be satisfied for the pod to be scheduled onto a candidate node.
+**If you specify both nodeSelector and nodeAffinity, both must be satisfied for the pod to be scheduled onto a candidate node.**
 
-If you specify multiple nodeSelectorTerms associated with nodeAffinity types, then the pod can be scheduled onto a node if one of the nodeSelectorTerms can be satisfied.
+**If you specify multiple nodeSelectorTerms associated with nodeAffinity types, then the pod can be scheduled onto a node if one of the nodeSelectorTerms can be satisfied.**
 
 
 
