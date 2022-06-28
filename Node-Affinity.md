@@ -1,4 +1,4 @@
-Node affinity is conceptually similar to nodeSelector -- it allows you to constrain which nodes your pod is eligible to be scheduled on, based on labels on the node.
+Node affinity is conceptually similar to nodeSelector -- it allows you to constrain which nodes your pod is eligible to be scheduled on, based on labels of the node.
 
 There are currently two types of node affinity, called
 
@@ -8,7 +8,9 @@ There are currently two types of node affinity, called
 
 1. preferredDuringSchedulingIgnoredDuringExecution ( Soft )
    
-   scheduler will try to enforce but will not guarantee.
+   scheduler will try to enforce but will not guarantee. It will look for nodes with the given Label there and schedule the pod if it finds one, if it does not find any nodes then the pod will be scheduled on any available nodes in the cluster.
+
+It is allowed to provide both the above types while creating a Pod (connected those types OR or AND condition).
 
 
 Here's an example of a pod that uses node affinity:
@@ -91,7 +93,7 @@ spec:
 
 This node affinity rule says the pod can only be placed on a node with a label whose key is kubernetes.io/e2e-az-name and whose value is either e2e-az1 or e2e-az2. In addition, among nodes that meet that criteria, nodes with a label whose key is another-node-label-key and whose value is another-node-label-value should be preferred.
 
-You can see the operator In being used in the example. The new node affinity syntax supports the following operators: **In, NotIn, Exists, DoesNotExist, Gt, Lt**. 
+You can see the operator "In" being used in the example. The new node affinity syntax supports the following operators: **In, NotIn, Exists, DoesNotExist, Gt, Lt**. 
 ### You can use NotIn and DoesNotExist to achieve node anti-affinity behavior, or use node taints to repel pods from specific nodes.
 
 If you specify both nodeSelector and nodeAffinity, both must be satisfied for the pod to be scheduled onto a candidate node.
