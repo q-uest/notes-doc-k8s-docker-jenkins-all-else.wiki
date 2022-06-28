@@ -713,11 +713,11 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 1. A LimitRange with minimum.cpu of "200m" & maximum.cpu="500m" is enforced  (along with memory) in a namespace. What will happen if you try to create a 
    Pod whose requests.cpu is "100m"?
 
-  This pod actually tries to request cpu values lesser than the set value in the enforced limiterange. In this case, the purpose of 
-  limitRange is to make sure that every pod requests atleast 200m CPU of memory. Here we got the below error:
+   This pod actually tries to request cpu values lesser than the set value in the enforced limiterange. In this case, the purpose of 
+   limitRange is to make sure that every pod requests atleast 200m CPU of memory. Here we got the below error:
 
-  Error from server (Forbidden): error when creating "new1.yaml": pods "nginx" is forbidden: [minimum memory usage per Container is 250Mi, but request is 
-  100Mi, minimum cpu usage per Container is 200m, but request is 100m]
+   Error from server (Forbidden): error when creating "new1.yaml": pods "nginx" is forbidden: [minimum memory usage per Container is 250Mi, but request 
+   is  100Mi, minimum cpu usage per Container is 200m, but request is 100m]
 
 
    
