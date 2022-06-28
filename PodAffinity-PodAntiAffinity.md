@@ -153,3 +153,7 @@ web-server-1287567482-5d4dz    1/1       Running   0          7m        10.192.2
 web-server-1287567482-6f7v5    1/1       Running   0          7m        10.192.4.3   kube-node-3
 web-server-1287567482-s330j    1/1       Running   0          7m        10.192.3.2   kube-node-2
 ```
+
+
+In case, instead of 3, if you try with 4 replicas for the above deployments on the 3 node cluster,  only 3 replicas will be created and 4"th one will go to "PENDING" state. It can not be scheduled due to the given PodAntiAffinity.
+
