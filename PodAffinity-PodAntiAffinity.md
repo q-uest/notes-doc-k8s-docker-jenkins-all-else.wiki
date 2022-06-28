@@ -1,3 +1,13 @@
+Used to schedule new Pods depending on the existing Pods' labels running on a cluster.
+
+
+Scenarios:
+ 
+- It can be used to co-locate an application Pods.  For example, if you want to have the new Pod(s) of an application scheduled and running on the nodes 
+  where Pods labelled as "front-end" are already running. (#PodAffinity)
+
+- When you want to run a Pod of an application - "X" only on Nodes where one or more Pods of the application - "Y" is not running. (#PodAntiAffinity)
+
 ### Inter-pod affinity and anti-affinity
 
 
