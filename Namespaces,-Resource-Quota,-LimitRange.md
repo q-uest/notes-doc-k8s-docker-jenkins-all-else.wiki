@@ -394,7 +394,7 @@ The above succeeds as it complies the min rules set by the limitRange.
 
 Note:
 
-If the above Pod does not have resource requests/limits included, still it will get created as those values are derived from the LimitRange object which will have  the max limits set as the default value for both default-requests/default-limits.
+If the above Pod does not have resource requests/limits included, still it will get created as those values are derived from the LimitRange object which will have  the max limits set as the default value for both default-requests/default-limits. In case, if there is a ResourceQuota set for the namespace, the Pod won't be created, as the priority is given to the ResourceQuota over the LimitRange, and per rule it does not allow the Pod to be created.
 
 
 =====
