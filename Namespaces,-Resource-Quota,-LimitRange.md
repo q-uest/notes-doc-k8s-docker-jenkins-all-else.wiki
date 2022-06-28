@@ -307,7 +307,9 @@ LimitRange
 ==========
 
 
-With resource quotas, cluster administrators can restrict resource consumption and creation on a **namespace basis**. Within a namespace, a Pod or Container can consume as much CPU and memory as defined by the namespace's resource quota. There is a concern that one Pod or Container could monopolize all available resources. **A LimitRange is a policy to constrain resource allocations (to Pods or Containers) in a namespace.**
+With resource quotas, cluster administrators can restrict resource consumption and creation on a **namespace basis**. 
+Within a namespace, a Pod or Container can consume as much CPU and memory as defined by the namespace's resource quota. There is a concern that one Pod or Container could monopolize all available resources. 
+**A LimitRange is a policy to constrain resource allocations (to Pods or Containers) in a namespace.**
 
 
 A LimitRange provides constraints that can:
@@ -336,6 +338,10 @@ spec:
 
     type: Container
 ```
+
+In the above, the LimitRange is set to "container" type. It is also possible to set it to "Pod" type.
+
+
 
 ```
  kubectl describe limitrange/cpu-min-max-demo-lr
