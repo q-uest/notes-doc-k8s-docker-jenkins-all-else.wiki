@@ -102,3 +102,17 @@ You can see the operator "In" being used in the example. The new node affinity s
 
 
 
+### Toplogykey
+
+- topologyKey is the key of node labels. If two Nodes are labelled with this key and have identical values for that label, the scheduler treats both Nodes as being in the same topology. The scheduler tries to place a balanced number of Pods into each topology domain. 
+
+- The topologyKey in podAffinity determines the scope of where the pod should be scheduled to.
+
+- Consider a cluster with Nodes that are labeled with their hostname, zone name, and region name. Then you can set the topologyKeys values of a service to direct traffic as follows.
+
+       - Only to endpoints on the same node, failing if no endpoint exists on the node: ["kubernetes.io/hostname"].
+       - Preferentially to endpoints on the same node, falling back to endpoints in the same zone, followed by the same region, and failing otherwise: 
+         ["kubernetes.io/hostname", "topology.kubernetes.io/zone", "topology.kubernetes.io/region"]. This may be useful, for example, in cases where data 
+         locality is critical.
+       - Preferentially to the same zone, but fallback on any available endpoint if none are available within this zone: ["topology.kubernetes.io/zone", 
+         "*"].
