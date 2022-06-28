@@ -66,7 +66,7 @@ Affinity
   
   * [Node Affinity/Node Anti-Affinity](https://github.com/q-uest/Notes-Kubernetes/wiki/Node-Affinity)
 
-  * [Pod Affinity/Pod Anti-Affinity](https://github.com/q-uest/kubernetes-notes/wiki/PodAffinity)
+  * [Pod Affinity/Pod Anti-Affinity](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/PodAffinity-PodAntiAffinity)
 
 * [Taints & Tolerations](https://github.com/q-uest/kubernetes-notes/wiki/Taints-&-Tolerations)
 
