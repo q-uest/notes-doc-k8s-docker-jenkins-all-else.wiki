@@ -4,6 +4,8 @@ Tolerations are applied to pods, and allow (but do not require) the pods to sche
 
 It could be seen an alternate to using PodAffinity/PodAntiAffinity. When you want to use certain nodes only in a cluster for a specific needs, rather than asking the Developers team to include PodAffinity/PodAntiAffinity or "NodeSeletors" with every Pod specification, you could use Taints & Tolerations, such that only those Pods with the matching toleration with the nodes will get scheduled.
 
+When you apply taints over a Node, it does not affect the existing Pods already there.
+
 Taints and tolerations work together to ensure that pods are not scheduled onto inappropriate nodes. One or more taints are applied to a node; this marks that the node should not accept any pods that do not tolerate the taints.
 
 * To place a taint on node node1:
