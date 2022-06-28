@@ -710,6 +710,19 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    When you want to assign additional permissions to a Pod to perform certain operations which it can not do with the "default" ServiceAccount, you will 
    create a new serviceAccount with the required permissions granted via roles (roles or/and ClusterRoles whatever is required) and assign the Pod to it. 
 
+1. A LimitRange with minimum.cpu of "200m" & maximum.cpu="500m" is enforced  (along with memory) in a namespace. What will happen if you try to create a 
+   Pod whose requests.cpu is "100m"?
+
+  This pod actually tries to request cpu values lesser than the set value in the enforced limiterange. In this case, the purpose of 
+  limitRange is to make sure that every pod requests atleast 200m CPU of memory. Here we got the below error:
+
+  Error from server (Forbidden): error when creating "new1.yaml": pods "nginx" is forbidden: [minimum memory usage per Container is 250Mi, but request is 
+  100Mi, minimum cpu usage per Container is 200m, but request is 100m]
+
+
+   
+
+
 
 
 
