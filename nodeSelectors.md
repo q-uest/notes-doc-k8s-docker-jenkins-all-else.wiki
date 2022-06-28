@@ -32,3 +32,6 @@ spec:
   nodeSelector:
     disktype: ssd
 ```
+
+
+
