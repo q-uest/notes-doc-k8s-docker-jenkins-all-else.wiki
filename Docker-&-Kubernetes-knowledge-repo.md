@@ -128,3 +128,7 @@ The userid/groupid of ubuntu is 1000.
 =====
 
 
+++kubernetes node issues++node notready++k8s node notready+node issue++node not ready ++
+https://komodor.com/learn/how-to-fix-kubernetes-node-not-ready-error/
+
+
