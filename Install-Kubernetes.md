@@ -1,3 +1,32 @@
+# k8s cluster installation on ubuntu 20.04
+
+https://github.com/DeekshithSN/cheatsheet/blob/master/installtion_guide_ubuntu.md
+
+
+
+Error received:
+
+```
+container runtime is not running
+```
+
+The following needed to be done for the above error received while running "kubeadm init" & "kubeadm join"
+
+
+```
+rm /etc/containerd/config.toml
+systemctl restart containerd
+kubeadm init
+```
+
+
+
+
+
+========
+**THE BELOW STEPS WERE NOT WORKING...DO NOT USE IT......**
+
+
 ### Install Kubernetes V.1.24.1 (on Ubuntu 20.04 LTS)
 
  Note:
