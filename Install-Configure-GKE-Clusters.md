@@ -78,16 +78,19 @@ https://jayendrapatil.com/google-kubernetes-engine-gke/
 * Control plane for a private cluster has a private endpoint in addition to a public endpoint
 * Control plane public endpoint access level can be controlled
 
-### Public endpoint access disabled
+* Public endpoint access disabled
 > * Most secure option as it prevents all internet access to the control plane
 > * Cluster can be accessed using Bastion host/Jump server or if Cloud Interconnect and Cloud VPN have been configured from the on-premises network to connect to Google Cloud.
-* Authorized networks must be configured for the private endpoint, which must be internal IP addresses
+> * Authorized networks must be configured for the private endpoint, which must be internal IP addresses
 * Public endpoint access enabled, authorized networks enabled:
-* Provides restricted access to the control plane from defined source IP addresses
+> * Provides restricted access to the control plane from defined source IP addresses
 * Public endpoint access enabled, authorized networks disabled
-* Default and least restrictive option.
-* Publicly accessible from any source IP address as long as you authenticate.
+> * Default and least restrictive option.
+> * Publicly accessible from any source IP address as long as you authenticate.
 * Nodes always contact the control plane using the private endpoint.
+
+
+
 
 ======
 
