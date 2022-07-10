@@ -62,6 +62,20 @@ https://jayendrapatil.com/google-kubernetes-engine-gke/
 ![image](https://user-images.githubusercontent.com/33920550/178143166-e1871eaf-2b05-46b3-9489-d9c4804041e8.png)
 
 
+## Route-Based Cluster vs VPC-Native Cluster
+
+* Refer blog post @ [Google Kubernetes Engine Networking](https://jayendrapatil.com/google-kubernetes-engine-networking/)
+
+
+### Private Cluster
+
+* Private clusters help isolate nodes from having inbound and outbound connectivity to the public internet by providing nodes with internal IP addresses only.
+* External clients can still reach the services exposed as a load balancer by calling the external IP address of the HTTP(S) load balancer
+* Cloud NAT or self-managed NAT gateway can provide outbound internet access for certain private nodes
+* By default, [Private Google Access](https://jayendrapatil.com/google-cloud-virtual-private-cloud-vpc/#VPC_Private_Access_Options) is enabled, which provides private nodes and their workloads with limited outbound access to Google Cloud APIs and services over Google’s private network.
+* The defined VPC network contains the cluster nodes, and a separate **Google Cloud VPC network **contains the cluster’s control plane.
+* The control plane’s VPC network is located in a project controlled by Google. The Control plane’s VPC network is connected to the cluster’s VPC network with VPC Network Peering. Traffic between nodes and the control plane is routed entirely using internal IP addresses.
+
 ======
 
 Reference:
