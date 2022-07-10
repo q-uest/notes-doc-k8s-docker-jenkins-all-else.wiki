@@ -73,8 +73,21 @@ https://jayendrapatil.com/google-kubernetes-engine-gke/
 * External clients can still reach the services exposed as a load balancer by calling the external IP address of the HTTP(S) load balancer
 * Cloud NAT or self-managed NAT gateway can provide outbound internet access for certain private nodes
 * By default, [Private Google Access](https://jayendrapatil.com/google-cloud-virtual-private-cloud-vpc/#VPC_Private_Access_Options) is enabled, which provides private nodes and their workloads with limited outbound access to Google Cloud APIs and services over Google’s private network.
-* The defined VPC network contains the cluster nodes, and a separate **Google Cloud VPC network **contains the cluster’s control plane.
+* The defined VPC network contains the cluster nodes, and a separate Google Cloud VPC network contains the cluster’s control plane.
 * The control plane’s VPC network is located in a project controlled by Google. The Control plane’s VPC network is connected to the cluster’s VPC network with VPC Network Peering. Traffic between nodes and the control plane is routed entirely using internal IP addresses.
+* Control plane for a private cluster has a private endpoint in addition to a public endpoint
+* Control plane public endpoint access level can be controlled
+
+### Public endpoint access disabled
+> * Most secure option as it prevents all internet access to the control plane
+> * Cluster can be accessed using Bastion host/Jump server or if Cloud Interconnect and Cloud VPN have been configured from the on-premises network to connect to Google Cloud.
+* Authorized networks must be configured for the private endpoint, which must be internal IP addresses
+* Public endpoint access enabled, authorized networks enabled:
+* Provides restricted access to the control plane from defined source IP addresses
+* Public endpoint access enabled, authorized networks disabled
+* Default and least restrictive option.
+* Publicly accessible from any source IP address as long as you authenticate.
+* Nodes always contact the control plane using the private endpoint.
 
 ======
 
