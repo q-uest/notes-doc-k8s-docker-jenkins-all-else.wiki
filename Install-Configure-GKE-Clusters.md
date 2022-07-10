@@ -90,6 +90,48 @@ https://jayendrapatil.com/google-kubernetes-engine-gke/
 * Nodes always contact the control plane using the private endpoint.
 
 
+### Shared VPC Clusters
+* Shared VPC supports both zonal and regional clusters.
+* Shared VPC supports VPC-native clusters and must have Alias IPs enabled. Legacy networks are not supported
+
+
+## Node Pools
+
+* A node pool is a group of nodes within a cluster that all have the same configuration and are identical to one another.
+* Node pools use a NodeConfig specification.
+* Each node in the pool has a cloud.google.com/gke-nodepool, Kubernetes node label,  which has the node pool’s name as its value.
+* Number of nodes and type of nodes specified during cluster creation becomes the default node pool. Additional custom node pools of different sizes and types can be added to the cluster for e.g. local SSDs, GPUs, preemptible VMs or different machine types
+* Node pools can be created, upgraded, deleted individually without affecting the whole cluster. However, a single node in a node pool cannot be configured; any configuration changes affect all nodes in the node pool.
+* You can resize node pools in a cluster by adding or removing nodes using gcloud container clusters resize CLUSTER_NAME --node-pool POOL_NAME --num-nodes NUM_NODES
+* Existing node pools can be manually upgraded or automatically upgraded.
+* For a multi-zonal or regional cluster, all of the node pools are replicated to those zones automatically. Any new node pool is automatically created or deleted in those zones.
+* GKE drains all the nodes in the node pool when a node pool is deleted
+
+### Cluster Autoscaler
+
+* GKE’s cluster autoscaler automatically resizes the number of nodes in a given node pool, based on the demands of the workloads.
+* Cluster autoscaler is automatic by specifying the minimum and maximum size of the node pool and does not require manual intervention.
+* Cluster autoscaler increases or decreases the size of the node pool automatically, based on the resource requests (rather than actual resource utilization) of Pods running on that node pool’s nodes
+* > If Pods are unschedulable because there are not enough nodes in the node pool, cluster autoscaler adds nodes, up to the maximum size of the node pool.
+> * If nodes are under-utilized, and all Pods could be scheduled even with fewer nodes in the node pool, Cluster autoscaler removes nodes, down to the minimum size of the node pool. If the node cannot be drained gracefully after a timeout period (currently 10 minutes – not configurable), the node is forcibly terminated.
+* Before enabling cluster autoscaler, design the workloads to tolerate potential disruption or ensure that critical Pods are not interrupted.
+* Workloads might experience transient disruption with autoscaling, esp. with workloads running with a single replica.
+
+
+
+### Auto-upgrading nodes
+
+* Node auto-upgrades help keep the nodes in the GKE cluster up-to-date with the cluster control plane (master) version when the control plane is updated on your behalf.
+* Node auto-upgrade is enabled by default when a new cluster or node pool is created with Google Cloud Console or the gcloud command.
+* Node auto-upgrades provide several benefits:
+> * Lower management overhead – no need to manually track and update the nodes when the control plane is upgraded on your behalf.
+> * Better security – GKE automatically ensures that security updates are applied and kept up to date.
+> * Ease of use – provides a simple way to keep the nodes up to date with the latest Kubernetes features.
+* Node pools with auto-upgrades enabled are scheduled for upgrades when they meet the selection criteria. Rollouts are phased across multiple weeks to ensure cluster and fleet stability.
+* During the upgrade, nodes are drained and re-created to match the current control plane version. Modifications on the boot disk of a node VM do not persist across node re-creations. To preserve modifications across node re-creation, use a DaemonSet.
+* Enabling auto-upgrades does not cause the nodes to upgrade immediately.
+***
+
 
 
 ======
