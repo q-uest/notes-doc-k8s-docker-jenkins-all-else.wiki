@@ -41,6 +41,10 @@ The important configurations to be done on the kubernetes cluster @ Jenkins Mast
 
 2) Create Webhook on Sonarqube server which is required for SonarQube to pass on the SonarQube anlysis to the Jenkins job when it is complete. Need to provide Jenkins Endpoint+ "/sonarqube-webhook" like, "http://<JENKINS-SERVICE-IP>:<SERVICE-PORT#>/sonarqube-webhook/" [ e.g.: http://10.102.124.212:8080/sonarqube-webhook/ ] with or without a secret. 
 
+Note:
+Any name the other than "sonarqube-webhook" did not work (tried with one named "jenkins-webhook"), hence stick to the same name.
+
+
 3) Configure Sonarqube server details @ "System Configuration" of Jenkins Master. The information to be provided are, 
 
    - Server URL: http://10.99.206.207:9000 (Sonarqube's service IP & Port).
