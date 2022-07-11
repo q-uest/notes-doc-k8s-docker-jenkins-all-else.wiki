@@ -17,6 +17,8 @@
 
 [**Keys:** ++docker image push through nginx rev proxy fails++413 Request Entity Too Large++nginx error++docker push fails++]
 
+*[**Keys:** ++sonarqube does not respond++post-install issues sonarqube++sonarqube post-install issues++sonarqube postinstall issues++ sonarqube post install++](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-post-installation-mandatory-step)
+
 ## Kubernetes 
 
 * ### [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
