@@ -1,0 +1,44 @@
+Reference:
+Dev branch@ https://github.com/q-uest/tesst-appointme/blob/dev/jenkinsfile
+
+
+## Stage 1) Source Code Analysis:
+
+### SonarQube
+
+This tool contains two components. 1.SonarQube Scanner 2.SonarQube  Dashboard. The sonarQube scanner does the SCA and the results are published in SonarQube  Dashboard. Both of these components can be installed separately, the SCA scanner on the build  machine and SonarQube (dashboard) on a separate node, if needed. 
+
+The SonarQube scanner can be installed or called from Jenkins CI jobs (the version, "sonarqube" for Jenkins gets installed automatically, per the default setup in Jenkins - check it in "Global Tool configuration" of Jenkins) or by  executing “mvn sonar:sonar” where it is configured as plug-in in Maven (by default, the SQ scanner is specific to Maven Builds). 
+
+Note: There are different versions of SQ scanners available for each language (like PHP or Java and so on) and build tools (for gradle, Maven etc). 
+
+https://docs.sonarqube.org/latest/analysis/overview/
+
+
+
+This app is a NodeJS code, hence Nodejs needs to be installed on Jenkins master/Agent whereever this job is run. Per the configuration below for the stage, it is going to run on agent labelled "Slave1", hence the NodeJS should be available on the node.
+
+```
+stages {
+      stage('SonarQube analysis') {
+        environment{
+               scannerHome = tool 'sonar-scanner'
+          }
+	  agent { label 'slave1' }
+        steps { 
+          withSonarQubeEnv('sonarqube') {
+            sh "${scannerHome}/bin/sonar-scanner"     
+           }
+        }
+     } 
+      stage("Quality Gate") {
+            steps {
+              timeout(time: 10, unit: 'MINUTES') {
+                waitForQualityGate abortPipeline: true
+              }
+            }
+          }
+      
+  }
+```
+
