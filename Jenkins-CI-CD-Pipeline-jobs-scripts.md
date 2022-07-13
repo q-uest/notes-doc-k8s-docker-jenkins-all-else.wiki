@@ -45,6 +45,8 @@ stages {
   }
 ```
 
+***
+
 ### Disable "abortPipeline" for QualityGate
 
 Setting "abortPipeline" to fase will not abort the build and show it as success only.
@@ -77,6 +79,9 @@ The Quality Gate Check Successful !!
 Finished: SUCCESS
 ```
 
+
+***
+
 ### Add Post Stage Checks for "Quality Gate" such as Failure, Success, Regression
 
 Note:
@@ -108,3 +113,6 @@ stage("Quality Gate") {
  }
         
 ```
+
+
+***
