@@ -200,3 +200,8 @@ SonarQube task 'AX9kjcmFnyf8x9NKq8I5' completed. Quality gate is 'OK'
 [Pipeline] End of Pipeline
 Finished: SUCCESS
 ```
+
+
+Note:
+
+**It was looking for the webhook at SonarQube end in the beginning. But, the subsequent builds triggered on a Slave node worked without any webhooks only ! Even after deleting the webhook, the build continued working. Not sure, why and how though.**
