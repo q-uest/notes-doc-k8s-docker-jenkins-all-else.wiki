@@ -45,7 +45,37 @@ stages {
   }
 ```
 
+### Disable "abortPipeline" for QualityGate
 
+Setting "abortPipeline" to fase will not abort the build and show it as success only.
+
+```
+waitForQualityGate abortPipeline: false
+```
+
+**Build Log (with the QualityGate status with ERROR)**
+
+```
+[Pipeline] waitForQualityGate
+Checking status of SonarQube task 'AYH4dA_VUgdTbSeFVlBI' on server 'sonarqube'
+SonarQube task 'AYH4dA_VUgdTbSeFVlBI' status is 'SUCCESS'
+SonarQube task 'AYH4dA_VUgdTbSeFVlBI' completed. Quality gate is 'ERROR'
+[Pipeline] }
+[Pipeline] // timeout
+Post stage
+[Pipeline] echo
+The Quality Gate Check Successful !!
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+```
 
 ### Add Post Stage Checks for "Quality Gate" such as Failure, Success, Regression
 
