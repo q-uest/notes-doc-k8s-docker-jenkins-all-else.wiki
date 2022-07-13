@@ -6,7 +6,12 @@ Dev branch@ https://github.com/q-uest/tesst-appointme/blob/dev/jenkinsfile
 
 ### SonarQube
 
-This tool contains two components. 1.SonarQube Scanner 2.SonarQube  Dashboard. The sonarQube scanner does the SCA and the results are published in SonarQube  Dashboard. Both of these components can be installed separately, the SCA scanner on the build  machine and SonarQube (dashboard) on a separate node, if needed. 
+This tool contains two components:
+
+1.SonarQube Scanner 
+2.SonarQube  Dashboard. 
+
+The sonarQube scanner does the SCA and the results are published in SonarQube  Dashboard. Both of these components can be installed separately, the SCA scanner on the build  machine and SonarQube (dashboard) on a separate node, if needed. 
 
 The SonarQube scanner can be installed or called from Jenkins CI jobs (the version, "sonarqube" for Jenkins gets installed automatically, per the default setup in Jenkins - check it in "Global Tool configuration" of Jenkins) or by  executing “mvn sonar:sonar” where it is configured as plug-in in Maven (by default, the SQ scanner is specific to Maven Builds). 
 
@@ -14,9 +19,7 @@ Note: There are different versions of SQ scanners available for each language (l
 
 https://docs.sonarqube.org/latest/analysis/overview/
 
-
-
-This app is a NodeJS code, hence Nodejs needs to be installed on Jenkins master/Agent whereever this job is run. Per the configuration below for the stage, it is going to run on agent labelled "Slave1", hence the NodeJS should be available on the node.
+This app is written in NodeJS, hence Nodejs needs to be installed on Jenkins master/Agent where ever this job is run. Per the configuration below for the stage, it is going to run on agent labelled "Slave1", hence the NodeJS should be available on the node.
 
 ```
 stages {
@@ -42,3 +45,36 @@ stages {
   }
 ```
 
+
+
+### Add Post Stage Checks for "Quality Gate" such as Failure, Success, Regression
+
+Note:
+
+The "regression" block will run only if the current Pipeline’s or stage’s run’s status is failure, unstable, or aborted and the previous run was successful.
+
+```
+(****truncated the other part of the pipeline****)
+
+stage("Quality Gate") {
+            steps {
+              timeout(time: 10, unit: 'MINUTES') {
+                waitForQualityGate abortPipeline: true
+              }
+	}
+  post {
+		failure {
+			echo "The Quality Gate Check failed !!"
+		}
+		success {
+		           echo "The Quality Gate Check Successful !!"
+		}
+		regression {
+		       echo "The QGate regression step....."
+		       }
+		
+      }   
+  	
+ }
+        
+```
