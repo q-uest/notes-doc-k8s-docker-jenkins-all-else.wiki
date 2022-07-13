@@ -1,10 +1,11 @@
-Reference:
+
+CI/CD pipeline script:
 Dev branch@ https://github.com/q-uest/tesst-appointme/blob/dev/jenkinsfile
 
 
 ## Stage 1) Source Code Analysis:
 
-### SonarQube
+### SonarQube Basics
 
 This tool contains two components:
 
@@ -18,6 +19,10 @@ The SonarQube scanner can be installed or called from Jenkins CI jobs (the versi
 Note: There are different versions of SQ scanners available for each language (like PHP or Java and so on) and build tools (for gradle, Maven etc). 
 
 https://docs.sonarqube.org/latest/analysis/overview/
+
+
+***
+
 
 This app is written in NodeJS, hence Nodejs needs to be installed on Jenkins master/Agent where ever this job is run. Per the configuration below for the stage, it is going to run on agent labelled "Slave1", hence the NodeJS should be available on the node.
 
@@ -49,7 +54,7 @@ stages {
 
 ### Disable "abortPipeline" for QualityGate
 
-Setting "abortPipeline" to fase will not abort the build and show it as success only.
+Setting "abortPipeline" to false will not abort the build and show it as success only.
 
 ```
 waitForQualityGate abortPipeline: false
