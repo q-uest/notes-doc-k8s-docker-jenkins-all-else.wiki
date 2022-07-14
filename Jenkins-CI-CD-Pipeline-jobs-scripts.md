@@ -54,7 +54,7 @@ stages {
 
 ### Disable "abortPipeline" for QualityGate
 
-Setting "abortPipeline" to false will not abort the build and show it as success only.
+Setting "abortPipeline" to false will not abort the build even when the SQ gate check has failed and shows it as success only.
 
 ```
 waitForQualityGate abortPipeline: false
