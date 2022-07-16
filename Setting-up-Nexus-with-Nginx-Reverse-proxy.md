@@ -204,13 +204,15 @@ The following are the commands to be executed on both master & slave nodes,
 
 ```
 sudo mkdir /usr/local/share/ca-certificates/extra
-sudo cp /etc/docker/certs.d/34.125.87.205/* /usr/local/share/ca-certificates/extra/.
+sudo cp  app.crt /usr/local/share/ca-certificates/extra/.
 sudo update-ca-certificates
 ls -l /etc/ssl/certs/app*
 nsenter --target 1 --mount systemctl restart containerd
 ```
 
-**Pass on the secret with "imagePullSecrets" as below for the K8s versions which still use Docker containers, otherwise "imagePullSecrets" in the below manifest is NOT required.**
+Note:
+
+** For the K8s versions which still use Docker containers, Pass on the secret with "imagePullSecrets" as below;  otherwise "imagePullSecrets" in the below manifest is NOT required.**
 
 ```
 apiVersion: apps/v1
