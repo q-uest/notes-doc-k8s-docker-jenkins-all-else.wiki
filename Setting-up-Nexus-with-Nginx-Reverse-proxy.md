@@ -115,9 +115,9 @@ root@nginx-revproxy2:/etc/nginx/sites-enabled# cat nexus
 
 > The first server block declares a server on port 443 to listen to HTTPs traffic, it points to the certificate and key that the TLS endpoint must use, and it configures two URL locations:
 
-     > The root ‘/’ corresponds to the Nexus3 UI which listens on TCP port 8081.**
+       > The root ‘/’ corresponds to the Nexus3 UI which listens on TCP port 8081.**
 
-     > The ‘/v2/’ corresponds to the docker registry path and forwards traffic that comes from the docker command line client (docker login, pull or push) to the registry on port 8082.** This port needs to be configured in the Nexus repo.
+>        The ‘/v2/’ corresponds to the docker registry path and forwards traffic that comes from the docker command line client (docker login, pull or push) to the registry on port 8082.** This port needs to be configured in the Nexus repo.
 
 **Note that 10.128.0.18 is the [private] IP address of the  Nexus host.**
 
