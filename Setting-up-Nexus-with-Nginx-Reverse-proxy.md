@@ -5,8 +5,19 @@ A must Read document:
 https://medium.com/@bjammal/install-nexus-repository-manager-behind-nginx-reverse-proxy-using-docker-18f745f207ee
 
 
-* Install & Configure Nginx to access Nexus. You could use the Ansible playbook to accomplish it. The Playbook is available at https://github.com/q-uest/Ansible_playbooks.git. The Readme.md is availble @https://github.com/q-uest/Ansible_playbooks/tree/patch-1.
-The playbook generates the required certificate, and the NGINX configuration file to terminate the SSL session and forward traffic in plain HTTP to Nexus. 
+***
+
+
+
+
+1. Install & Configure Nginx Reverse Proxy to access Nexus. You could use the Ansible playbook to accomplish it. 
+1. The Playbook is available at https://github.com/q-uest/Ansible_playbooks.git. And, the Readme.md is availble @https://github.com/q- 
+   uest/Ansible_playbooks/tree/patch-1.
+1. The playbook generates the required certificate, and the NGINX configuration file to terminate the SSL session and forward traffic in plain 
+   HTTP to Nexus. 
+
+
+***
 
 
 The config file is available at the below path and looks like below:
@@ -90,28 +101,40 @@ root@nginx-revproxy2:/etc/nginx/sites-enabled# cat nexus
 
 ```
 
-The Nginx reverse proxy is to handle SSL certificates and termination.
 
-**There are 2 server blocks in the above.**
+***
 
-In this configuration, the second server block makes NGINX listen to HTTP requests on port 80 and redirects it to HTTPs. The first server block declares a server on port 443 to listen to HTTPs traffic, it points to the certificate and key that the TLS endpoint must use, and it configures two URL locations:
+### What is there in the config file?
 
-**The root ‘/’ corresponds to the Nexus3 UI which listens on TCP port 8081.**
 
-**The ‘/v2/’ corresponds to the docker registry path and forwards traffic that comes from the docker command line client (docker login, pull or push) to the registry on port 8082.** This port needs to be configured in the Nexus repo.
+* The Nginx reverse proxy is to handle SSL certificates and termination.
 
-Note that 10.128.0.18 is the [private] IP address of the  Nexus host.
+* There are 2 server blocks in the above configuration for 2 different purposes.
 
+> The second server block makes NGINX listen to HTTP requests on port 80 and redirects it to HTTPs. 
+> The first server block declares a server on port 443 to listen to HTTPs traffic, it points to the certificate and key that the TLS endpoint must use, and it configures two URL locations:
+
+> The root ‘/’ corresponds to the Nexus3 UI which listens on TCP port 8081.**
+
+> The ‘/v2/’ corresponds to the docker registry path and forwards traffic that comes from the docker command line client (docker login, pull or push) to the registry on port 8082.** This port needs to be configured in the Nexus repo.
+
+**Note that 10.128.0.18 is the [private] IP address of the  Nexus host.**
+
+
+
+***
 
 
 * Access the Nexus Web User Interface
 
 To access the web page of Nexus you can now open your browser and enter one of the following URLs:
 
-HTTP: [http://34.67.194.116] (replace with your IP address or DNS name) this will redirect you to [https://34.67.194.116] per the NGINX configuration done above.
+* HTTP: [http://34.67.194.116] (replace with your IP address or DNS name) this will redirect you to [https://34.67.194.116] per the NGINX configuration done above.
 
-HTTPs: [https://34.67.194.116]
+* HTTPs: [https://34.67.194.116]
 
+
+***
 
 * Configure the Docker Client Daemon to Trust the Certificate
 
@@ -139,7 +162,7 @@ Provide the IP address of the Nginx host.
 docker login -u admin -p password 34.67.194.116
 ```
 
-**The command adds /v2/ to the IP address automatically above and uses 8082 port as configured in Nginx.**
+**The command adds /v2/ to the IP address automatically above and uses 8082 port as configured in Nginx above.**
 
 Try the below to see whether it works
 
@@ -147,50 +170,66 @@ Try the below to see whether it works
 docker pull 34.67.194.116/appointme-admin-api:129
 ```
 
-**Here, the IP address of the reverse proxy prefixed with the image works like an alias (with https) to the Nexus host. Behind the scenes, the configuration done at Nginx does redirection to the Nexus host.**
+**Here, the IP address of the reverse proxy prefixed with the image works like an alias (with https) to the Nexus host. Behind the scenes, the configuration done at Nginx end does the redirection to the Nexus host.**
 
 
-* Perform the below steps to make it work with Kubernetes:
+***
+
+
+### Perform the below step to make it work with Kubernetes versions < 1.19 only:
 
 1. Make sure the Reverse proxy's IP address/domain is also added to "insecure-registries" in "/etc/docker/daemon.json".
 
-2. In order to pull images through Kubernetes, create a kubernetes secret from the Dockerr's config.json as below. Otherwise, you may end up getting errors like ""unauthorized: authentication required" :
+1. Create Kubernetes Secret 
+
+In order to pull images through Kubernetes, create a kubernetes secret from the Dockerr's config.json as below. Otherwise, you may end up getting errors like ""unauthorized: authentication required" :
 
 ```
 kubectl create secret generic regcred     --from-file=.dockerconfigjson=/root/.docker/config.json     --type=kubernetes.io/dockerconfigjson
 ```
 
+***
 
-Pass on the secret with "imagePullSecrets" as below:
+
+### Kubernetes versions > 1.19
+
+Kubernetes version 1.19+ and COS/Ubuntu images based on containerd for GKE nodes. Before the 1.19 version Kubernetes used to use Docker for building images, but now it uses containerd. More details could be found in the official [Google Cloud documentation](https://cloud.google.com/kubernetes-engine/docs/concepts/using-containerd).
+
+Reference:
+https://stackoverflow.com/questions/67723381/how-to-put-self-signed-certificate-to-each-node-of-gke-cluster/67724696#67724696
+
+The following are the commands to be executed on both master & slave nodes,
 
 ```
+sudo mkdir /usr/local/share/ca-certificates/extra
+sudo cp /etc/docker/certs.d/34.125.87.205/* /usr/local/share/ca-certificates/extra/.
+sudo update-ca-certificates
+ls -l /etc/ssl/certs/app*
+nsenter --target 1 --mount systemctl restart containerd
+```
+
+**Pass on the secret with "imagePullSecrets" as below for the K8s versions which still use Docker containers, otherwise "imagePullSecrets" in the below manifest is NOT required.**
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  replicas: 2 # tells deployment to run 2 pods matching the template
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
       containers:
-        - name: admin-api
-          securityContext:
-            {}
-          image: "34.67.194.116/appointme-admin-api:161"
-          imagePullPolicy: IfNotPresent
-          resources:
-            limits:
-              cpu: 100m
-              memory: 128Mi
-            requests:
-              cpu: 100m
-              memory: 128Mi
-          ports:
-            - name: http
-              containerPort: 5050
-              protocol: TCP
-          livenessProbe:
-            exec:
-              command:
-              - cat
-              - /dev/null
-          readinessProbe:
-            exec:
-              command:
-              - cat
-              - /dev/null
+      - name: nginx
+        image: "34.125.87.205/appointme-admin-api:nexus-reg"
+        ports:
+        - containerPort: 80
       imagePullSecrets:
         - name: regcred
 ```
