@@ -128,10 +128,13 @@ Unit tests/system integration tests are to be performed against the build before
 
 ***
 
-1. Build Docker Image of the Application
-1. Copy the image onto Nexus private Repository
-1. Perform a Security scan/check against the image with Trivy
-1. Deploy the application
+Perform the below while merging the Pull Requests or Direct changes to the main branch
+
+
+1. Build Docker Image of the Application.
+1. Copy the image onto Nexus private Repository.
+1. Perform a Security scan/check against the image with Trivy.
+1. Deploy the application in Dev environment.
 
 ***
 
