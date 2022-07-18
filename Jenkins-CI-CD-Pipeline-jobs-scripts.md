@@ -121,3 +121,23 @@ stage("Quality Gate") {
 
 
 ***
+
+
+Unit tests/system integration tests are to be performed against the build before the following steps are performed. This project being node.js, needs to figure out the tools to be used to perform such tests.
+
+
+***
+
+1. Build Docker Image of the Application
+1. Copy the image onto Nexus private Repository
+1. Perform a Security scan/check against the image with Trivy
+1. Deploy the application
+
+***
+
+
+
+
+
+
+
