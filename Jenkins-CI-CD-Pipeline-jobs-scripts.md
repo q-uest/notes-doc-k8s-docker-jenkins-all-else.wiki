@@ -3,8 +3,15 @@ CI/CD pipeline script:
 Dev branch@ https://github.com/q-uest/tesst-appointme/blob/dev/jenkinsfile
 
 Interesting article about Plugins for Pull Request builder & Merge chanages -
-
+```
 https://docs.cloudbees.com/docs/admin-resources/latest/plugins/validated-merge
+https://github.com/jenkinsci/github-branch-source-plugin/blob/master/docs/github-app.adoc
+```
+
+
+
+***
+
 
 
 ## Stage 1) Source Code Analysis:
