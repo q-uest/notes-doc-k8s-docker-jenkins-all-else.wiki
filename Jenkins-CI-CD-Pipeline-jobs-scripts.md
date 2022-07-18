@@ -2,6 +2,10 @@
 CI/CD pipeline script:
 Dev branch@ https://github.com/q-uest/tesst-appointme/blob/dev/jenkinsfile
 
+Interesting article about Plugins for Pull Request builder & Merge chanages -
+
+https://docs.cloudbees.com/docs/admin-resources/latest/plugins/validated-merge
+
 
 ## Stage 1) Source Code Analysis:
 
@@ -129,6 +133,8 @@ Unit tests/system integration tests are to be performed against the build before
 ***
 
 Perform the below while merging the Pull Requests or Direct changes to the main branch
+
+
 
 
 1. Build Docker Image of the Application.
