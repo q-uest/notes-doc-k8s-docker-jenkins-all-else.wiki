@@ -150,7 +150,14 @@ Pre-requisites:
  1. Install Trivy on build server for security scanning.
 
 ***
+
+### Install & Configure Nexus for Docker Repo
+
+
+
 [Install and Configure Nexus and Docker Registry.pdf](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/files/9143038/Install.and.Configure.Nexus.and.Docker.Registry.pdf)
+
+
 
 ***
 
