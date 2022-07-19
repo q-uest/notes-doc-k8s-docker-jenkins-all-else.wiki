@@ -143,11 +143,27 @@ Perform the below while merging the Pull Requests or Direct changes to the main 
 
 Pre-requisites:
 
-1. Install Docker on the build machine
-1. Install Nexus on a host or start a Nexus container; Configure a Docker hosted registry there with  HTTP connector enabled on a specific port (8082, 
-   for example)
-1. Create a credential called "nexus-secret" (to connect to the Docker repo) on Jenkins Master.
-1. Install Trivy on build server for security scanning.
+## 1. Install Docker on the build machine
+## 1. Install Nexus on a host or start a Nexus container; Configure a Docker hosted registry there with  HTTP connector enabled on a specific port (8082, 
+##    for example)
+## 1. Create a credential called "nexus-secret" (to connect to the Docker repo) on Jenkins Master.
+## 1. Install Trivy on build server for security scanning.
+
+***
+[Install and Configure Nexus and Docker Registry.pdf](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/files/9143038/Install.and.Configure.Nexus.and.Docker.Registry.pdf)
+
+***
+
+### Trivy Installation on Ubuntu
+
+sudo apt-get install wget apt-transport-https gnupg lsb-release
+wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | sudo apt-key add -
+echo deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main | sudo tee -a /etc/apt/sources.list.d/trivy.list
+sudo apt-get update
+sudo apt-get install trivy
+
+***
+
 
 
 
