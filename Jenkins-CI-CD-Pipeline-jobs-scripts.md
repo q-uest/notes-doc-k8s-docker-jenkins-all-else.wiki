@@ -148,6 +148,8 @@ Pre-requisites:
     for example)
  1. Create a credential called "nexus-secret" (to connect to the Docker repo) on Jenkins Master.
  1. Install Trivy on build server for security scanning.
+ 1. Install kubectl on Jenkins master
+
 
 ***
 
@@ -177,8 +179,31 @@ sudo apt-get install trivy
 
 ***
 
+Install kubectl and Configure Jenkins Master for Kubernetes Deployments
 
+1) Install Kubectl:
 
+https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+
+```
+sudo apt-get update
+sudo apt-get install -y apt-transport-https ca-certificates curl
+
+sudo curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
+echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+sudo apt-get update
+sudo apt-get install -y kubectl
+```
+
+2) Configure Jenkins master to access Kubernetes
+
+* Create a directory .kube @ $HOME/.kube.
+
+* Copy the file "~/.kube/config" or its contents from K8s master to $HOME/.kube.
+
+   
+***
 
 1. Build Docker Image of the Application.
 1. Copy the image onto Nexus private Repository.
