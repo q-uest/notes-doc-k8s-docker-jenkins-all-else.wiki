@@ -729,6 +729,30 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
    Anybody could create objects in this namespace, regardless whether they have authentication/authorization in the cluster.
 
+1. How Jenkins handles the GIT repo at its workspace?
+
+   Jenkins  finds the latest commitID of the branch it is being executed against by using,
+
+    ```
+    git rev-parse origin/main^{commit}
+    ```
+
+    In the above, it is getting the commitID of "main" branch.
+
+
+   Next, it checks out to that CommitID it found in the previous step,
+
+   ```
+   git checkout -f <CommitID>
+   ```
+
+   
+   
+
+   
+   
+
+   
 
 
    
