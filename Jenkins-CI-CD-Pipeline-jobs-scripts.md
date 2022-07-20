@@ -202,6 +202,9 @@ sudo apt-get install -y kubectl
 
 * Copy the file "~/.kube/config" or its contents from K8s master to $HOME/.kube.
 
+* Create namespace for deployments; each environment can have its own namespace setup in K8s.
+
+```kubectl create namespace dev```
    
 ***
 
