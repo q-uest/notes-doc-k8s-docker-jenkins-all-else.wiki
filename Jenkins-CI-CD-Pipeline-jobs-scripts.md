@@ -185,6 +185,84 @@ sudo apt-get install trivy
 1. Perform a Security scan/check against the image with Trivy.
 1. Deploy the application in Dev environment.
 
+
+jenkinsfile:
+
+```
+pipeline {
+
+  agent any 
+  environment 
+  {
+		
+		TRIVY_CRITICAL_THRES=333
+		NEXUS_REG_IP='10.182.0.16'
+		NEXUS_REG_PORT=8082
+		DOCK_IMG_NAME="${NEXUS_REG_IP}:${NEXUS_REG_PORT}/appointme-admin-api:${BUILD_NUMBER}"
+		date_format = new Date().format('dd-MM-yy-HHmm')
+			
+  }
+  stages 
+  {
+    stage("Create Docker image") 
+      {
+    
+      steps {
+      
+        withCredentials([usernamePassword(credentialsId: 'nexus-secret', passwordVariable: 'pass', usernameVariable: 'username')]) 
+        {
+      
+              sh '''
+                sudo docker build -t ${DOCK_IMG_NAME} .
+                sudo docker login -u ${username} -p ${pass} ${NEXUS_REG_IP}:${NEXUS_REG_PORT}
+                sudo docker push ${DOCK_IMG_NAME}
+                
+                '''
+		     }
+
+       }
+       }
+       
+  stage("Trivy Docker scan") 
+  {
+    steps 
+    {
+     sh '''
+     
+
+              
+              ## Look for the string "Total: [0-9]" 
+              ##############
+
+	      sudo trivy image ${DOCK_IMG_NAME} 2>/dev/null |grep "Total: [0-9]" 
+
+
+              # For loop is used as there were cases it returned multiple lines having the search string, one for the app image and another for the base 
+              # image or something ; returns 1 for failure if the "Critical" number is more than the threshold
+              ###############
+
+	      for TH in `sudo trivy image ${DOCK_IMG_NAME} 2>/dev/null |grep "Total: [0-9]" |cut -d ":" -f7|cut -d ")" -f1`
+	      do
+                  if [ -z "${TH}" ] || [ $TH -gt ${TRIVY_CRITICAL_THRES} ]
+	          then   
+	              echo "FAILED:Critical: "${TH} " has Crossed the Critical Threshold Limit of "${TRIVY_CRITICAL_THRES} !!!!!
+		      exit 1
+	          fi
+	      done
+	      
+	      '''
+ 
+     }
+    }  
+	     
+   }
+  }
+```
+
+
+
+
+
 ***
 
 
