@@ -259,15 +259,15 @@ pipeline {
      
 
               
-              ## Look for the string "Total: [0-9]" 
+              ## Grep for the string "Total: [0-9]" 
               ##############
 
 	      sudo trivy image ${DOCK_IMG_NAME} 2>/dev/null |grep "Total: [0-9]" 
 
 
-              # For loop is used as there were cases it returned multiple lines having the search string, one for 
+              # "for" loop is used as there were cases it returned multiple lines having the search string, one for 
               # the app image and another for the base image ; 
-              # returns 1 for failure if the "Critical" number is more than the Defined threshold limit in the env section above.
+              # Returns exit status "1" for failure, if the "Critical" number is more than the Defined threshold limit in the env section above.
               ###############
 
 	      for TH in `sudo trivy image ${DOCK_IMG_NAME} 2>/dev/null |grep "Total: [0-9]" |cut -d ":" -f7|cut -d ")" -f1`
