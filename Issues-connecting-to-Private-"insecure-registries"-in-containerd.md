@@ -19,11 +19,11 @@ Check the below, if any of the above errors were received to fix them [IT DOES N
   docker login 10.182.0.16:8082  -u admin -p admin
   ```
 
-2) If the above one is not working or connectable, check the the registry connect string provided in the "insecure-registries" as below:
+2) If the above one is not working or connectable, check the the registry connect string provided for "insecure-registries" as below in /etc/docker/daemon.json.
   
   "insecure-registries" : ["10.182.0.16:8082"] 
 
-3) Did you make any changes to the above files, Restart the Docker service before retrying anything.
+3) Did you make any of the changes above, Restart the Docker service before retrying anything.
  
   ```
   systemctl restart docker
@@ -38,10 +38,9 @@ Check the below, if any of the above errors were received to fix them [IT DOES N
     endpoint = ["http://10.182.0.16:8082"]
 ```
 
-5) if you make any changes to the above config file, Restart the Containerd service.
+5) Restart the Containerd service., if you make any changes to the above config file.
 
-
-6) Create kubernetes secret object 
+6) Create kubernetes secret object & pass it on as "imagePullSecrets" in your deployment/pod manifest files.
 
    ```
    kubectl create secret generic regcred     --from-file=.dockerconfigjson=/root/.docker/config.json     --type=kubernetes.io/dockerconfigjson
