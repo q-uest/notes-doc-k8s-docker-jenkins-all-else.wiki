@@ -45,9 +45,11 @@
  
 * [Kubernetes Best Practices](https://cloud.google.com/blog/products/containers-kubernetes/your-guide-kubernetes-best-practices?utm_source=googleblog&utm_medium=leftrail&utm_campaign=kubernetes_best_practices)
 
-Keys: ++containerd++private docker registry++nexus Docker private registry++insecure registries with Containerd++Docker insecure registries++issues with containerd++issues with private docker registry++insecure registry with containerd++containerd with insecure registry++
 
 * [Connecting to Private (Nexus) Docker Registry with Containerd/Docker in later versions of Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Issues-connecting-to-Private-%22insecure-registries%22-in-containerd-docker)
+
+  Keys: ++containerd++private docker registry++nexus Docker private registry++insecure registries with Containerd++Docker insecure registries++issues with containerd++issues with private docker registry++insecure registry with containerd++containerd with insecure registry++
+
 
 ## Storage
 
