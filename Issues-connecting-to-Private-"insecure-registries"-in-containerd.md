@@ -11,7 +11,7 @@ Failed to pull image "10.182.0.16:8082/appointme-admin-api:34": rpc error: code 
 Failed to pull image "10.182.0.16:8082/appointme-admin-api:33": rpc error: code = Unknown desc = failed to pull and unpack image "10.182.0.16:8082/appointme-admin-api:33": failed to resolve reference "10.182.0.16:8082/appointme-admin-api:33": pulling from host 10.182.0.16:8082 failed with status code [manifests 33]: 401 Unauthorized
 
 
-Check the below, if any of the above errors were received to fix them:
+Check the below, if any of the above errors were received to fix them [IT DOES NOT HAVE TO BE EXECUTED ON ALL THE NODES OF A K8S CLUSTER; RUNNING THE STEP ON MASTER NODE WILL BE ENOUGH; THE SECRET OBJECT IN K8S WILL BE USED BY THE NODES WHICH TAKES CARE OF THE AUTHENTICATION PART OF IT ]:
 
 1)Make sure the private repository is connectable from "docker"
 
@@ -19,7 +19,7 @@ Check the below, if any of the above errors were received to fix them:
   docker login 10.182.0.16:8082  -u admin -p admin
   ```
 
-2) If the above one is not working or connectable, check the the registry connect string is provided in the "insecure-registries" as below:
+2) If the above one is not working or connectable, check the the registry connect string provided in the "insecure-registries" as below:
   
   "insecure-registries" : ["10.182.0.16:8082"] 
 
