@@ -198,14 +198,14 @@ You would see an entry having Nginx host's IP address @/root/.docker/config.json
 ***
 
 
-### Kubernetes versions > 1.19
+### Kubernetes versions > 1.19 that are using "containerd":
 
 Kubernetes version 1.19+ and COS/Ubuntu images based on containerd for GKE nodes. Before the 1.19 version Kubernetes used to use Docker for building images, but now it uses containerd. More details could be found in the official [Google Cloud documentation](https://cloud.google.com/kubernetes-engine/docs/concepts/using-containerd).
 
 Reference:
 https://stackoverflow.com/questions/67723381/how-to-put-self-signed-certificate-to-each-node-of-gke-cluster/67724696#67724696
 
-The following are the commands to be executed on both master & slave nodes,
+The following are the commands to be executed on both master & slave nodes to copy/update the certificate:
 
 ```
 sudo mkdir /usr/local/share/ca-certificates/extra
