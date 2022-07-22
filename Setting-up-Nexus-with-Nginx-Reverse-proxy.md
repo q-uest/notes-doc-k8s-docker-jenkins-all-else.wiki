@@ -217,7 +217,7 @@ nsenter --target 1 --mount systemctl restart containerd
 
 Note:
 
-The above steps specific to the "containerd" only won't be enough here, you should be able to execute "docker login" also without issues on ALL the nodes and provide the K8s Secret object created from the docker's  config.json above. Otherwise, it will throw errors like the below:
+All the steps including the ones pertaining to "docker" also should have been executed  on ALL the nodes, create and provide the K8s Secret object (created from the docker's  config.json above). Otherwise, it will throw errors like the below:
 
 ```
 Failed to pull image "34.125.112.64/appointme-admin-api:34": rpc error: code = Unknown desc = failed to pull and unpack image "34.125.112.64/appointme-admin-api:34": failed to resolve reference "34.125.112.64/appointme-admin-api:34": pulling from host 34.125.112.64 failed with status code [manifests 34]: 401 Unauthorized
