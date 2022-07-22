@@ -22,6 +22,7 @@
 * [SonarQube Post-Installation/configuraiton Step](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-post-installation-mandatory-step)
 
 [ **Keys:** ++sonarqube does not respond++post-install issues sonarqube++sonarqube post-install issues++sonarqube postinstall issues++ sonarqube post install++webhook++sonarqube webhook++ ]
+
 ## Kubernetes 
 
 * ### [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
@@ -46,7 +47,7 @@
 
 Keys: ++containerd++private docker registry++nexus Docker private registry++insecure registries with Containerd++Docker insecure registries++issues with containerd++issues with private docker registry++insecure registry with containerd++containerd with insecure registry++
 
-* [ Connecting to Private Docker Registry with Containerd in later versions of Kubernetes] (https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Issues-connecting-to-Private-%22insecure-registries%22-in-containerd)
+* [Connecting to Private Docker Registry with Containerd in later versions of Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Issues-connecting-to-Private-%22insecure-registries%22-in-containerd)
 
 ## Storage
 
