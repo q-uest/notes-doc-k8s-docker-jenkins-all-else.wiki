@@ -217,7 +217,7 @@ nsenter --target 1 --mount systemctl restart containerd
 
 Note:
 
-All the steps including the ones pertaining to "docker" also should have been executed  on ALL the nodes. 
+All the steps including the ones pertaining to "docker" also should have been executed  without any fail on ALL the nodes. 
 It is also important to create and provide the K8s Secret object (created from the docker's  config.json above) while creating deployments/pods. Otherwise, it will throw errors like the below:
 
 ```
