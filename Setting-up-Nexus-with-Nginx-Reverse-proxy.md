@@ -180,15 +180,20 @@ docker pull 34.67.194.116/appointme-admin-api:129
 
 ### Perform the below step to make it work with Kubernetes versions < 1.19 only:
 
-1. Make sure the Reverse proxy's IP address/domain is also added to "insecure-registries" in "/etc/docker/daemon.json".
+1. DO NOT need add  the Reverse proxy's IP address/domain to "insecure-registries" in "/etc/docker/daemon.json".
 
-1. Create Kubernetes Secret 
+1. Just Create Kubernetes Secret 
 
 In order to pull images through Kubernetes, create a kubernetes secret from the Dockerr's config.json as below. Otherwise, you may end up getting errors like ""unauthorized: authentication required" :
 
 ```
 kubectl create secret generic regcred     --from-file=.dockerconfigjson=/root/.docker/config.json     --type=kubernetes.io/dockerconfigjson
 ```
+
+Note:
+
+You would see an entry having Nginx host's IP address @/root/.docker/config.json.
+
 
 ***
 
@@ -212,7 +217,11 @@ nsenter --target 1 --mount systemctl restart containerd
 
 Note:
 
-** For the K8s versions which still use Docker containers, Pass on the secret with "imagePullSecrets" as below;  otherwise "imagePullSecrets" in the below manifest is NOT required.**
+The above steps specific to the "containerd" only won't be enough here, you should be able to execute "docker login" also without issues on ALL the nodes and provide the K8s Secret object created from the docker's  config.json above. Otherwise, it will throw errors like the below:
+
+```
+Failed to pull image "34.125.112.64/appointme-admin-api:34": rpc error: code = Unknown desc = failed to pull and unpack image "34.125.112.64/appointme-admin-api:34": failed to resolve reference "34.125.112.64/appointme-admin-api:34": pulling from host 34.125.112.64 failed with status code [manifests 34]: 401 Unauthorized
+```
 
 ```
 apiVersion: apps/v1
