@@ -1,5 +1,11 @@
 
-Configure Jenkins master to get to access the GKE cluster (without "gcloud" installed on it) 
+# Configure Jenkins master to get to access the GKE cluster (without "gcloud" installed on it) 
+
+
+https://ahmet.im/blog/authenticating-to-gke-without-gcloud/
+
+
+***
 
 Go to Cloud Shell and execute the commands like the below:
 
