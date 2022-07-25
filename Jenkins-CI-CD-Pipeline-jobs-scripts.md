@@ -148,7 +148,10 @@ Pre-requisites:
     for example)
  1. Create a credential called "nexus-secret" (to connect to the Docker repo) on Jenkins Master.
  1. Install Trivy on build server for security scanning.
- 1. Install kubectl on Jenkins master
+ 1. Install kubectl on Jenkins master & copy kubeconfig file. in case of using GKE clusters, follow the document 
+    https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Configure-Client-Jenkins-Master--node-to-Access-GKE-cluster-over-Internet
+ 
+
 
 
 ***
@@ -212,12 +215,14 @@ sudo apt-get install -y kubectl
 1. Copy the image onto Nexus private Repository.
 1. Perform a Security scan/check against the image with Trivy.
 1. Deploy the application in Dev environment.
+1. Change/Update the image tag to include the string "-DEV".
 
 
 jenkinsfile:
 
 ```
-pipeline {
+pipeline 
+{
 
   agent any 
   environment 
@@ -226,66 +231,107 @@ pipeline {
 		TRIVY_CRITICAL_THRES=333
 		NEXUS_REG_IP='10.182.0.16'
 		NEXUS_REG_PORT=8082
-		DOCK_IMG_NAME="${NEXUS_REG_IP}:${NEXUS_REG_PORT}/appointme-admin-api:${BUILD_NUMBER}"
+		
+		REPO_NAME="appointme-admin-api"
+		DOCK_IMG_NAME="${NEXUS_REG_IP}:${NEXUS_REG_PORT}/${REPO_NAME}:${BUILD_NUMBER}"
+		
+		// K8S_IMG_NAME needed by the SED command to replace a literal value in the template with a new image (with "slace" as part of it)  //
+                K8S_IMG_NAME="${NEXUS_REG_IP}:${NEXUS_REG_PORT}\\/${REPO_NAME}:${BUILD_NUMBER}"
+		
+		//The image deployed in DEV should have the tag updated to include the string DEV  //
+		ADD_DEV_TAG="${DOCK_IMG_NAME}"+"-DEV"
+		DEV_TAGGED_IMGLST="$HOME/workspace/dev-param.lst"
+		
+		
 		date_format = new Date().format('dd-MM-yy-HHmm')
 			
-  }
+   }
+
   stages 
   {
-    stage("Create Docker image") 
-      {
-    
-      steps {
-      
-        withCredentials([usernamePassword(credentialsId: 'nexus-secret', passwordVariable: 'pass', usernameVariable: 'username')]) 
+        stage("Create Docker image") 
         {
+    
+            steps 
+            {
       
-              sh '''
-                sudo docker build -t ${DOCK_IMG_NAME} .
-                sudo docker login -u ${username} -p ${pass} ${NEXUS_REG_IP}:${NEXUS_REG_PORT}
-                sudo docker push ${DOCK_IMG_NAME}
+                withCredentials([usernamePassword(credentialsId: 'nexus-secret', passwordVariable: 'pass', usernameVariable: 'username')]) 
+                {
+      
+                  sh '''
+                   sudo docker build -t ${DOCK_IMG_NAME} .
+                   sudo docker login -u ${username} -p ${pass} ${NEXUS_REG_IP}:${NEXUS_REG_PORT}
+                   sudo docker push ${DOCK_IMG_NAME}
                 
-                '''
-		     }
-
-       }
-       }
+                   '''
+		        }
+            }
+        }
        
-  stage("Trivy Docker scan") 
-  {
-    steps 
-    {
-     sh '''
+       stage("Trivy Docker scan") 
+       {
+            steps 
+            {
+               sh '''
      
-
-              
-              ## Grep for the string "Total: [0-9]" 
-              ##############
-
-	      sudo trivy image ${DOCK_IMG_NAME} 2>/dev/null |grep "Total: [0-9]" 
-
-
-              # "for" loop is used as there were cases it returned multiple lines having the search string, one for 
-              # the app image and another for the base image ; 
-              # Returns exit status "1" for failure, if the "Critical" number is more than the Defined threshold limit in the env section above.
-              ###############
-
-	      for TH in `sudo trivy image ${DOCK_IMG_NAME} 2>/dev/null |grep "Total: [0-9]" |cut -d ":" -f7|cut -d ")" -f1`
-	      do
-                  if [ -z "${TH}" ] || [ $TH -gt ${TRIVY_CRITICAL_THRES} ]
-	          then   
-	              echo "FAILED:Critical: "${TH} " has Crossed the Critical Threshold Limit of "${TRIVY_CRITICAL_THRES} !!!!!
-		      exit 1
-	          fi
-	      done
+	            sudo trivy image ${DOCK_IMG_NAME} 2>/dev/null |grep "Total: [0-9]" 
+	            for TH in `sudo trivy image ${DOCK_IMG_NAME} 2>/dev/null |grep "Total: [0-9]" |cut -d ":" -f7|cut -d ")" -f1`
+	            do
+                    if [ -z "${TH}" ] || [ $TH -gt ${TRIVY_CRITICAL_THRES} ]
+	                then   
+	                  echo "FAILED:Critical: "${TH} " has Crossed the Critical Threshold Limit of "${TRIVY_CRITICAL_THRES} !!!!!
+		            exit 1
+	                fi
+	           done
 	      
-	      '''
+	           '''
  
-     }
-    }  
+            }
+        }  
 	     
-   }
-  }
+   
+
+        stage("Deploy into Dev")
+        {
+            steps
+            {
+       
+                echo "K8S_IMG_NAME=${K8S_IMG_NAME}"
+                sh '''
+                sed  's/<NEW_IMAGE_NAME>/'${K8S_IMG_NAME}'/g' k8s-deploy-template.yml > k8-deploy.yaml
+                kubectl apply -f k8-deploy.yaml -n dev
+	  
+	            # Add a check to see the APP is working
+	            #######
+	  
+	            '''
+	           
+	   
+	           
+	            withCredentials([usernamePassword(credentialsId: 'nexus-secret', passwordVariable: 'pass', usernameVariable: 'username')]) 
+                {
+                    sh '''
+		  
+		            # Add a new tag to the deployed image in Nexus repository to mark it has been rolled out to Dev 
+	                #########
+	  
+                    sudo docker login -u ${username} -p ${pass} ${NEXUS_REG_IP}:${NEXUS_REG_PORT}
+                    sudo docker tag $DOCK_IMG_NAME ${ADD_DEV_TAG}
+		            sudo docker push ${ADD_DEV_TAG}
+	             echo ""
+	             echo "Images that are Deployed onto DEV......."
+		     echo ""
+	             curl http://${username}:${pass}@${NEXUS_REG_IP}:${NEXUS_REG_PORT}/v2/${REPO_NAME}/tags/list |sed 's/,/\\n/g'|sed 's/\\"//g'|grep "\\-DEV" > /tmp/dev-tagged.lst
+		     sed 's/^/'${REPO_NAME}':/g' /tmp/dev-tagged.lst > ${DEV_TAGGED_IMGLST}
+		     cat ${DEV_TAGGED_IMGLST}
+                     '''
+	            }  
+	        }
+        }
+	  
+        
+    }
+}
 ```
 
 
