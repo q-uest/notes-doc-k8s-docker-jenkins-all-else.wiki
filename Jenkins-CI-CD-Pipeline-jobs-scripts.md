@@ -140,9 +140,10 @@ Unit tests/system integration tests are to be performed against the build before
 
 ***
 
-Perform the below while merging the Pull Requests or Direct changes to the main branch
 
-Pre-requisites:
+### Deploy-DEV (fired while merging Pull Requests or Direct changes to the main branch)
+
+**Pre-requisites:**
 
  1. Install Docker on the build machine
  1. Install Nexus on a host or start a Nexus container; Configure a Docker hosted registry there with  HTTP connector enabled on a specific port (8082, 
