@@ -16,6 +16,7 @@ https://github.com/jenkinsci/github-branch-source-plugin/blob/master/docs/github
 
 ## Stage 1) Source Code Analysis:
 
+
 ### SonarQube Basics
 
 This tool contains two components:
@@ -345,8 +346,39 @@ pipeline
 ***
 
 
+### Deploy into QA
+
+**Tasks of this job:**
+
+1. Lists out images (getting it from the text file available at $HOME/workspace/dev-param.lst" which has been generated in the previous step)
+   that have been deployed in DEV and tagged as "-DEV".
+1. Deploy the selected image into QA.
+1. Change/update the deployed image's tag with "-QA" string.
 
 
+Configuring the Job:
+
+* Used Active/Reactive parameter plugin
+* Using the below Groovy script to populate the values to the parameter input.
+
+```
+def command = "cat /var/lib/jenkins/workspace/dev-param.lst"
+def proc = command.execute()
+proc.waitFor()              
+def instances = proc.in.text.readLines()
+return instances
+```
 
 [Deploy-QA.txt](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/files/9178920/Deploy-QA.txt)
+
+![image](https://user-images.githubusercontent.com/33920550/180721888-ec0b496b-a5ff-419c-9d2b-e55ade0193cd.png)
+
+![image](https://user-images.githubusercontent.com/33920550/180722137-32265f8e-4b3f-47db-9095-d709dda86694.png)
+
+
+![image](https://user-images.githubusercontent.com/33920550/180722299-14320111-a0b2-4bab-b123-2f4440ebefb3.png)
+
+
+![image](https://user-images.githubusercontent.com/33920550/180722391-9129309a-4f65-4b5d-8300-1cee65f79481.png)
+
 
