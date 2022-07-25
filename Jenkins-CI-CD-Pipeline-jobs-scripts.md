@@ -348,5 +348,6 @@ pipeline
 
 ```
 
-[Deploy-QA.txt](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/files/9178904/Deploy-QA.txt)
+
+[Deploy-QA.txt](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/files/9178920/Deploy-QA.txt)
 
