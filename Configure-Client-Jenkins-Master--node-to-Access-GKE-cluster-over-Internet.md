@@ -33,9 +33,12 @@ gcloud iam service-accounts keys create sa-private-key.json     --iam-account=gk
 
 
 
-```
 Replace the "CLUSTER NAME" & "ZONE NAME" with the values of the desired cluster.
+
+```
 GET_CMD="gcloud container clusters describe <CLUSTER NAME> --zone=<ZONE NAME>"
+
+e.g:
 
 GET_CMD="gcloud container clusters describe cost-optimized-cluster-1 --zone=us-central1-c"
 ```
