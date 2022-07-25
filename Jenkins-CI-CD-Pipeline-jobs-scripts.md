@@ -369,6 +369,10 @@ def instances = proc.in.text.readLines()
 return instances
 ```
 
+### Pipeline script for Deploy-QA job:
+
+https://github.com/q-uest/tesst-appointme/blob/main/jenkinsfile-qa-deploy
+
 [Deploy-QA.txt](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/files/9178920/Deploy-QA.txt)
 
 ![image](https://user-images.githubusercontent.com/33920550/180721888-ec0b496b-a5ff-419c-9d2b-e55ade0193cd.png)
