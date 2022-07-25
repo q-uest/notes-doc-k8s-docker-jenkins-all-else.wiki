@@ -84,14 +84,14 @@ Add the below lines to "/etc/containerd/config.toml" to connect to insecure priv
 without this, you would end up getting the below errors:
 
 
--------------------------
+
 
 **Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "a757f0401348019dff86e0fa45723620742eef98bc01ced00eb825405027321a": failed to find plugin "loopback" in path [/opt/cni/bin]**
 
-------------------------
+
+
 **Failed to pull image "10.182.0.16:8082/appointme-admin-api:32-DEV": rpc error: code = Unknown desc = failed to pull and unpack image "10.182.0.16:8082/appointme-admin-api:32-DEV": failed to resolve reference "10.182.0.16:8082/appointme-admin-api:32-DEV": failed to do request: Head "https://10.182.0.16:8082/v2/appointme-admin-api/manifests/32-DEV": http: server gave HTTP response to HTTPS client**
 
-------------------------
 
 ```
 [plugins."io.containerd.grpc.v1.cri".registry.mirrors."10.182.0.16:8082"]
