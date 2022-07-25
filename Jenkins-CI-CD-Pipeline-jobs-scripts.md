@@ -354,6 +354,7 @@ pipeline
    that have been deployed in DEV and tagged as "-DEV".
 1. Deploy the selected image into QA.
 1. Change/update the deployed image's tag with "-QA" string.
+1. Get the list of images with the tags "-DEV-QA" and write into a file called, ~/workspace/qa-images.lst for the next job for production deployment.
 
 
 Configuring the Job:
