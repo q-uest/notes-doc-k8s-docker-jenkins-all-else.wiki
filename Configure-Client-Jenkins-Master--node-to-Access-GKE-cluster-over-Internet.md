@@ -7,7 +7,8 @@ https://ahmet.im/blog/authenticating-to-gke-without-gcloud/
 
 ***
 
-Go to Cloud Shell and execute the commands like the below:
+Invoke "Cloud Shell Terminal" and perform the below steps:
+
 
 1) Create a ServiceAccount
 
@@ -64,11 +65,12 @@ This kubeconfig.yaml file does not contain secrets such as your credentials. It 
 
 Note that you can actually rotate both this master IP address and CA certificate by [triggering a manual rotation](https://cloud.google.com/kubernetes-engine/docs/how-to/credential-rotation). If you do that, you need to re-generate this file. (This is the only downside to this approach.)
 
+Execute the below on Jenkins master or the client where you would need to access Jenkins:
 
 5) Download kubeconfig.yaml & sa-private-key.json on to Jenkins Build server.
 
 
-6) Create the below shell variables & start using the cluster.
+6) Set the below shell variables & start using the cluster.
 
 ```
 export GOOGLE_APPLICATION_CREDENTIALS=service-account-key.json
