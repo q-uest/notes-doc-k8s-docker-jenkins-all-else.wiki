@@ -130,6 +130,7 @@ helm list
 ```
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+
 v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
 
@@ -137,6 +138,7 @@ When the above release upgrade performed, the pods of the first revision get del
 
 
 NAME                           READY   STATUS        RESTARTS   AGE
+
 v1-charname-667f9dcd99-d5jjm   1/1     Terminating   0          4m30s
 v1-charname-67668f8c86-mt9p5   1/1     Running       0          12s
 
@@ -154,6 +156,7 @@ kubectl get pod
 ```
 
 NAME                           READY   STATUS    RESTARTS   AGE
+
 v1-charname-67668f8c86-mt9p5   1/1     Running   0          15m
 v2-charname-79474b596-9v5hw    1/1     Running   0          14s
 
@@ -170,6 +173,7 @@ For the purpose of this testing, we going to change the Service's Port# (of the 
 This is how it looks currently,
 
 NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+
 kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h14m
 v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   27m
 **v2-charname   ClusterIP   10.52.4.239   <none>        5050/TCP   8m14s**
@@ -183,6 +187,7 @@ helm upgrade v2 ./appointme/
 ```
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+
 v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
 v2      default         2               2022-07-26 20:51:51.463431901 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
@@ -190,6 +195,7 @@ v2      default         2               2022-07-26 20:51:51.463431901 +0000 UTC 
 It does not do anything to Pods, but the Service (of v2 release).
 
 NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+
 kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h21m
 v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   33m
 **v2-charname   ClusterIP   10.52.4.239   <none>        6060/TCP   14m**
@@ -212,6 +218,7 @@ helm list
 
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+
 v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
 v2      default         3               2022-07-26 20:57:46.29738599 +0000 UTC  deployed        charname-0.1.0  1.16.0     
 
@@ -223,6 +230,7 @@ kubectl get svc
 ```
 
 NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+
 kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h27m
 v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   39m
 ***v2-charname   ClusterIP   10.52.4.239   <none>        5050/TCP   20m***
