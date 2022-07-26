@@ -16,22 +16,6 @@
    sudo mv ./linux-amd64/helm /usr/local/bin/helm
 ```
 
-* Add Jenkins to Helm Charts Repo:
-
-```
-  helm repo add jenkinsci https://charts.jenkins.io
-  helm repo list
-  helm repo update
-```
-
-
-* Get Chart Name by Searching Repo for Jenkins &  Pull/Download scripts:
-
-```
-  helm search repo jenkinsci  
-  helm pull jenkinsci/jenkins
-```
-
 ====
 
 * Create Helm Chart for the application:
@@ -53,6 +37,7 @@ helm create nginx
 
 **This generates templates in the current working directory under a directory name, "nginx"**
 
+***
 
 * Install/Rollout Release to K8s cluster:
 
@@ -66,7 +51,7 @@ helm install frstrel ./nginx
 **This renders the values, generates manifest files (if none is there in the given path) and executes the same onto the cluster.**
 
 
-* List the existing Helm Releases in the current Namespace(qa):
+* List the already existing Helm Releases in the current Namespace(qa):
 
 ```
 helm list
@@ -99,7 +84,9 @@ replicaset.apps/frstrel-nginx-78d694b884   1         1         1       85s
 ```
 
 **Note:**
-The Release_Name is prefixed with the objects created by the Helm Chart.
+The Release_Name & the chart name (given in Charts.yaml) are prefixed with the objects created by the Helm Chart.
+
+***
 
 * Generating templates
 
@@ -116,6 +103,9 @@ The objects will be named with the concatenation of the given (release) Name  an
 ```
 
 **This renders the templates **
+
+
+***
 
 * Rollback
 
@@ -172,6 +162,7 @@ replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1
 
 This command rolls-back not only the deployments, but also the application level changes done (like changing the port#)
 
+***
 
 ** Made another revision/change to the service's port, this time, changing the port# from 90 to 9090  in "values.yaml"**
 
@@ -224,7 +215,7 @@ REVISION        UPDATED                         STATUS          CHART           
 4               Sun Feb 13 07:18:01 2022        deployed        nginx-0.2.0     1.17.0          Rollback to 1
 ```
 
-
+***
 
 * Uninstall/Delete Releases
 
@@ -237,6 +228,7 @@ REVISION        UPDATED                         STATUS          CHART           
  helm del frstrel
 ```
 
+***
 
 * Command to Upgrade a Release, only if it is there already, else Install it:
 
@@ -244,3 +236,21 @@ helm upgrade --install firsthelm ./nginx
 
 This command is very helpful to use from your ci/cd pipelines....
 
+***
+
+
+* Add Jenkins to Helm Charts Repo:
+
+```
+  helm repo add jenkinsci https://charts.jenkins.io
+  helm repo list
+  helm repo update
+```
+
+
+* Get the Chart Name by Searching the Repo for Jenkins which only could be used to pass on to the pull command  to Download scripts:
+
+```
+  helm search repo jenkinsci  
+  helm pull jenkinsci/jenkins
+```
