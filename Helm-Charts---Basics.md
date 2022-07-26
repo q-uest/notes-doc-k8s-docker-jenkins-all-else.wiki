@@ -45,13 +45,12 @@ helm create nginx
 ``` 
 helm install <RELEASE_NAME> <HELM-CHART-PATH>
 helm install frstrel ./nginx
-
 ```
 
 **This renders the values, generates manifest files (if none is there in the given path) and executes the same onto the cluster.**
 
 
-* List the already existing Helm Releases in the current Namespace(qa):
+* List the Helm Releases in the current Namespace(qa):
 
 ```
 helm list
@@ -85,6 +84,27 @@ replicaset.apps/frstrel-nginx-78d694b884   1         1         1       85s
 
 **Note:**
 The Release_Name & the chart name (given in Charts.yaml) are prefixed with the objects created by the Helm Chart.
+
+***
+
+**Example 2**
+
+Passing the "image name" and the "tag name" which will over-ride what is provided in values.yaml. Here the release name is, "v1". The CHART & APP VERSION (getting to see in the output of the "helm list") are derived from the Chart.yaml.
+
+
+
+```
+helm install v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=92-DEV ./appointme/
+```
+
+
+```
+helm list
+```
+
+NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+v1      default         1               2022-07-26 19:28:59.375554975 +0000 UTC deployed        charname-0.1.0  1.16.0     
+
 
 ***
 
@@ -134,6 +154,8 @@ replicaset.apps/frstrel-nginx-78d694b884     1         1         1       8h
 replicaset.apps/secondrel-nginx-5ffc7cddc8   1         1         1       28s
 
 ```
+
+There are currently 2 releases installed. 
 
 **For this test, edit "values.yaml" in the chart directory to change the container's port# now from 8080 to 90**. 
 
