@@ -104,9 +104,14 @@ The Release_Name is prefixed with the objects created by the Helm Chart.
 * Generating templates
 
 ```
+
+Usage:  helm template [NAME] [CHART] [flags]
+
 helm template <release_name> <helm-chart-path>
 
 helm template newrel ./nginx
+
+The objects will be named with the concatenation of the given (release) Name  and the Chart name specified in the "Chart.yaml" in the given path (.nginx above).
 
 ```
 
