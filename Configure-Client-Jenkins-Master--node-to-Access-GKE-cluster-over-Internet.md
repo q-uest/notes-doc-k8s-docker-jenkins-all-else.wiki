@@ -98,3 +98,13 @@ without this, you would end up getting the below errors:
 [plugins."io.containerd.grpc.v1.cri".registry.mirrors."10.182.0.16:8082"]
   endpoint = ["http://10.182.0.16:8082"]
 ```
+
+
+
+7) Restart the Containerd service., if you make any changes to the above config file.
+
+8) Create kubernetes secret object & pass it on as "imagePullSecrets" in your deployment/pod manifest files.
+
+   ```
+   kubectl create secret generic regcred     --from-file=.dockerconfigjson=/root/.docker/config.json     --type=kubernetes.io/dockerconfigjson
+   ```
