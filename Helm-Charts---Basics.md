@@ -103,6 +103,7 @@ In the above, passing the "image name" and the "tag name" which will over-ride w
 helm list
 ```
 
+
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
 
 v1      default         1               2022-07-26 20:18:13.231983769 +0000 UTC deployed        charname-0.1.0  1.16.0     
@@ -112,6 +113,7 @@ kubectl get pod
 ```
 
 NAME                           READY   STATUS    RESTARTS   AGE
+
 v1-charname-667f9dcd99-d5jjm   1/1     Running   0          3m46s
 
 
