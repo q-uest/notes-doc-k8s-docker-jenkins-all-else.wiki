@@ -87,7 +87,7 @@ The Release_Name & the chart name (given in Charts.yaml) are prefixed with the o
 
 ***
 
-** Install/Upgrade a Helm Release **
+Install/Upgrade a Helm Release
 
 
 Install first Revision of a release:
@@ -96,7 +96,7 @@ Install first Revision of a release:
 helm install v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=91-DEV ./appointme/
 ```
 
-In the above, passing the "image name" and the "tag name" which will over-ride what is provided in values.yaml. Here the release name is, "v1". The CHART & APP VERSION (getting to see in the output of the "helm list") are derived from the Chart.yaml.
+In the above, passing the "image name" and the "tag name" which will over-ride what is provided in values.yaml. Here the release name is, "v1". The CHART and APP VERSION (getting to see in the output of the "helm list") are derived from the Chart.yaml.
 
 
 ```
