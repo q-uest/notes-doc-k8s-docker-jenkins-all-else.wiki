@@ -13,6 +13,8 @@
 * [Jenkins on Kubernetes cluster - issues](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Launch-Jenkins-on-Kubernetes---Use-%22PodTemplate%22-as-a-WorkAround)
 
   **Keys:**++issues jnlp container++using podTemplate++workaround jnlp issues++
+
+* [Use customised Jenkins image on Kubernetes](https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-on-Docker-Kubernetes)
    
 
 * [Setting up Nexus with Nginx Reverse proxy](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
