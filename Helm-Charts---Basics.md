@@ -104,6 +104,7 @@ helm list
 ```
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+
 v1      default         1               2022-07-26 20:18:13.231983769 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
 ```
