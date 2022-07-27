@@ -253,7 +253,7 @@ REVISION        UPDATED                         STATUS          CHART           
 ***
 
 
-### Rollback the 2nd revision of the release (called, v2) to Revision#1.
+### Rollback the 2nd revision of the release (called, v2) to its Revision#1.
 
 Usage:
 helm rollback <RELEASE> [REVISION] [flags]
