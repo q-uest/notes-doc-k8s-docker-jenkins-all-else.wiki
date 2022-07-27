@@ -93,7 +93,7 @@ The Release_Name & the chart name (given in Charts.yaml) are prefixed with the o
 ### Install first Revision of a release:
 
 ```
-helm install v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=91-DEV ./appointme/
+helm install v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=89-DEV ./appointme/
 ```
 
 In the above, passing the "image name" and the "tag name" which will over-ride what is provided in values.yaml. Here the release name is, "v1". The CHART and APP VERSION (getting to see in the output of the "helm list") are derived from the Chart.yaml.
@@ -101,29 +101,25 @@ In the above, passing the "image name" and the "tag name" which will over-ride w
 
 ```
 helm list
-```
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
 
-v1      default         1               2022-07-26 20:18:13.231983769 +0000 UTC deployed        charname-0.1.0  1.16.0
-
+v1      default         1               2022-07-27 08:17:37.974960453 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
 ```
 kubectl get pod
 
 
-
-NAME                         READY STATUS RESTARTS AGE
-v1-charname-667f9dcd99-d5jjm 1/1   Running  0      3m46s
+NAME                          READY   STATUS    RESTARTS   AGE
+v1-charname-9df648d74-7tq4k   1/1     Running   0          88s
 
 ```
 
 Upgrade the v1 Release (Revision 2):
 
 ```
-helm upgrade v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=92-DEV ./appointme/
+helm upgrade v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=90-DEV ./appointme/```
 ```
-
 
 In the above new revision's (of the release - V1) image has been changed (from 91-DEV to 92-DEV as given in "image.tag" above)
 
@@ -131,20 +127,19 @@ In the above new revision's (of the release - V1) image has been changed (from 9
 ```
 helm list
 
-
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
-
-v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
-
+v1      default         2               2022-07-27 08:20:05.083021034 +0000 UTC deployed        charname-0.1.0  1.16.0   
 ```
 
 When the above release upgrade performed, the pods of the first revision get deleted and new pods of revision#2 get created.
 
 
 ```
-NAME                           READY   STATUS        RESTARTS   AGE
-v1-charname-667f9dcd99-d5jjm   1/1     Terminating   0          4m30s
-v1-charname-67668f8c86-mt9p5   1/1     Running       0          12s
+
+kubectl get pod
+
+NAME                           READY   STATUS    RESTARTS   AGE
+v1-charname-5c5d4b8544-zjtxl   1/1     Running   0          88s
 ```
 
 ***
@@ -152,20 +147,30 @@ v1-charname-67668f8c86-mt9p5   1/1     Running       0          12s
 ### Install New Release
 
 ```
-helm install v2 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=90-DEV-QA ./appointme/
+helm install v2 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=91-DEV ./appointme/
 ```
 
+List Helm Release:
+
 ```
-kubectl get pod
+helm list
+
+NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+v1      default         2               2022-07-27 08:20:05.083021034 +0000 UTC deployed        charname-0.1.0  1.16.0     
+v2      default         1               2022-07-27 08:23:02.548161022 +0000 UTC deployed        charname-0.1.0  1.16.0     
+```
+
+List Pods:
+
+```
+kubectl get pod 
 
 NAME                           READY   STATUS    RESTARTS   AGE
-
-v1-charname-67668f8c86-mt9p5   1/1     Running   0          15m
-v2-charname-79474b596-9v5hw    1/1     Running   0          14s
-
+v1-charname-5c5d4b8544-zjtxl   1/1     Running   0          54m
+v2-charname-65ccbd6bc6-kws64   1/1     Running   0          51m
 ```
 
-Now, both the releases are running in parallel in the cluster. 
+Now, both the releases are running in parallel on the cluster. 
 
 ***
 
@@ -173,40 +178,71 @@ Now, both the releases are running in parallel in the cluster.
 ### Rollback
 
 
-For the purpose of this testing, we going to change the Service's Port# (of the second release) of the ClusterIP from 5050 to 6060.
+For the purpose of this testing, we going to change the Service's Port# (of the second release) of the ClusterIP from 6060 to 7070.
 
-This is how it looks currently,
+This is how the services look currently before the planned change:
 
 
 ```
-NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
-
-kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h14m
-v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   27m
-v2-charname   ClusterIP   10.52.4.239   <none>        5050/TCP   8m14s
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+kubernetes    ClusterIP   10.116.0.1      <none>        443/TCP    3h46m
+v1-charname   ClusterIP   10.116.11.172   <none>        6060/TCP   8m25s
+v2-charname   ClusterIP   10.116.2.141    <none>        6060/TCP   3m
 ```
 
 
-Changed service.port to 6060 in  values.yaml. Let's upgrade the release (v2) and see how it looks like,
+Changed service.port to 7070 in  "values.yaml". Let's upgrade the release (v2) and see how it looks like,
 
 ```
 helm upgrade v2 ./appointme/
 
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+v1      default         2               2022-07-27 08:20:05.083021034 +0000 UTC deployed        charname-0.1.0  1.16.0     
+v2      default         2               2022-07-27 08:29:00.299064941 +0000 UTC deployed        charname-0.1.0  1.16.0     
+```
 
-v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
-v2      default         2               2022-07-26 20:51:51.463431901 +0000 UTC deployed        charname-0.1.0  1.16.0     
+It does not do anything to Pods, but the Service v2-charname's (of v2 release) changed from 6060 to 7070 as below.
 
 ```
-It does not do anything to Pods, but the Service v2-charname's (of v2 release) changed from 5050 to 6060 as below.
+kubectl get svc
+
+
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+
+kubernetes    ClusterIP   10.116.0.1      <none>        443/TCP    4h32m
+v1-charname   ClusterIP   10.116.11.172   <none>        6060/TCP   53m
+v2-charname   ClusterIP   10.116.2.141    <none>        7070/TCP   48m
+```
+
+
+
+
+Helm Release History:
+
+
+
+Release -v1:
 
 ```
-NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+helm history v1
 
-kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h21m
-v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   33m
-v2-charname   ClusterIP   10.52.4.239   <none>        6060/TCP   14m
+REVISION        UPDATED                         STATUS          CHART           APP VERSION     DESCRIPTION     
+1               Wed Jul 27 08:17:37 2022        superseded      charname-0.1.0  1.16.0          Install complete
+2               Wed Jul 27 08:20:05 2022        deployed        charname-0.1.0  1.16.0          Upgrade complete```
+
+```
+
+Release -v2:
+
+```
+helm history v2
+
+
+REVISION        UPDATED                         STATUS          CHART           APP VERSION     DESCRIPTION     
+1               Wed Jul 27 08:23:02 2022        superseded      charname-0.1.0  1.16.0          Install complete
+2               Wed Jul 27 08:29:00 2022        deployed        charname-0.1.0  1.16.0          Upgrade complete
+
 ```
 
 
@@ -214,10 +250,11 @@ v2-charname   ClusterIP   10.52.4.239   <none>        6060/TCP   14m
 ***
 
 
-### Rollback the 2nd revision of the release to Revision#1.
+### Rollback the 2nd revision of the release (called, v2) to Revision#1.
 
 Usage:
 helm rollback <RELEASE> [REVISION] [flags]
+
 
 ```
 helm rollback v2 1
@@ -225,31 +262,43 @@ helm rollback v2 1
 
 
 ```
+
 helm list
 
 
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+v1      default         2               2022-07-27 08:20:05.083021034 +0000 UTC deployed        charname-0.1.0  1.16.0     
+v2      default         3               2022-07-27 09:21:13.345281686 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
-v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
-v2      default         3               2022-07-26 20:57:46.29738599 +0000 UTC  deployed        charname-0.1.0  1.16.0     
 
 ```
 
-The second release has got 3 revisions so far.
+
+```
+
+helm history v2
+
+
+REVISION        UPDATED                         STATUS          CHART           APP VERSION     DESCRIPTION     
+1               Wed Jul 27 08:23:02 2022        superseded      charname-0.1.0  1.16.0          Install complete
+2               Wed Jul 27 08:29:00 2022        superseded      charname-0.1.0  1.16.0          Upgrade complete
+3               Wed Jul 27 09:21:13 2022        deployed        charname-0.1.0  1.16.0          Rollback to 1   
+```
+
+The second release has got 3 revisions so far. Read the DESCRIPTION column to see what happened.
 
 ```
 kubectl get svc
 
 
-NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
-
-kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h27m
-v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   39m
-v2-charname   ClusterIP   10.52.4.239   <none>        5050/TCP   20m
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+kubernetes    ClusterIP   10.116.0.1      <none>        443/TCP    4h44m
+v1-charname   ClusterIP   10.116.11.172   <none>        6060/TCP   66m
+v2-charname   ClusterIP   10.116.2.141    <none>        6060/TCP   60m
 ```
 
-The Port# is changed back to 5050 (as in Revision#1)
+The Port# is changed back to 6060 (as it was in Revision#1)
 
 ***
 
@@ -273,10 +322,9 @@ The objects will be named with the concatenation of the given (release) Name  an
 
 ***
 
-* Rollback
+* Example 2 for Rollbacks
 
 
-**Example:**
 
 ```
 helm install secondrel ./nginx
