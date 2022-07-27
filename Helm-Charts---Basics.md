@@ -199,7 +199,7 @@ v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC 
 v2      default         2               2022-07-26 20:51:51.463431901 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
 ```
-It does not do anything to Pods, but the Service (of v2 release).
+It does not do anything to Pods, but the Service v2-charname's (of v2 release) changed from 5050 to 6060 as below.
 
 ```
 NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
@@ -214,7 +214,10 @@ v2-charname   ClusterIP   10.52.4.239   <none>        6060/TCP   14m
 ***
 
 
-### Rollback the 2nd revision
+### Rollback the 2nd revision of the release to Revision#1.
+
+Usage:
+helm rollback <RELEASE> [REVISION] [flags]
 
 ```
 helm rollback v2 1
