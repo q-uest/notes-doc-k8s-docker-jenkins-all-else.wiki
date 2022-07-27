@@ -110,10 +110,9 @@ v1      default         1               2022-07-26 20:18:13.231983769 +0000 UTC 
 
 ```
 kubectl get pod
-```
 
 
-```
+
 NAME                         READY STATUS RESTARTS AGE
 v1-charname-667f9dcd99-d5jjm 1/1   Running  0      3m46s
 
@@ -131,6 +130,7 @@ In the above new revision's (of the release - V1) image has been changed (from 9
 
 ```
 helm list
+
 ```
 
 
