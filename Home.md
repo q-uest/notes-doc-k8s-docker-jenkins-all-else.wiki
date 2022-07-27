@@ -25,11 +25,11 @@
 
      **Keys:** ++Nexus with Nginx Reverse proxy++setting up nexus with Nginx Reverse proxy++Use Docker/Kubernetes with Reverses proxy++Nexus & Docker/kubernetes with Nginx proxy++
 
-   ### [Nginx Fails with "413 Request Entity Too Large"](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/docker-push-through-nginx-reverse-proxy-fails-due-to-entity-size)
+  * ### [Nginx Fails with "413 Request Entity Too Large"](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/docker-push-through-nginx-reverse-proxy-fails-due-to-entity-size)
 
      [**Keys:** ++docker image push through nginx rev proxy fails++413 Request Entity Too Large++nginx error++docker push fails++]
 
-  ### [SonarQube Post-Installation/configuraiton Step](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-post-installation-mandatory-step)
+  * ### [SonarQube Post-Installation/configuraiton Step](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-post-installation-mandatory-step)
 
     [ **Keys:** ++sonarqube does not respond++post-install issues sonarqube++sonarqube post-install issues++sonarqube postinstall issues++ sonarqube post install++webhook++sonarqube webhook++ ]
 
