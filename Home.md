@@ -55,7 +55,6 @@
 
        Keys: ++GKE cluster++GKE cluster client configuration++configure client to access GKE++access GKE from Jenkins++connect to GKE clusters from Jenkins++
 
-* ## [Create Network File System NFS mounts](https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
 
 * ## [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
 
@@ -80,54 +79,57 @@
 * ### [QA on Storage - PV/PVC's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Storage:-PV-PVC's-QA)
 
 
-Secrets
+## * Secrets
 
-   * [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
+   * ### [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
 
 
-Security Context
+## * Security Context
 
-  * [SecurityContext: runAsUser/runAsGroup/fsGroup etc](https://github.com/q-uest/Notes-Kubernetes/wiki/Configure-Security-Context-for-a-Pod-or-Container)
+    * ### [SecurityContext: runAsUser/runAsGroup/fsGroup etc](https://github.com/q-uest/Notes-Kubernetes/wiki/Configure-Security-Context-for-a-Pod-or-Container)
   
-  * [Examples : Difference between using SecurityContext for Local filesystem (emptrydir() type & NFS](https://github.com/q-uest/Notes-Kubernetes/wiki/SecuirtyContext:-Checking-Behaviour-changes-with-different-values-for-runAsUser-runAsGroup-fsGroup)
+  * ### [Examples : Difference between using SecurityContext for Local filesystem (emptrydir() type & NFS](https://github.com/q-uest/Notes-Kubernetes/wiki/SecuirtyContext:-Checking-Behaviour-changes-with-different-values-for-runAsUser-runAsGroup-fsGroup)
 
-Affinity
+* ## Affinity
 
-  * [Node Selectors](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
+  * ### [Node Selectors](https://github.com/q-uest/kubernetes-notes/wiki/nodeSelectors)
   
-  * [Node Affinity/Node Anti-Affinity](https://github.com/q-uest/Notes-Kubernetes/wiki/Node-Affinity)
+  * ### [Node Affinity/Node Anti-Affinity](https://github.com/q-uest/Notes-Kubernetes/wiki/Node-Affinity)
 
-  * [Pod Affinity/Pod Anti-Affinity](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/PodAffinity-PodAntiAffinity)
+  * ### [Pod Affinity/Pod Anti-Affinity](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/PodAffinity-PodAntiAffinity)
 
-* [Taints & Tolerations](https://github.com/q-uest/kubernetes-notes/wiki/Taints-&-Tolerations)
+* ## [Taints & Tolerations](https://github.com/q-uest/kubernetes-notes/wiki/Taints-&-Tolerations)
 
-* [NameSpaces & Resource Quota](https://github.com/q-uest/kubernetes-notes/wiki/Namespaces,-Resource-Quota,-LimitRange)
+* ## [NameSpaces & Resource Quota](https://github.com/q-uest/kubernetes-notes/wiki/Namespaces,-Resource-Quota,-LimitRange)
 
 
-* [HPA & VPA - yet to be added](github)
+* ## [HPA & VPA - yet to be added](github)
 
-* Network policies in kubernetes
+* ## Network policies in kubernetes
   
-     * [Introduction](https://github.com/q-uest/kubernetes-notes/wiki/Network-policies-in-kubernetes)
-     * [Advanced Concepts with more examples](https://github.com/q-uest/kubernetes-notes/wiki/Network-Policies-advanced-concepts)
+     * ### [Introduction](https://github.com/q-uest/kubernetes-notes/wiki/Network-policies-in-kubernetes)
+     * ### [Advanced Concepts with more examples](https://github.com/q-uest/kubernetes-notes/wiki/Network-Policies-advanced-concepts)
   
 
-* Helm Charts
-  * [Basics](https://github.com/q-uest/kubernetes-notes/wiki/Helm-Charts---Basics)
-  * [Level2](https://github.com/q-uest/kubernetes-notes/wiki/Helm-Charts---Level-2)
-  * [Templates Functions, Multiple Values & Files](https://github.com/q-uest/Notes-Kubernetes/wiki/Using-multiple-values.yaml,-Functions---%22with%22-%22range%22-&-Variables)
-  * [Add Repositories, Dependencies & Hooks in Helm](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Helm:-How-to-Add-Repositories,-Dependencies-&-Hooks)
+* ## Helm Charts
+  * ### [Basics](https://github.com/q-uest/kubernetes-notes/wiki/Helm-Charts---Basics)
+  * ### [Level2](https://github.com/q-uest/kubernetes-notes/wiki/Helm-Charts---Level-2)
+  * ### [Templates Functions, Multiple Values & Files](https://github.com/q-uest/Notes-Kubernetes/wiki/Using-multiple-values.yaml,-Functions---%22with%22-%22range%22-&-Variables)
+  * ### [Add Repositories, Dependencies & Hooks in Helm](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Helm:-How-to-Add-Repositories,-Dependencies-&-Hooks)
 
-* [Argocd Install/configuration](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/ArgoCD--Install-Configuration-&-Issues)
+* ## [Argocd Install/configuration](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/ArgoCD--Install-Configuration-&-Issues)
 
-* [Security SSL/TLS Certificate implementation - with Ansible](https://github.com/q-uest/Ansible_playbooks/tree/nginx-revproxy-4-nexus)
+* ## [Security SSL/TLS Certificate implementation - with Ansible](https://github.com/q-uest/Ansible_playbooks/tree/nginx-revproxy-4-nexus)
 
      (**Keys:** ++Nexus with Reverse proxy++ ++nexus with Nginx Reverse Proxy++Private Docker Repository++ ++Enable Security with https++ssl++tls++https++encryption++security++)
 
-* [MongoDB: Install & Using on Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/mongodb-Deployment)
+* ## [MongoDB: Install & Using on Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/mongodb-Deployment)
 
   (**keys:** ++mongo on kubernetes++mongodb on kubernetes++mongodb manifest files++mongo on k8s++mongo kubernetes manifests with password ++mongo kubernetes manifests without password++data manupulation with mongodb++insert/update/delete records++mongodb collections++mongodb records++using mongodb)
 
-* [Network Troubleshooting - Linux/Docker/Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Network-Troubleshooting)
+* ## [Create Network File System NFS mounts](https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
+
+
+* ## [Network Troubleshooting - Linux/Docker/Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Network-Troubleshooting)
   
   keys:++network issues++network troubleshooting++ip route++netstat++nmcli++network configuration++network interface++route++ports being used by a Docker container++ports by a container++container ports with netstat++kubernetes network++pod network++kubectl port-forward++k8s network++
