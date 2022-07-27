@@ -131,23 +131,21 @@ In the above new revision's (of the release - V1) image has been changed (from 9
 ```
 helm list
 
-```
-
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
 
 v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
-
+```
 
 When the above release upgrade performed, the pods of the first revision get deleted and new pods of revision#2 get created.
 
 
-
+```
 NAME                           READY   STATUS        RESTARTS   AGE
 v1-charname-667f9dcd99-d5jjm   1/1     Terminating   0          4m30s
 v1-charname-67668f8c86-mt9p5   1/1     Running       0          12s
-
+```
 
 ***
 
