@@ -21,7 +21,7 @@
 
 ## SonarQube/Nexus/Nginx Reverse Proxy
 
-    ### [Setting up Nexus with Nginx Reverse proxy](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
+   * ### [Setting up Nexus with Nginx Reverse proxy](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
 
      **Keys:** ++Nexus with Nginx Reverse proxy++setting up nexus with Nginx Reverse proxy++Use Docker/Kubernetes with Reverses proxy++Nexus & Docker/kubernetes with Nginx proxy++
 
