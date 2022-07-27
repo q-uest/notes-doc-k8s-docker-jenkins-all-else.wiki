@@ -31,7 +31,7 @@
 
   * ### [SonarQube Post-Installation/configuraiton Step](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-post-installation-mandatory-step)
 
-    [ **Keys:** ++sonarqube does not respond++post-install issues sonarqube++sonarqube post-install issues++sonarqube postinstall issues++ sonarqube post install++webhook++sonarqube webhook++ ]
+    **Keys:** ++sonarqube does not respond++post-install issues sonarqube++sonarqube post-install issues++sonarqube postinstall issues++ sonarqube post install++webhook++sonarqube webhook++
 
 ## Kubernetes 
 
