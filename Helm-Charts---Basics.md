@@ -140,10 +140,16 @@ v6      default         1               2022-07-27 11:31:17.025906191 +0000 UTC 
 
 ```
 
+The above pod/deployment was not going through because of the failures with Readiness probe/Liveness probes. The error messages logged are as below:
 
+```
+ Type     Reason     Age                     From     Message
+  ----     ------     ----                    ----     -------
+  Warning  Unhealthy  54m (x192 over 115m)    kubelet  Readiness probe failed: Get "http://10.112.1.9:80/": dial tcp 10.112.1.9:80: connect: connection refused
+  Warning  BackOff    9m56s (x347 over 109m)  kubelet  Back-off restarting failed container
+  Warning  Unhealthy  4m55s (x107 over 114m)  kubelet  Liveness probe failed: Get "http://10.112.1.9:80/": dial tcp 10.112.1.9:80: connect: connection refused
 
-
-
+```
 ***
 
 
