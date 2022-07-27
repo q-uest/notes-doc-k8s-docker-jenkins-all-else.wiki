@@ -83,9 +83,9 @@
    * ### [how to](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Secrets)
 
 
-## * Security Context
+## Security Context
 
-    * ### [SecurityContext: runAsUser/runAsGroup/fsGroup etc](https://github.com/q-uest/Notes-Kubernetes/wiki/Configure-Security-Context-for-a-Pod-or-Container)
+   * ### [SecurityContext: runAsUser/runAsGroup/fsGroup etc](https://github.com/q-uest/Notes-Kubernetes/wiki/Configure-Security-Context-for-a-Pod-or-Container)
   
   * ### [Examples : Difference between using SecurityContext for Local filesystem (emptrydir() type & NFS](https://github.com/q-uest/Notes-Kubernetes/wiki/SecuirtyContext:-Checking-Behaviour-changes-with-different-values-for-runAsUser-runAsGroup-fsGroup)
 
