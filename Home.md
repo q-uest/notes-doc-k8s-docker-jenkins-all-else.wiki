@@ -3,17 +3,16 @@
 
   ### [Jenkins Pipeline Scripts for CI/CD](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins-CI-CD-Pipeline-jobs-scripts)
 
-
 ## Jenkins
 
-    ###[Jenkins](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins)
+    ### [Jenkins](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins)
 
 
-   ###[CI/CD solution on top of Kubernetes, using Jenkins as building tool and Traefik as ingress for flexible application deployment and routing](https://hands-on-tech.github.io/2020/03/15/k8s-jenkins-example.html)
+   ### [CI/CD solution on top of Kubernetes, using Jenkins as building tool and Traefik as ingress for flexible application deployment and routing](https://hands-on-tech.github.io/2020/03/15/k8s-jenkins-example.html)
 
       **Keys:**++running Jenkins as a POD on k8s cluster++ Jenkins multi-branch pipeline job ++ Deployment job with Helm Chart ++ using of multiple tools in devops environment++
 
-   ###[Jenkins on Kubernetes cluster - issues](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Launch-Jenkins-on-Kubernetes---Use-%22PodTemplate%22-as-a-WorkAround)
+   ### [Jenkins on Kubernetes cluster - issues](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Launch-Jenkins-on-Kubernetes---Use-%22PodTemplate%22-as-a-WorkAround)
 
      **Keys:**++issues jnlp container++using podTemplate++workaround jnlp issues++
 
