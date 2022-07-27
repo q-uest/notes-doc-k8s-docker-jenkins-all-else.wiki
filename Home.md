@@ -40,11 +40,13 @@
 
 * ### [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
 
-* ## Installation Kubernetes
+* ## Installation Kubernetes (Kubeadm)
 
 * ### [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
 
-* ### [Install GKE Clusters](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Install-Configure-GKE-Clusters)
+* GKE Cluster Installation
+
+* # [GKE Cluster concepts & connecting to cluster from gcloud shell post-installation ](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Install-Configure-GKE-Clusters)
 
        Keys:++GKE clusters concepts++Zonal vs Regional Cluster++single-zone clusters++multi-zone clusters++regional clusters++Private clusters++Shared VPC Clusters++cluster autoscaler++connect from gcloud shell++connect to cluster from gcloud shell++get credentials from cluster++
 
