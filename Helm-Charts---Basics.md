@@ -87,10 +87,10 @@ The Release_Name & the chart name (given in Charts.yaml) are prefixed with the o
 
 ***
 
-Install/Upgrade a Helm Release
+## Install/Upgrade a Helm Release
 
 
-Install first Revision of a release:
+### Install first Revision of a release:
 
 ```
 helm install v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=91-DEV ./appointme/
@@ -103,10 +103,9 @@ In the above, passing the "image name" and the "tag name" which will over-ride w
 helm list
 ```
 
-
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
 
-v1      default         1               2022-07-26 20:18:13.231983769 +0000 UTC deployed        charname-0.1.0  1.16.0     
+v1      default         1               2022-07-26 20:18:13.231983769 +0000 UTC deployed        charname-0.1.0  1.16.0
 
 ```
 kubectl get pod
@@ -115,14 +114,13 @@ NAME                           READY   STATUS    RESTARTS   AGE
 
 v1-charname-667f9dcd99-d5jjm   1/1     Running   0          3m46s
 
-
-Install/upgrade the v1 Release (Revision#2):
+Upgrade the v1 Release (Revision#2):
 
 ```
 helm upgrade v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=92-DEV ./appointme/
 ```
 
-In the above revision of the release - V1's image has been changed (from 91-DEv to 92-DEV as given in image.tag above)
+In the above new revision's (of the release - V1) image has been changed (from 91-DEV to 92-DEV as given in "image.tag" above)
 
 
 ```
