@@ -40,9 +40,9 @@
 
 * ### [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
 
-* ## Installation Kubernetes (Kubeadm)
+* ## Installation Kubernetes 
 
-     * ### [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
+     * ### [Install Kubernetes Kubeadm](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
 
 * ## GKE Cluster Concepts, Installation, Configuration
 
