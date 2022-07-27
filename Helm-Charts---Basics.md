@@ -223,7 +223,7 @@ helm rollback v2 1
 
 ```
 helm list
-```
+
 
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
@@ -231,18 +231,20 @@ NAME    NAMESPACE       REVISION        UPDATED                                 
 v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
 v2      default         3               2022-07-26 20:57:46.29738599 +0000 UTC  deployed        charname-0.1.0  1.16.0     
 
+```
 
 The second release has got 3 revisions so far.
 
 ```
 kubectl get svc
-```
+
 
 NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
 
 kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h27m
 v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   39m
-***v2-charname   ClusterIP   10.52.4.239   <none>        5050/TCP   20m***
+v2-charname   ClusterIP   10.52.4.239   <none>        5050/TCP   20m
+```
 
 The Port# is changed back to 5050 (as in Revision#1)
 
