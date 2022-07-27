@@ -142,3 +142,14 @@ https://devopscube.com/setup-kubernetes-cluster-google-cloud/
 
 ssh'ing to cluster nodes:
 
+
+***
+
+### Post Install step of GKE cluster Creation
+
+Once the GKE cluster is created, in order to connect from "cloud Shell", generate from "Actions" available at "Kubernetes Engine"s "cluster" page & execute the below command in your cloud shell session:
+
+```
+gcloud container clusters get-credentials ram-cluster2707 --zone us-central1-c --project nimble-album-352419
+```
+
