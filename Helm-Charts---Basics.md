@@ -157,12 +157,13 @@ helm install v2 --set image.repository=10.182.0.16:8082/appointme-admin-api --se
 
 ```
 kubectl get pod
-```
 
 NAME                           READY   STATUS    RESTARTS   AGE
 
 v1-charname-67668f8c86-mt9p5   1/1     Running   0          15m
 v2-charname-79474b596-9v5hw    1/1     Running   0          14s
+
+```
 
 Now, both the releases are running in parallel in the cluster. 
 
