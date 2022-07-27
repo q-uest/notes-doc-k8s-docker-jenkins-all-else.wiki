@@ -145,7 +145,7 @@ ssh'ing to cluster nodes:
 
 ***
 
-### Post Install step of GKE cluster Creation
+## Post Install step of GKE cluster Creation
 
 Once the GKE cluster is created, in order to connect from "cloud Shell", generate from "Actions" available at "Kubernetes Engine"s "cluster" page & execute the below command in your cloud shell session:
 
