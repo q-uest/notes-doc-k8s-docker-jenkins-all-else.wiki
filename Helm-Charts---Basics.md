@@ -118,6 +118,36 @@ v1-charname-9df648d74-7tq4k   1/1     Running   0          88s
 
 ```
 
+**Install with "--wait" option:**
+
+If "--wait" is set, it will wait until all Pods, PVCs, Services, and minimum number of Pods of a Deployment, StatefulSet, or ReplicaSet are in a ready state before marking the release as successful. It will wait for as long as --timeout value provided. Otherwise, it will skip the check of ensuring the release objects are successfully created and returns back to command prompt immediately after executing the command.
+
+
+In case of any errors/failures, it returns the below message:
+
+**Error: INSTALLATION FAILED: timed out waiting for the condition**
+
+
+It shows the STATUS as "failed" when the deployment was unsuccessful.
+
+```
+helm install v3 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=90-DEV-QA ./appointme/ --wait
+
+
+
+NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+v6      default         1               2022-07-27 11:31:17.025906191 +0000 UTC failed          charname-0.1.0  1.16.0   
+
+```
+
+
+
+
+
+***
+
+
+
 Upgrade the v1 Release (Revision 2):
 
 ```
@@ -247,10 +277,6 @@ REVISION        UPDATED                         STATUS          CHART           
 2               Wed Jul 27 08:29:00 2022        deployed        charname-0.1.0  1.16.0          Upgrade complete
 
 ```
-
-
-
-***
 
 
 ### Rollback the 2nd revision of the release (called, v2) to its Revision#1.
