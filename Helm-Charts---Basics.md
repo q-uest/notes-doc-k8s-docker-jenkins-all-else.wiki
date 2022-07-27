@@ -140,7 +140,7 @@ v6      default         1               2022-07-27 11:31:17.025906191 +0000 UTC 
 
 ```
 
-The above pod/deployment was not going through because of the failures with Readiness probe/Liveness probes. The error messages logged are as below:
+The above pod/deployment was not getting through because of the failures with Readiness probe/Liveness probes. The error messages logged are as below:
 
 ```
  Type     Reason     Age                     From     Message
