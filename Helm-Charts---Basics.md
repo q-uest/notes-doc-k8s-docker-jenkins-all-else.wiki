@@ -177,33 +177,37 @@ For the purpose of this testing, we going to change the Service's Port# (of the 
 
 This is how it looks currently,
 
+
+```
 NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
 
 kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h14m
 v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   27m
-**v2-charname   ClusterIP   10.52.4.239   <none>        5050/TCP   8m14s**
-
+v2-charname   ClusterIP   10.52.4.239   <none>        5050/TCP   8m14s
+```
 
 
 Changed service.port to 6060 in  values.yaml. Let's upgrade the release (v2) and see how it looks like,
 
 ```
 helm upgrade v2 ./appointme/
-```
+
 
 NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
 
 v1      default         2               2022-07-26 20:22:31.769868323 +0000 UTC deployed        charname-0.1.0  1.16.0     
 v2      default         2               2022-07-26 20:51:51.463431901 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
-
+```
 It does not do anything to Pods, but the Service (of v2 release).
 
+```
 NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
 
 kubernetes    ClusterIP   10.52.0.1     <none>        443/TCP    5h21m
 v1-charname   ClusterIP   10.52.1.72    <none>        5050/TCP   33m
-**v2-charname   ClusterIP   10.52.4.239   <none>        6060/TCP   14m**
+v2-charname   ClusterIP   10.52.4.239   <none>        6060/TCP   14m
+```
 
 
 
