@@ -44,7 +44,7 @@
 
 * ### [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
 
-* ## GKE Cluster Installation
+* ## GKE Cluster Concepts, Installation, Configuration
 
      * ### [GKE Cluster concepts & connecting to cluster from gcloud shell post-installation ](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Install-Configure-GKE-Clusters)
 
