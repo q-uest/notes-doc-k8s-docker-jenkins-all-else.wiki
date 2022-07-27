@@ -33,11 +33,11 @@
 
     [ **Keys:** ++sonarqube does not respond++post-install issues sonarqube++sonarqube post-install issues++sonarqube postinstall issues++ sonarqube post install++webhook++sonarqube webhook++ ]
 
-# Kubernetes 
+## Kubernetes 
 
-  ## [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
+  * ### [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
 
-  ## [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
+  * ### [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
 
  ## Installation Kubernetes 
 
