@@ -1,40 +1,40 @@
 
-* CI/CD Jobs
+* ## CI/CD Jobs
 
-  [Jenkins Pipeline Scripts for CI/CD](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins-CI-CD-Pipeline-jobs-scripts)
-
-
-* **Jenkins**
-
-   * [Jenkins](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins)
+  ### [Jenkins Pipeline Scripts for CI/CD](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins-CI-CD-Pipeline-jobs-scripts)
 
 
-   * [CI/CD solution on top of Kubernetes, using Jenkins as building tool and Traefik as ingress for flexible application deployment and routing](https://hands-on-tech.github.io/2020/03/15/k8s-jenkins-example.html)
+* ##**Jenkins**
+
+   * ###[Jenkins](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins)
+
+
+   * ###[CI/CD solution on top of Kubernetes, using Jenkins as building tool and Traefik as ingress for flexible application deployment and routing](https://hands-on-tech.github.io/2020/03/15/k8s-jenkins-example.html)
 
       **Keys:**++running Jenkins as a POD on k8s cluster++ Jenkins multi-branch pipeline job ++ Deployment job with Helm Chart ++ using of multiple tools in devops environment++
 
-   * [Jenkins on Kubernetes cluster - issues](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Launch-Jenkins-on-Kubernetes---Use-%22PodTemplate%22-as-a-WorkAround)
+   * ###[Jenkins on Kubernetes cluster - issues](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Launch-Jenkins-on-Kubernetes---Use-%22PodTemplate%22-as-a-WorkAround)
 
      **Keys:**++issues jnlp container++using podTemplate++workaround jnlp issues++
 
-   * [Use customised Jenkins image on Kubernetes](https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-on-Docker-Kubernetes)
+   * ### [Use customised Jenkins image on Kubernetes](https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-on-Docker-Kubernetes)
    
 
-* **SonarQube/Nexus/Nginx Reverse Proxy**
+* ## **SonarQube/Nexus/Nginx Reverse Proxy**
 
-   * [Setting up Nexus with Nginx Reverse proxy](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
+   * ### [Setting up Nexus with Nginx Reverse proxy](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Setting-up-Nexus-with-Nginx-Reverse-proxy)
 
      **Keys:** ++Nexus with Nginx Reverse proxy++setting up nexus with Nginx Reverse proxy++Use Docker/Kubernetes with Reverses proxy++Nexus & Docker/kubernetes with Nginx proxy++
 
-   * [Nginx Fails with "413 Request Entity Too Large"](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/docker-push-through-nginx-reverse-proxy-fails-due-to-entity-size)
+   * ### [Nginx Fails with "413 Request Entity Too Large"](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/docker-push-through-nginx-reverse-proxy-fails-due-to-entity-size)
 
      [**Keys:** ++docker image push through nginx rev proxy fails++413 Request Entity Too Large++nginx error++docker push fails++]
 
-  * [SonarQube Post-Installation/configuraiton Step](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-post-installation-mandatory-step)
+  * ### [SonarQube Post-Installation/configuraiton Step](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-post-installation-mandatory-step)
 
     [ **Keys:** ++sonarqube does not respond++post-install issues sonarqube++sonarqube post-install issues++sonarqube postinstall issues++ sonarqube post install++webhook++sonarqube webhook++ ]
 
-# Kubernetes 
+# * Kubernetes 
 
 * ## [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
 
