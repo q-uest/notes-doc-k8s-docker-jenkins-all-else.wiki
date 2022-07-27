@@ -34,11 +34,11 @@
 
     [ **Keys:** ++sonarqube does not respond++post-install issues sonarqube++sonarqube post-install issues++sonarqube postinstall issues++ sonarqube post install++webhook++sonarqube webhook++ ]
 
-## Kubernetes 
+# Kubernetes 
 
-* ### [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
+* ## [Docker & Kubernetes Knowledge Repo](https://github.com/q-uest/Notes-Kubernetes/wiki/Docker-&-Kubernetes-knowledge-repo)
 
-* ### [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
+* ## [Docker & Kubernetes Q&A's](https://github.com/q-uest/Notes-Kubernetes/wiki/Kubernetes-Docker-QA's)
 
 * ## Installation Kubernetes 
 
@@ -55,18 +55,18 @@
 
        Keys: ++GKE cluster++GKE cluster client configuration++configure client to access GKE++access GKE from Jenkins++connect to GKE clusters from Jenkins++
 
-* [Create Network File System NFS mounts](https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
+* ## [Create Network File System NFS mounts](https://github.com/q-uest/Notes-Jenkins/wiki/Create-NFS-mount-in-Cloud)
 
-* [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
+* ## [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
 
-* [Extract password from a secret](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Get-password-from-a-Secret)
+* ## [Extract password from a secret](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Get-password-from-a-Secret)
 
   keys: ++Get password from secret++decrypt password++base64++get plain password++
  
-* [Kubernetes Best Practices](https://cloud.google.com/blog/products/containers-kubernetes/your-guide-kubernetes-best-practices?utm_source=googleblog&utm_medium=leftrail&utm_campaign=kubernetes_best_practices)
+* ## [Kubernetes Best Practices](https://cloud.google.com/blog/products/containers-kubernetes/your-guide-kubernetes-best-practices?utm_source=googleblog&utm_medium=leftrail&utm_campaign=kubernetes_best_practices)
 
 
-* [Connecting to Private (Nexus) Docker Registry with Containerd/Docker in later versions of Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Issues-connecting-to-Private-%22insecure-registries%22-in-containerd-docker)
+* ## [Connecting to Private (Nexus) Docker Registry with Containerd/Docker in later versions of Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Issues-connecting-to-Private-%22insecure-registries%22-in-containerd-docker)
 
   Keys: ++containerd++private docker registry++nexus Docker private registry++insecure registries with Containerd++Docker insecure registries++issues with containerd++issues with private docker registry++insecure registry with containerd++containerd with insecure registry++
 
