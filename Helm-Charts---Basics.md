@@ -107,6 +107,9 @@ NAME    NAMESPACE       REVISION        UPDATED                                 
 v1      default         1               2022-07-27 08:17:37.974960453 +0000 UTC deployed        charname-0.1.0  1.16.0     
 
 ```
+
+
+```
 kubectl get pod
 
 
