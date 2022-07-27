@@ -42,7 +42,7 @@
 
 * ## Installation Kubernetes (Kubeadm)
 
-* ### [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
+     * ### [Install Kubernetes](https://github.com/q-uest/kubernetes-notes/wiki/Install-Kubernetes)
 
 * ## GKE Cluster Concepts, Installation, Configuration
 
