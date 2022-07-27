@@ -48,7 +48,7 @@
 
 * # [GKE Cluster concepts & connecting to cluster from gcloud shell post-installation ](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Install-Configure-GKE-Clusters)
 
-       Keys:++GKE clusters concepts++Zonal vs Regional Cluster++single-zone clusters++multi-zone clusters++regional clusters
+ Keys: ++GKE clusters concepts++Zonal vs Regional Cluster++single-zone clusters++multi-zone clusters++regional clusters
        ++Private clusters++Shared VPC Clusters++cluster autoscaler++connect from gcloud shell++connect to cluster from gcloud shell++
        ++credentials from cluster++get credentials of cluster++
 
