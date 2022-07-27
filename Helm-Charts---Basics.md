@@ -120,7 +120,7 @@ v1-charname-9df648d74-7tq4k   1/1     Running   0          88s
 
 **Install with "--wait" option:**
 
-If "--wait" is set, it will wait until all Pods, PVCs, Services, and minimum number of Pods of a Deployment, StatefulSet, or ReplicaSet are in a ready state before marking the release as successful. It will wait for as long as --timeout value provided. Otherwise, it will skip the check of ensuring the release objects are successfully created and returns back to command prompt immediately after executing the command.
+If "--wait" is set, it will wait until all Pods, PVCs, Services, and minimum number of Pods of a Deployment, StatefulSet, or ReplicaSet are in a ready state before marking the release as successful. It will wait for as long as --timeout value provided. Without "--wait" option in place, it will skip the check of ensuring the release objects are successfully created and returns back to command prompt immediately after executing the command.
 
 
 In case of any errors/failures, it returns the below message:
