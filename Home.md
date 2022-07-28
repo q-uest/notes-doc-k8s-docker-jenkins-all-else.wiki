@@ -136,4 +136,4 @@
   keys:++network issues++network troubleshooting++ip route++netstat++nmcli++network configuration++network interface++route++ports being used by a Docker container++ports by a container++container ports with netstat++kubernetes network++pod network++kubectl port-forward++k8s network++
 
 
-  ### [Why only K8's Pod's are accessible but not Services from clients outside Kubernetes cluster?](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Network--question-observation:-Why-Pod's-are-accessible-by-their-IP-Port-address-but-not-Services-from-a-non-cluster-node-(like-Jenkins-master)
+  ### [Why only K8's Pod's are accessible but not Services from clients outside K8s cluster?](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Network--question-observation:-Why-Pod's-are-accessible-by-their-IP-Port-address-but-not-Services-from-a-non-cluster-node-(like-Jenkins-master)
