@@ -137,3 +137,5 @@
 
 
   ### [Why only K8's Pod's are accessible but not Services from clients outside K8s cluster?](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Network--question-observation:-Why-Pod's-are-accessible-by-their-IP-Port-address-but-not-Services-from-a-non-cluster-node-like-Jenkins-master)
+
+  keys: ++Why Pod's are accessible by their IP Port address but not Services from a non cluster node like Jenkins master++ip route++ip route get++overlay etwork++fannel++calico++eth++veth++
