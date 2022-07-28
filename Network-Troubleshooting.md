@@ -1,4 +1,4 @@
-# Check which interface is used for routing
+# Check which Network interface (physical/virtual) is used for routing
 
 **To check which interface through which your traffic is routing through for the given IP:**
 
