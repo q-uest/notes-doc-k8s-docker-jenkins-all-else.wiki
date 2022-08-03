@@ -750,9 +750,10 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    ```
 
    
-   
+  1. Is liveness Probe Needed?
+     When Should You Use a Liveness Probe? 
 
-   
+     A liveness probe is not necessary if the application running on a container is configured to automatically crash the container when a problem or error occurs. In this case, the kubelet will take the appropriate action—it will restart the container based on the pod's restartPolicy.
    
 
    
