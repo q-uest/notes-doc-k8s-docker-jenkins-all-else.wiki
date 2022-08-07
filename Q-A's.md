@@ -759,7 +759,19 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
     It uses the strategy defined in the deployment manifest file. Technically the update strategy defined in the deployment manifest is applied every 
     time the PodSpec changes, no matter whether it changes through helm or kubectl or something else. And only if the PodSpec changes.
-   
+
+1.  What will happen to those files when the path where a ConfigMap is mounted on has some files? 
+
+    When a ConfigMap is mounted as a volume onto the given mount path of the pod, the existing files in the path of the Pod, if any, are deleted. This 
+    can be said as an issue faced in the real-time while using ConfigMap this way and the corrective action is to use “Subpath”.
+
+  
+1.  What is the necessity of using the "Subpath" while mounting a ConfiMap Volume?
+
+    When a ConfigMap is mounted as a volume onto the given mount path of the pod, the existing files in the path of the Pod, if any, are deleted. This 
+    can be said as an issue faced in the real-time while using ConfigMap this way and the corrective action is to use “Subpath”.
+
+
 
    
 
