@@ -754,6 +754,11 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
      When Should You Use a Liveness Probe? 
 
      A liveness probe is not necessary if the application running on a container is configured to automatically crash the container when a problem or error occurs. In this case, the kubelet will take the appropriate action—it will restart the container based on the pod's restartPolicy.
+
+1. What Deployment Strategy that Helm will follow while upgrading a release? Rolling Update or Recreate?
+
+    It uses the strategy defined in the deployment manifest file. Technically the update strategy defined in the deployment manifest is applied every 
+    time the PodSpec changes, no matter whether it changes through helm or kubectl or something else. And only if the PodSpec changes.
    
 
    
