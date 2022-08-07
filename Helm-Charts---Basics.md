@@ -157,7 +157,7 @@ The above pod/deployment was not getting through because of the failures with Re
 Upgrade the v1 Release (Revision 2):
 
 ```
-helm upgrade v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=90-DEV ./appointme/```
+helm upgrade v1 --set image.repository=10.182.0.16:8082/appointme-admin-api --set image.tag=92-DEV ./appointme/```
 ```
 
 In the above new revision's (of the release - V1) image has been changed (from 91-DEV to 92-DEV as given in "image.tag" above)
@@ -334,6 +334,13 @@ v2-charname   ClusterIP   10.116.2.141    <none>        6060/TCP   60m
 ```
 
 The Port# is changed back to 6060 (as it was in Revision#1)
+
+***
+
+How Helm rollsout a revision of an existing release? will it Rollout or Recreate the Pods?
+
+It all depends on "Deployment Strategy" given in the "deployment.yaml" file.
+
 
 ***
 
