@@ -1,4 +1,6 @@
 
+## [QA's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Q-A's)
+
 ## CI/CD Jobs
 
   * ### [Jenkins Pipeline Scripts for CI/CD](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Jenkins-CI-CD-Pipeline-jobs-scripts)
