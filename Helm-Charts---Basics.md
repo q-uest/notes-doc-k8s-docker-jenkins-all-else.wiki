@@ -337,7 +337,7 @@ The Port# is changed back to 6060 (as it was in Revision#1)
 
 ***
 
-**How Helm rollsout a revision of an existing release? will it Rollout or Recreate the Pods?**
+**What Deployment Strategy that Helm will follow while upgrading a release? Rolling Update or Recreate?**
 
 It uses the strategy defined in the deployment manifest.
 
