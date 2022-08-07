@@ -337,10 +337,11 @@ The Port# is changed back to 6060 (as it was in Revision#1)
 
 ***
 
-How Helm rollsout a revision of an existing release? will it Rollout or Recreate the Pods?
+**How Helm rollsout a revision of an existing release? will it Rollout or Recreate the Pods?**
 
-It all depends on "Deployment Strategy" given in the "deployment.yaml" file.
+It uses the strategy defined in the deployment manifest.
 
+Technically the update strategy defined in the deployment manifest is applied every time the PodSpec changes, no matter whether it changes through helm or kubectl or something else. And only if the PodSpec changes.
 
 ***
 
