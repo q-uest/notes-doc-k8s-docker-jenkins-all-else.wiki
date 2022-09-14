@@ -1,6 +1,7 @@
 Below is the list of interview questions for Jenkins. All questions have answers and detailed explanation. Follow us to stay updated with new questions:
 
-How is continuous integration achieved using Jenkins?
+1. How is continuous integration achieved using Jenkins?
+
 Continuous integration is a process where a developer’s code changes are constantly integrated into the main code and the same will be tested automatically and the results of the tests will decide whether the change is ready for deployment. In this process:
 
 Developer Makes a change — commit/pull_request — in feature/dev branch
@@ -9,6 +10,7 @@ SCM Specific Jenkins Plugins like Git/SVN will detect those events from the conf
 After the Test/Dependent jobs are completed, the change/patch will be labeled according to the status of the test job
 Based on the Status (i.e. readiness of a change to be merged with the main
 branch), the Continuous Delivery or Continuous Deployment strategy/tool will take it forward.
+
 2. What is Artifact Archival & how to do it in Pipelines?
 
 Artifacts are the exportable/storable/archivable results of a specific job build. This can be configured using a plugin called — Copy artifact Plugin. Based on the configured pattern, the files/directories matching the configured patterns will be archived for a Jenkins build, which can be used for future references. In the pipeline, it can be configured as follows -
