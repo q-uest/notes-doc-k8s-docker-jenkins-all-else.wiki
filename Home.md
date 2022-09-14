@@ -1,5 +1,9 @@
 
-## [QA's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Q-A's)
+## [QA's]
+
+[General QA's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Q-A's)
+
+[Advanced Jenkins Interview QA's](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Advanced-Jenkins-QA's)
 
 ## CI/CD Jobs
 
