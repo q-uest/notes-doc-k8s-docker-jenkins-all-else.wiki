@@ -1,3 +1,6 @@
+Got this from.....https://medium.com/@contacttechinterviews/advanced-jenkins-interview-questions-d85c78ab3489
+
+
 Below is the list of interview questions for Jenkins. All questions have answers and detailed explanation. Follow us to stay updated with new questions:
 
 1. How is continuous integration achieved using Jenkins?
