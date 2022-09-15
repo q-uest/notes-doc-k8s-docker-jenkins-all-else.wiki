@@ -788,29 +788,42 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
 1. How does Jenkins handle the GIT repositories at its workspace?
 
-   A) Derive the latest CommitID using either of the below:
 
-      i) Jenkins may find the latest commitID of the updated branch it is being executed against by using,
+   In order to determine whether Jenkins needs to update/build a branch which is  specified in a job, it needs to get the current CommitID of the branch 
+   and compare it with the CommitID of the previous build. If there is any change, it will have to sync it with the repository and build it. In case of 
+   no change, it will still be pointing to the same branch as the previous build and you will find no difference with the current build.
 
 
-         ```git rev-parse origin/main^{commit}```
 
-     The above command is logged explicitly by Jenkins in case if a specific Branch Name  only given for "Branches to build". In this case, it was given 
-     as "main".
+       i) Jenkins looks to be getting the latest commitID of a branch it is executing the job against by using,
 
-      ii) It might get the CommitID of each branch from "build.xml" @ $JENKINS_HOME/jobs/<JOB-NAME>/builds/<LAST-BUILD#> in case multiple 
-      branches are specified in "Branches to build" and check it against the current commitID of the branch and sets the head of the branch accordingly.
+     ```
+     git rev-parse origin/main^{commit}
+    ```
 
-   B) Next, it checks out to that CommitID it found in the previous step,
+    The above command could be found in the Jenkins job’s log in case of a specific Branch Name only given for "Branches to build". In this case, it was 
+    given as "main". In case  multiple branches have been specified for this parameter, the above command does not seem to be logged with the log file.
 
-    ```git checkout -f <CommitID>```
+     ii)  It looks to be getting the CommitID of the previous build from "build.xml" @ $JENKINS_HOME/jobs/<JOB-NAME>/builds/<LAST-BUILD#>.
 
-    If you execute “git branch” from the workspace of the job....
+
+   B) Next, it checks out to that latest CommitID found in the previous step ,
+
+     ```
+     git checkout -f <CommitID>
+    ```
+
+    If you execute “git branch -a” from the workspace of the job, you would see a detached head pointing to the CommitID found before....
 
     ```
-    * (HEAD detached from 310a8ca)
-    main
-    ```
+    >>  git branch -a
+    * (HEAD detached at c32cc89)
+    remotes/origin/develop
+    remotes/origin/gh-pages
+    remotes/origin/main
+    remotes/origin/wavefront
+   ```
+
 
    
 
