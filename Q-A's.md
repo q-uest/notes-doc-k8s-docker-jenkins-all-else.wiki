@@ -795,8 +795,11 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
          ```git rev-parse origin/main^{commit}```
 
+     The above command is logged explicitly by Jenkins in case if a specific Branch Name  only given for "Branches to build". In this case, it was given 
+     as "main".
 
-      ii) It might derive the CommitID of the branch (unchanged) from "build.xml" @ $JENKINS_HOME/jobs/<JOB-NAME>/builds/<LAST-BUILD#>
+      ii) It might get the CommitID of each branch from "build.xml" @ $JENKINS_HOME/jobs/<JOB-NAME>/builds/<LAST-BUILD#> in case multiple 
+      branches are specified in "Branches to build" and check it against the current commitID of the branch and sets the head of the branch accordingly.
 
    B) Next, it checks out to that CommitID it found in the previous step,
 
