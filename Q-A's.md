@@ -780,7 +780,7 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    branch. For example, if it detects changes in 2 different branches, there will be 2 separate builds created.
 
 
-   There will be a headless branch created every time at the workspace of the Jenkins for each build of the job which would contain the latest changes. 
+   There will be a headless branch created every time in the workspace of the Jenkins for each build of the job which would contain the latest changes. 
    In this scenario, if the same job is triggered once again where there are no changes done to the repo (post the changes to the 2 branches in the said 
    example), the headless branch will remain unchanged and will be same as the the last build  (whichever build was triggered last between the 2).  
 
@@ -788,12 +788,17 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
 1. How does Jenkins handle the GIT repositories at its workspace?
 
-    Jenkins finds the latest commitID of the branch it is being executed against by using,
+   A) Derive the latest CommitID using either of the below:
+
+      i) Jenkins may find the latest commitID of the updated branch it is being executed against by using,
 
 
-     ```git rev-parse origin/main^{commit}```
+         ```git rev-parse origin/main^{commit}```
 
-    Next, it checks out to that CommitID it found in the previous step,
+
+      ii) It might derive the CommitID of the branch (unchanged) from "build.xml" @ $JENKINS_HOME/jobs/<JOB-NAME>/builds/<LAST-BUILD#>
+
+   B) Next, it checks out to that CommitID it found in the previous step,
 
     ```git checkout -f <CommitID>```
 
