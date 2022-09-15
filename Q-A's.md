@@ -786,6 +786,24 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 
 
 
+1. How does Jenkins handle the GIT repositories at its workspace?
+
+    Jenkins finds the latest commitID of the branch it is being executed against by using,
+
+
+     ```git rev-parse origin/main^{commit}```
+
+    Next, it checks out to that CommitID it found in the previous step,
+
+    ```git checkout -f <CommitID>```
+
+    If you execute “git branch” from the workspace of the job....
+
+    ```
+    * (HEAD detached from 310a8ca)
+    main
+    ```
+
    
 
 
