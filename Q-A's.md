@@ -825,6 +825,14 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    ```
 
 
+***
+1.  What will happen when you build a job the first time whose "Branches to build" is configured with multiple branches?
+ 
+    It will create a build for each branch, as there is no way to check whether those branches are updated. From the next time, it will build only the 
+    updated branches when the job gets triggered.
+
+
+
    
 
 
