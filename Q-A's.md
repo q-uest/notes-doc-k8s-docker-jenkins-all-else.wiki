@@ -772,6 +772,14 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
     can be said as an issue faced in the real-time while using ConfigMap this way and the corrective action is to use “Subpath”.
 
 
+1. Is it possible to configure (the Source Code Managment part of)  Jenkins to check and build multiple branches if there are any changes detected with 
+   them? And, how Jenkins handles it?
+
+   Yes, it is possible. Specify all the branches that need to be built under the "Branch Specifier" in a FreeStyle Jenkins job. When the job gets 
+   triggered (manually or by other means) and if it finds changes with multiple branches, it will create multiple builds as required, one for each 
+   branch. For example, if it detects changes in 2 different branches, there will be 2 separate builds created.
+
+
 
    
 
