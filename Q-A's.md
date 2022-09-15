@@ -780,6 +780,11 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
    branch. For example, if it detects changes in 2 different branches, there will be 2 separate builds created.
 
 
+   There will be a headless branch created every time at the workspace of the Jenkins for each build of the job which would contain the latest changes. 
+   In this scenario, if the same job is triggered once again where there are no changes done to the repo (post the changes to the 2 branches in the said 
+   example), the headless branch will remain unchanged and will be same as the the last build  (whichever build was triggered last between the 2).  
+
+
 
    
 
