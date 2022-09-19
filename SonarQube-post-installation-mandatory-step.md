@@ -205,3 +205,25 @@ Finished: SUCCESS
 Note:
 
 **It was looking for the webhook at SonarQube end in the beginning. But, the subsequent builds triggered on a Slave node worked without any webhooks only ! Even after deleting the webhook, the build continued working. Not sure, why and how though.**
+
+
+====
+
+Set a specific Quality Gate to a project
+
+https://dx.appirio.com/quality-sonarqube/sonarqube-quality-gates/
+
+Changing the Quality Gate for a Project
+You can choose which quality gate to use for your project if you do not want to use the default gate.
+
+Open your project in SonarQube.
+
+Go to the Administration > Quality Gate menu for project
+
+![image](https://user-images.githubusercontent.com/33920550/190954589-7611403e-a2f2-4934-baca-53795e2b5376.png)
+
+
+Choose the quality gate you want to use for that project
+
+![image](https://user-images.githubusercontent.com/33920550/190954654-0bdcff28-6188-47a1-87de-17f5b6beba93.png)
+
