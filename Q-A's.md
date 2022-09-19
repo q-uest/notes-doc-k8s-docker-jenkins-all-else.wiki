@@ -832,12 +832,13 @@ e8302920" spec: failed to generate spec: failed to mkdir "/data/mongo": mkdir /d
 1.  Where/when would you use "Rebase" instead of "Merge"?
 
     Say, you have your own feature branch where you've been updating the code. In the meantime, your team members have added/updated their changes 
-    to, say, "Develop"  branch. If you do not want to preserve/retain the commit history of "Develop" branch, you will go for "rebase". Your changes will 
-    be applied on top of the "Develop" branch. You will see the commit history of Develop and then yours.
+    to, say, "Develop"  branch. If you do want to preserve/retain the commit history of "Develop" branch on your feature branch too, you will go for 
+    "rebase". Your changes will be applied on top of the changes in the "Develop" branch. You will see the commit history of Develop first and then 
+    yours on your branch now.
 
    
-    Instead of Rebase, if you do "merge", the changes are applied in the same order they taken place in those branches. Hence, the commit history of the 
-    branches will get mixed up.
+    Instead of Rebase, if you do "merge", the changes are applied in the same order they taken place in those different branches. Hence, the commit 
+    history of the branches will get mixed up.
 
 
 
