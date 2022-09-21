@@ -26,7 +26,7 @@
    
 ## SonarQube Install/Configure on Docker
  
-   * ### [Install/Configure SonarQube on Docker](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-Install-Configure-on-Docker)
+   * ### [Install/Configure SonarQube on Docker in .pdf format](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-Install-Configure-on-Docker)
 
     Keys:++sonarqube on docker++dockerizing sonarqube++sonarqube post install issues++
 
