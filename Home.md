@@ -24,6 +24,11 @@
 
   * ### [Use customised Jenkins image on Kubernetes](https://github.com/q-uest/Notes-Jenkins/wiki/Jenkins-on-Docker-Kubernetes)
    
+## SonarQube Install/Configure on Docker
+ 
+   * ### [Install/Configure SonarQube on Docker](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/SonarQube-Install-Configure-on-Docker)
+
+    Keys:++sonarqube on docker++dockerizing sonarqube++sonarqube post install issues++
 
 ## SonarQube/Nexus/Nginx Reverse Proxy
 
