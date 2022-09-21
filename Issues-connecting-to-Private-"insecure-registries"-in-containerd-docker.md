@@ -21,7 +21,7 @@ Check the below, if any of the above errors were received to fix them [IT DOES N
 
 2) If the above one is not working or connectable, check the the registry connect string provided for "insecure-registries" as below in /etc/docker/daemon.json.
   
-  "insecure-registries" : ["10.182.0.16:8082"] 
+{  "insecure-registries" : ["10.182.0.16:8082"] }
 
 3) Did you make any of the changes above, Restart the Docker service before retrying anything.
  
