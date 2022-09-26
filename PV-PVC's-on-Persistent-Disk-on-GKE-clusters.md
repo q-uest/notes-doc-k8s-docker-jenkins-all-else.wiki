@@ -1,5 +1,16 @@
-# PV/PVC's on GCE Persistent Disk
+# Create PV/PVC's using Google Persistent Disks as GKE Persistent Volumes  (on GKE clusters)
 
+Ref:
+https://devopscube.com/persistent-volume-google-kubernetes-engine/
+
+
+Two ways to create PV/PVC's using Persistent Disks as GKE Persistent Volumes:
+
+1) Create a new storage class or use the existing ones already provided by GKE.
+2) Create PVC with the Storage Class Name specified.
+
+
+### List the existing Storage Classes Provided by GKE
 
 **kubectl get sc**
 
@@ -13,7 +24,7 @@ standard-rwo         pd.csi.storage.gke.io   Delete          WaitForFirstConsume
 
 
 
-StatefulSet provides a key named as volumeClaimTemplates. With that, you can request the PVC from the storage class dynamically.
+Use one of the above in the below StatefulSet.  With the volumeClaimTemplates key name, you can request the PVC from the storage class dynamically.
 
 ```
 apiVersion: apps/v1
@@ -57,6 +68,7 @@ spec:
             storage: 5Gi
 ```
 
+This has created the below PVC now:
 
 
 **kubectl get pvc**
