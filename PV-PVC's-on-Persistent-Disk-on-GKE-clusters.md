@@ -1,18 +1,91 @@
-# Create PV/PVC's using Google Persistent Disks as GKE Persistent Volumes  (on GKE clusters)
+The sequence of Storage objects creation in general:
 
-Ref:
-https://devopscube.com/persistent-volume-google-kubernetes-engine/
-
-
-Two ways to create PV/PVC's using Persistent Disks as GKE Persistent Volumes:
-
-1) Create a new storage class or use the existing ones already provided by GKE.
-2) Create PVC with the Storage Class Name specified.
+1) Create a Disk
+2) Create a Persistent Volume (PV) based on the disk.
+3) Create a Persistent Volume Claim (PVC) against the Persistent Volume (PV).
 
 
-### List the existing Storage Classes Provided by GKE
+### Create Disks:
 
-**kubectl get sc**
+>> gcloud compute disks create gke-pv  --zone=us-west4-b --size=11GB
+
+``
+WARNING: You have selected a disk size of under [200GB]. This may result in poor I/O performance. For more information, see: https://developers.google.com/compute/docs/disks#performance.
+Created [https://www.googleapis.com/compute/v1/projects/handy-freedom-363504/zones/us-west4-b/disks/gke-pv].
+NAME: gke-pv
+ZONE: us-west4-b
+SIZE_GB: 11
+TYPE: pd-standard
+STATUS: READY
+
+New disks are unformatted. You must format and mount a disk before it
+can be used. You can find instructions on how to do this at:
+
+https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting
+```
+
+***
+
+### Create PV/PVC on the Disk 
+
+```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: app-storage
+spec:
+  storageClassName: "apps"
+  capacity:
+    storage: 10
+  accessModes:
+    - ReadWriteOnce
+  claimRef:
+    namespace: default
+    name: app-storage-claim
+  gcePersistentDisk:
+    pdName: gke-pv
+    fsType: ext4
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-storage-claim
+spec:
+  storageClassName: "apps"
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5
+
+```
+
+
+***
+
+>> kubectl get pv
+
+```
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                       STORAGECLASS   REASON   AGE
+app-storage                                10         RWO            Retain           Bound    default/app-storage-claim   apps                    104s
+```
+
+>> kubectl get pvc
+
+```
+NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+app-storage-claim   Bound    app-storage                                10         RWO            apps           3m5s
+```
+
+
+=========
+
+
+### Create PVC from Existing Storage Classes provided by GKE
+
+**List the existing Storage Classes Provided by GKE**
+
+>> kubectl get sc
 
 ```
 NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
@@ -24,7 +97,7 @@ standard-rwo         pd.csi.storage.gke.io   Delete          WaitForFirstConsume
 
 
 
-Use one of the above in the below StatefulSet.  With the volumeClaimTemplates key name, you can request the PVC from the storage class dynamically.
+Use one of the above in the below StatefulSet.  With the volumeClaimTemplates key name, you can request PVC's from the storage class dynamically.
 
 ```
 apiVersion: apps/v1
@@ -82,6 +155,33 @@ mysql-pvc-mysql-0   Bound    pvc-10f6fc7d-8d74-4851-91a5-03a7ce882341   5Gi     
 ========
 
 
+**Create a PVC with the default Storage class - "pd-standard"**
+
+
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: webapps-storage
+spec:
+  storageClassName: pd-standard
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+```
+
+>> kubectl get pvc
+
+NAME                STATUS    VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+webapps-storage     Pending                                                                        pd-standard    6s
+
+
+
+
+
+========
 **Persistent Volume(PV on GCE Persistent Disk)**
 
 
