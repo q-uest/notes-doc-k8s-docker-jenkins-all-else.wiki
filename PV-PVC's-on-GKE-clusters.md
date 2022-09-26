@@ -26,7 +26,7 @@ https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting
 
 ======
 
-### Create PV/PVC on the Disk 
+### Create PV/PVC from the Peristent Disk 
 
 ```
 apiVersion: v1
