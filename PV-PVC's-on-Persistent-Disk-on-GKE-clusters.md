@@ -7,9 +7,9 @@ The sequence of Storage objects creation in general:
 
 ### Create Disks:
 
->> gcloud compute disks create gke-pv  --zone=us-west4-b --size=11GB
+gcloud compute disks create gke-pv  --zone=us-west4-b --size=11GB
 
-``
+```
 WARNING: You have selected a disk size of under [200GB]. This may result in poor I/O performance. For more information, see: https://developers.google.com/compute/docs/disks#performance.
 Created [https://www.googleapis.com/compute/v1/projects/handy-freedom-363504/zones/us-west4-b/disks/gke-pv].
 NAME: gke-pv
