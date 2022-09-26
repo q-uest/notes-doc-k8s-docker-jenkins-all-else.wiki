@@ -6,7 +6,7 @@ The steps to create Storage objects, in general:
 
 
 
-In GKE, it is also possible to create PV's directly using those default Storage Classes (without creating disks).
+In GKE, it is also possible to create PVC's directly using those default Storage Classes (without creating disks & PV's).
 
 ### Create Disks:
 
