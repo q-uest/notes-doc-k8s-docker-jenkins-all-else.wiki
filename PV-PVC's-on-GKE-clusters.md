@@ -198,5 +198,27 @@ NAME                STATUS   VOLUME                                     CAPACITY
 webapps-storage     Bound    pvc-7b439c6f-a4d0-484f-9232-dce0089a2988   5Gi        RWO            standard       8s
 ```
 
+**Using the PVC in a Pod**
 
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-app-pod
+spec:
+  volumes:
+    - name: app-storage
+      persistentVolumeClaim:
+        claimName: webapps-storage
+  containers:
+    - name: nginx-app-container
+      image: nginx
+      ports:
+        - containerPort: 80
+          name: "http-server"
+      volumeMounts:
+        - mountPath: "/usr/share/nginx/html"
+          name: app-storage
+
+```
 ***
