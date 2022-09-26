@@ -63,14 +63,14 @@ spec:
 
 ======
 
->> kubectl get pv
+kubectl get pv
 
 ```
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                       STORAGECLASS   REASON   AGE
 app-storage                                10         RWO            Retain           Bound    default/app-storage-claim   apps                    104s
 ```
 
->> kubectl get pvc
+kubectl get pvc
 
 ```
 NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
@@ -87,7 +87,7 @@ app-storage-claim   Bound    app-storage                                10      
 
 **List the existing Storage Classes Provided by GKE**
 
->> kubectl get sc
+kubectl get sc
 
 ```
 NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
@@ -153,8 +153,12 @@ NAME                STATUS   VOLUME                                     CAPACITY
 mysql-pvc-mysql-0   Bound    pvc-10f6fc7d-8d74-4851-91a5-03a7ce882341   5Gi        RWO            standard-rwo   8m27s
 ```
 
+**kubectl get pv**
 
-
+```
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                       STORAGECLASS   REASON   AGE
+pvc-10f6fc7d-8d74-4851-91a5-03a7ce882341   5Gi        RWO            Delete           Bound    default/mysql-pvc-mysql-0   standard-rwo            19h
+```
 ***
 
 
