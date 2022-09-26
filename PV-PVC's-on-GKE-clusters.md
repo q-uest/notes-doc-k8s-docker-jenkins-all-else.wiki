@@ -1,9 +1,12 @@
-The sequence of Storage objects creation in general:
+The steps to create Storage objects, in general:
 
 1) Create a Disk
-2) Create a Persistent Volume (PV) based on the disk.
+2) Create a Persistent Volume (PV) on the disk.
 3) Create a Persistent Volume Claim (PVC) against the Persistent Volume (PV).
 
+
+
+In GKE, it is also possible to create PV's directly using those default Storage Classes (without creating disks).
 
 ### Create Disks:
 
