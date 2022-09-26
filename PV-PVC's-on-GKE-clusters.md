@@ -164,7 +164,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: webapps-storage
 spec:
-  storageClassName: pd-standard
+  storageClassName: "standard"
   accessModes:
     - ReadWriteOnce
   resources:
@@ -172,50 +172,21 @@ spec:
       storage: 5Gi
 ```
 
->> kubectl get pvc
+======
 
-NAME                STATUS    VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
-webapps-storage     Pending                                                                        pd-standard    6s
-
-
-
-
-
-========
-**Persistent Volume(PV on GCE Persistent Disk)**
-
+kubectl get pv
 
 ```
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: mongo-pv1
-spec:
-  accessModes:
-    - ReadWriteOnce
-  capacity:
-    storage: 5Gi
-  gcePersistentDisk:
-    pdName: mongodb-disk1
-    fsType: ext4
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                       STORAGECLASS   REASON   AGE
+pvc-7b439c6f-a4d0-484f-9232-dce0089a2988   5Gi        RWO            Delete           Bound    default/webapps-storage     standard                9s
 ```
 
-PVC:
+kubectl get pvc
 
 ```
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: mongo-pvc1
-metadata:
-  name: mongo-pvc1
-spec:
-  storageClassName: ""
-  accessModes:
-    - ReadWriteOnce
-  volumeName: mongo-pv1
-  resources:
-    requests:
-      storage: 5Gi
+NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+webapps-storage     Bound    pvc-7b439c6f-a4d0-484f-9232-dce0089a2988   5Gi        RWO            standard       8s
 ```
 
+
+***
