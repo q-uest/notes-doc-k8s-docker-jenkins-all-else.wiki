@@ -24,7 +24,7 @@ can be used. You can find instructions on how to do this at:
 https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting
 ```
 
-***
+======
 
 ### Create PV/PVC on the Disk 
 
@@ -61,7 +61,7 @@ spec:
 ```
 
 
-***
+======
 
 >> kubectl get pv
 
@@ -78,7 +78,9 @@ app-storage-claim   Bound    app-storage                                10      
 ```
 
 
-=========
+
+***
+
 
 
 ### Create PVC from Existing Storage Classes provided by GKE
@@ -152,7 +154,8 @@ mysql-pvc-mysql-0   Bound    pvc-10f6fc7d-8d74-4851-91a5-03a7ce882341   5Gi     
 ```
 
 
-========
+
+***
 
 
 **Create a PVC with the default Storage class - "pd-standard"**
