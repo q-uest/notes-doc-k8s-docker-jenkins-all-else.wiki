@@ -7,30 +7,44 @@ https://ahmet.im/blog/authenticating-to-gke-without-gcloud/
 
 ***
 
-Invoke "Cloud Shell Terminal" and perform the below steps:
+
+1) Set the Project ID
+
+```
+gcloud config set project handy-freedom-363504
+```
 
 
-1) Create a ServiceAccount
+2) Create a ServiceAccount
 
 
 ```
 gcloud iam service-accounts create gke-access --description="access gke" --display-name="gke-access"
 ```
+======
 
-
-2) Grant the required K8s role (here, we grnat "container.admin" role)
-
-```
-gcloud projects add-iam-policy-binding 586781687710     --member="serviceAccount:gke-access@nimble-album-352419.iam.gserviceaccount.com"     --role="roles/container.admin"
-```
-
-3) create a key file (private key to SA)
+To get Projects List and Service Accounts details:
 
 ```
-gcloud iam service-accounts keys create sa-private-key.json     --iam-account=gke-access@nimble-album-352419.iam.gserviceaccount.com
+gcloud projects list
+gcloud iam service-accounts list
 ```
 
-4) Create "kubeconfig.yaml" as below:
+====
+
+3) Grant the required K8s role (here, we grnat "container.admin" role)
+
+```
+gcloud projects add-iam-policy-binding handy-freedom-363504     --member="serviceAccount:gke-access@nimble-album-352419.iam.gserviceaccount.com"     --role="roles/container.admin"
+```
+
+4) create a key file (private key to SA)
+
+```
+gcloud iam service-accounts keys create sa-private-key.json     --iam-account=790569128722-compute@developer.gserviceaccount.com
+```
+
+5) Create "kubeconfig.yaml" as below:
 
 
 
