@@ -80,7 +80,7 @@
 
 * ## [Connecting to Private (Nexus) Docker Registry with Containerd/Docker in later versions of Kubernetes](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Issues-connecting-to-Private-%22insecure-registries%22-in-containerd-docker)
 
-  Keys: ++containerd++private docker registry++nexus Docker private registry++insecure registries with Containerd++Docker insecure registries++issues with containerd++issues with private docker registry++insecure registry with containerd++containerd with insecure registry++
+  Keys: ++containerd++private docker registry++nexus Docker private registry++insecure registries with Containerd++Docker insecure registries++issues with containerd++issues with private docker registry++insecure registry with containerd++containerd with insecure registry++Self-signed Certificate with GKE cluters & Container.d (Kubernetes versions > 1.19)++
 
 
 ## Storage
