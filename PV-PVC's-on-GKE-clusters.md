@@ -167,19 +167,47 @@ This has created the below PVC now:
 
 ```
 NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
-mysql-pvc-mysql-0   Bound    pvc-10f6fc7d-8d74-4851-91a5-03a7ce882341   5Gi        RWO            standard-rwo   8m27s
+mysql-pvc-mysql-0   Bound    pvc-377f5d0b-988a-4cc2-9e78-15d85b31ad91   5Gi        RWO            standard-rwo   19s
 ```
 
 Note:
 
-The name of the PVC is static. It includes, "the template name provided for the PVC","Statefuset Name" and ending with the stetefulset' ordinal# .
+1) The name of the PVC is static. It includes, "the template name provided for the PVC","Statefuset Name" and ending with the stetefulset' ordinal#.
+
+2) Deleting the PVC will also delete the PV it is based on.
+
 
 **kubectl get pv**
 
 ```
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                       STORAGECLASS   REASON   AGE
-pvc-10f6fc7d-8d74-4851-91a5-03a7ce882341   5Gi        RWO            Delete           Bound    default/mysql-pvc-mysql-0   standard-rwo            19h
+pvc-377f5d0b-988a-4cc2-9e78-15d85b31ad91   5Gi        RWO            Delete           Bound         default/mysql-pvc-mysql-0   standard-rwo            2m8s
+
 ```
+
+
+It is to demonstrate how flexible this "volumeClaimTemplates" feature is. Scaling the replicas of the Statefulset (from 1 to 2):
+
+```
+kubectl scale  statefulset mysql --replicas 2
+```
+
+It does NOT need to have PV/PVC's pre-created or anything. The required PVC is created automatically. 
+
+>>kubectl get pvc
+
+```
+NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+mysql-pvc-mysql-0   Bound    pvc-377f5d0b-988a-4cc2-9e78-15d85b31ad91   5Gi        RWO            standard-rwo   5m12s
+mysql-pvc-mysql-1   Bound    pvc-c49216b6-ee39-43be-96b9-e81e97b2258f   5Gi        RWO            standard-rwo   46s
+```
+
+>> kubectl get pv
+
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS        CLAIM                       STORAGECLASS   REASON   AGE
+pvc-377f5d0b-988a-4cc2-9e78-15d85b31ad91   5Gi        RWO            Delete           Bound         default/mysql-pvc-mysql-0   standard-rwo            5m56s
+pvc-c49216b6-ee39-43be-96b9-e81e97b2258f   5Gi        RWO            Delete           Bound         default/mysql-pvc-mysql-1   standard-rwo            90s
+
 ***
 
 
