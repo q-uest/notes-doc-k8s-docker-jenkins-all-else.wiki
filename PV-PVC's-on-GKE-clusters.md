@@ -97,7 +97,7 @@ app-storage-claim   Bound    app-storage                                10      
 ***
 
 
-### (2) Create PVC from Existing Storage Classes provided by GKE
+### (2) Create PVC's from Existing Storage Classes provided by GKE
 
 **List the existing Storage Classes Provided by GKE**
 
@@ -114,6 +114,8 @@ standard-rwo         pd.csi.storage.gke.io   Delete          WaitForFirstConsume
 
 
 Use one of the above in the below StatefulSet.  With the volumeClaimTemplates key name, you can request PVC's from the storage class dynamically.
+
+It will create as many PVC's as required automatically depending upon the requested number of "replicas" for the statefulset.
 
 ```
 apiVersion: apps/v1
@@ -160,12 +162,17 @@ spec:
 This has created the below PVC now:
 
 
+
 **kubectl get pvc**
 
 ```
 NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 mysql-pvc-mysql-0   Bound    pvc-10f6fc7d-8d74-4851-91a5-03a7ce882341   5Gi        RWO            standard-rwo   8m27s
 ```
+
+Note:
+
+The name of the PVC is static. It includes, "the template name provided for the PVC","Statefuset Name" and ending with the stetefulset' ordinal# .
 
 **kubectl get pv**
 
