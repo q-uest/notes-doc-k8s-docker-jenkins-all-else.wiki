@@ -204,9 +204,13 @@ mysql-pvc-mysql-1   Bound    pvc-c49216b6-ee39-43be-96b9-e81e97b2258f   5Gi     
 
 >> kubectl get pv
 
+```
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS        CLAIM                       STORAGECLASS   REASON   AGE
 pvc-377f5d0b-988a-4cc2-9e78-15d85b31ad91   5Gi        RWO            Delete           Bound         default/mysql-pvc-mysql-0   standard-rwo            5m56s
 pvc-c49216b6-ee39-43be-96b9-e81e97b2258f   5Gi        RWO            Delete           Bound         default/mysql-pvc-mysql-1   standard-rwo            90s
+```
+
+
 
 ***
 
