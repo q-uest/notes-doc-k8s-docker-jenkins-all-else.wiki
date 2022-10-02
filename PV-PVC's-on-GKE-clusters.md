@@ -5,10 +5,12 @@ The steps to create Storage objects, in general:
 3) Create a Persistent Volume Claim (PVC) against the Persistent Volume (PV).
 
 
-
+Note:
 In GKE, it is also possible to create PVC's directly using those default Storage Classes (without creating disks & PV's).
 
-### Create Disks:
+
+
+### (1) Create PV/PVC from Disks:
 
 
 Set the "project" property by:
@@ -34,7 +36,11 @@ can be used. You can find instructions on how to do this at:
 https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting
 ```
 
-======
+
+List Disks:
+
+```gcloud compute disks list```
+
 
 ### Create PV/PVC from the Peristent Disk 
 
@@ -71,7 +77,6 @@ spec:
 ```
 
 
-======
 
 kubectl get pv
 
@@ -92,8 +97,7 @@ app-storage-claim   Bound    app-storage                                10      
 ***
 
 
-
-### Create PVC from Existing Storage Classes provided by GKE
+### (2) Create PVC from Existing Storage Classes provided by GKE
 
 **List the existing Storage Classes Provided by GKE**
 
@@ -172,7 +176,7 @@ pvc-10f6fc7d-8d74-4851-91a5-03a7ce882341   5Gi        RWO            Delete     
 ***
 
 
-**Create a PVC with the default Storage class - "pd-standard"**
+** (3) Create a PVC with the default Storage class - "pd-standard"**
 
 
 ```
@@ -189,16 +193,15 @@ spec:
       storage: 5Gi
 ```
 
-======
 
-kubectl get pv
+**kubectl get pv**
 
 ```
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                       STORAGECLASS   REASON   AGE
 pvc-7b439c6f-a4d0-484f-9232-dce0089a2988   5Gi        RWO            Delete           Bound    default/webapps-storage     standard                9s
 ```
 
-kubectl get pvc
+**kubectl get pvc**
 
 ```
 NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
