@@ -10,7 +10,14 @@ In GKE, it is also possible to create PVC's directly using those default Storage
 
 ### Create Disks:
 
-gcloud compute disks create gke-pv  --zone=us-west4-b --size=11GB
+
+Set the "project" property by:
+
+```gcloud config set project handy-freedom-363504```
+
+Create Disks:
+
+```gcloud compute disks create gke-pv  --zone=us-west4-b --size=11GB```
 
 ```
 WARNING: You have selected a disk size of under [200GB]. This may result in poor I/O performance. For more information, see: https://developers.google.com/compute/docs/disks#performance.
