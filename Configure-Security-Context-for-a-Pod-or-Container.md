@@ -25,6 +25,90 @@ A security context defines privilege and access control settings for a Pod or Co
 
 ====================
 
+Run container as privileged user
+
+
+The image used by the container below is built with the below Dockerfile
+
+```
+FROM ubuntu:20.04
+
+RUN apt-get update && \
+      apt-get -y install sudo
+
+RUN useradd -m docker && echo "docker:docker" | chpasswd && adduser docker sudo
+
+USER docker
+CMD /bin/bash
+```
+
+
+**When started, a container will be connected as user "docker" per this image.**
+
+
+**with "privileged: false" & "allowPrivilegeEscalation: true".......**
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-pod-3
+  namespace: default
+spec:
+  containers:
+  - name: myubuntu
+    image: docker.io/oshokumar/myubuntu:1
+    command: ['sh', '-c', 'sleep 999']
+    securityContext:
+       privileged: false
+       allowPrivilegeEscalation: true
+
+```
+
+The result of the above securityContext setting with the container is,
+
+```
+kubectl exec -it test-pod-3 -- sudo su -
+[sudo] password for docker:
+root@test-pod-3:~# id
+uid=0(root) gid=0(root) groups=0(root)
+root@test-pod-3:~# sysctl kernel.hostname=Attacker
+sysctl: setting key "kernel.hostname", ignoring: Read-only file system
+```
+
+Still it is NOT permitted to change the sysctl parameter.
+
+But, When "privileged" is set to TRUE,
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-pod-3
+  namespace: default
+spec:
+  containers:
+  - name: myubuntu
+    image: docker.io/oshokumar/myubuntu:1
+    command: ['sh','-c', 'sleep 999']
+    securityContext:
+       privileged: true
+       allowPrivilegeEscalation: true
+```
+
+```
+kubectl exec -it test-pod-3 -- sudo su -
+[sudo] password for docker:
+root@test-pod-3:~# sysctl kernel.hostname=Attacker                                                                            
+kernel.hostname = Attacker
+root@test-pod-3:~# exit
+```
+It shows Privileged=TRUE has more privileges granted than the user ROOT. 
+
+Hopefully by the end of this you learned a little bit more about root and the --privileged flag, as well as their relation to the “host” OS, and whether you are trying to clamp down on the security of your containers or debug an issue, you know enough to keep your applications safe. Defensive security is all about defense in depth (layers, like an onion) and reducing your attack surface — by not running as root, not running as privileged, and adding SecurityContext and PodSecurityPolicies are four great layers to achieving greater container security. 
+
+=========
+
 
 1. What is the use of security context?
 
