@@ -25,6 +25,9 @@ A security context defines privilege and access control settings for a Pod or Co
 
 ====================
 
+Ref: https://itnext.io/docker-and-kubernetes-root-vs-privileged-9d2a37453dec
+
+
 Run container as privileged user
 
 
