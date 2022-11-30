@@ -43,10 +43,40 @@ CMD /bin/bash
 ```
 
 
+
+
+
 **When started, a container will be connected as user "docker" per this image.**
 
+** 1) with "privileged: false" & "allowPrivilegeEscalation: false".......**
 
-**with "privileged: false" & "allowPrivilegeEscalation: true".......**
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-pod-3
+  namespace: default
+spec:
+  containers:
+  - name: myubuntu
+    image: docker.io/oshokumar/myubuntu:1
+    command: ['sh','-c', 'sleep 999']
+    securityContext:
+       privileged: false
+       allowPrivilegeEscalation: false
+```
+
+
+The result while trying to connect as "sudo su -"
+
+```
+$ kubectl exec -it test-pod-3 -- sudo su -
+sudo: effective uid is not 0, is /usr/bin/sudo on a file system with the 'nosuid' option set or an NFS file system without root privileges?
+command terminated with exit code 1
+```
+
+
+** 2) with "privileged: false" & "allowPrivilegeEscalation: true".......**
 
 ```
 apiVersion: v1
@@ -78,7 +108,7 @@ sysctl: setting key "kernel.hostname", ignoring: Read-only file system
 
 Still it is NOT permitted to change the sysctl parameter.
 
-But, When "privileged" is set to TRUE,
+**3) When the parameter "privileged" is set to TRUE,**
 
 ```
 apiVersion: v1
