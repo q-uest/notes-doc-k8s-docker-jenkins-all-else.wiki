@@ -103,7 +103,7 @@ root@test-pod-3:~# sysctl kernel.hostname=Attacker
 sysctl: setting key "kernel.hostname", ignoring: Read-only file system
 ```
 
-Still it is NOT permitted to change the sysctl parameter.
+It allowed you to connect as "root" user but still it is NOT permitting you to change the sysctl parameter.
 
 **3) When the parameter "privileged" is set to TRUE,**
 
