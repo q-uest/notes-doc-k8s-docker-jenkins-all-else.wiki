@@ -123,6 +123,8 @@ spec:
        allowPrivilegeEscalation: true
 ```
 
+**Now it will permit you to change the sysctl parameter which it did allow before.**
+
 ```
 kubectl exec -it test-pod-3 -- sudo su -
 [sudo] password for docker:
