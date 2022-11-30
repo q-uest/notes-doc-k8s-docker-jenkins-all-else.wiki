@@ -43,10 +43,7 @@ CMD /bin/bash
 ```
 
 
-
-
-
-**When started, a container will be connected as user "docker" per this image.**
+**When started with the above image, the container will be connected as user "docker"**
 
 ** 1) with "privileged: false" & "allowPrivilegeEscalation: false".......**
 
