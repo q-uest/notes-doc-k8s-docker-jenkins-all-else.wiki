@@ -21,6 +21,9 @@ gcloud config set project handy-freedom-363504
 ```
 gcloud iam service-accounts create gke-access --description="access gke" --display-name="gke-access"
 ```
+
+Note: The given Service-account name must be unique in the project.
+
 ======
 
 To get Projects List and Service Accounts details:
