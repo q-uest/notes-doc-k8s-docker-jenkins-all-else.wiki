@@ -63,7 +63,7 @@
 
     * ### [Configure Client/Jenkins Master to Access GKE Cluster](https://github.com/q-uest/notes-doc-k8s-docker-jenkins-all-else/wiki/Configure-GKE-Cluster(s)-To-Run-Jobs-from-Jenkins)
 
-       Keys: ++GKE cluster++GKE cluster client configuration++configure client to access GKE++access GKE from Jenkins++connect to GKE clusters from Jenkins++
+       Keys: ++Configure GKE Cluster to access it From a Jenkins Master Node++GKE cluster client configuration++configure client to access GKE++access GKE from Jenkins++connect to GKE clusters from Jenkins++
 
 
 * ## [Install Jenkins/SonarQube/Nexus on Kubernetes cluster with Helm](https://github.com/q-uest/Notes-Jenkins/wiki/Install-Jenkins,SonarQube-&-Nexus-Repo-Manager-on-Kubernetes-with-Helm--Charts)
